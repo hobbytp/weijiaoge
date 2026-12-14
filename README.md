@@ -25,7 +25,7 @@
 | --- | --- | --- | --- |
 | 资源列表 | 搜索、筛选和排序 Nano Banana 相关仓库与文章 | [index.html](index.html) · [app.js](app.js) | [data.json](public/data.json) |
 | 使用案例 | 按分类和功能标签找效果图，在工作台逐步查看、复制提示词，或转到 Google AI Studio 尝试 | [cases.html](cases.html) · [cases.js](cases.js) | [cases.json](public/cases.json) |
-| AI 作品馆 | 旋转模型、观看实时动画、试玩游戏，或切换到「生成视频」观看短片 | [showcase.html](showcase.html) · [showcase.js](showcase.js) | [showcase.json](public/showcase.json) |
+| AI 作品馆 | 按模型和技术找实时 3D、代码渲染短片与生成视频，体验作品、查看源码或制作记录 | [showcase.html](showcase.html) · [showcase.js](showcase.js) | [showcase.json](public/showcase.json) |
 
 ### 在作品馆学习源码
 
@@ -39,7 +39,13 @@
 - **单 HTML** 表示作品代码和素材都在一个 HTML 文件里，允许联网加载 Three.js 等通用库。多文件作品同样可收录。
 - **站内体验** 只显示能在本站直接运行的作品。标有「仅原站体验」的作品可从详情页前往作者站点。
 
-筛选条件可以叠加。切换到「生成视频」后，只按模型筛选。详情中如有「提示词」或「来源与提示词」，可点击阅读作者原文。
+筛选条件可以叠加。「全部技术」列出当前栏目已核实的制作工具、渲染方式或游戏引擎。一件作品可以同时标记 Three.js 和 WebGL，每次可选一种技术筛选。没有可靠技术信息的作品仍可通过模型找到。
+
+### 看懂一部渲染短片
+
+在「代码渲染」里选择 Blender，可以找到数字生命卡兹克的《圆明园》、太空电梯和《清明上河图》。打开《圆明园》可以展开、复制作者提示词。打开汴京人物版，点「对照早期版」可回看作者的空城版本。选择 Remotion 并勾选「有源码」，可查看 11 秒动态图文的实现。
+
+标记「X 原帖播放」的作品由 X 官方播放器提供，打开详情后点击播放键。网络环境或平台访问要求可能影响播放，详情保留作者原帖入口。想看视频模型直接生成的成片，请切换到「生成视频」。
 
 ## 本地预览
 
@@ -49,24 +55,34 @@
 npm run preview
 ```
 
-打开 [资源列表](http://localhost:5173/)、[使用案例](http://localhost:5173/cases.html) 或 [AI 作品馆](http://localhost:5173/showcase.html)。页面通过 HTTP 加载 JSON，请使用本地服务打开。
+打开 [资源列表](http://localhost:5173/)、[使用案例](http://localhost:5173/cases.html) 或 AI 作品馆的[实时 3D](http://localhost:5173/showcase.html#works)、[代码渲染](http://localhost:5173/showcase.html#renders)、[生成视频](http://localhost:5173/showcase.html#videos)。页面通过 HTTP 加载 JSON，请使用本地服务打开。
 
 ## 收录与更新
 
 ### AI 作品馆
 
-作品馆由人工精选，优先推荐公开源码的优质作品。编辑 [public/showcase.json](public/showcase.json) 时，实时 3D 作品放入 `works`，模型直接生成的视频放入 `videos`。游戏录屏和操作演示不计入生成视频。
+作品馆由人工精选，优先推荐公开源码的优质作品。编辑 [public/showcase.json](public/showcase.json) 时，按成品的体验方式和制作过程分类。
+
+| 栏目 | 数据字段 | 收录范围 |
+| --- | --- | --- |
+| 实时 3D | `works` | 浏览器实时绘制的场景、模型、互动游戏与动画 |
+| 代码渲染 | `renders` | 大模型编写场景、建模或动效代码后渲染出的成片，例如 Blender 漫游与 Remotion 动画 |
+| 生成视频 | `videos` | 视频模型直接生成的短片 |
+
+游戏录屏和操作解说可以作为制作记录。只找到解说时，先查作者发布的最终作品。选稿标准、核验记录和点评示例见[策展规范](docs/curation.md)。
 
 1. **核对作者和模型。** 以作者原帖、原仓库或官方作品页为准，按作者披露的名称记录模型。允许人工调试，提示词可选。
 2. **保留原始出处和最终地址。** `sourceUrl` 指向作者发布作品的页面，`demoUrl` 直达具体作品的运行页，视频用 `videoUrl` 直达原片。合集和转帖只用于发现线索。同一仓库有多件作品时，分别记录每件作品的入口。
-3. **核实学习资源。** `codeUrl` 优先指向该作品的源文件、项目目录或作者提供的源码包，`promptUrl` 指向作者公开的提示词。检查实际依赖后再标记 `singleHtml`。
-4. **验证实际体验。** 打开最终地址，确认模型能操作、动画能渲染、游戏能进入或视频能播放。根据授权与运行方式填写 `access`。
+3. **核实学习资源。** `codeUrl` 指向该作品的源文件、项目目录或作者提供的源码包。仅提到已交付工程时，不标「有源码」。可用 `processUrl` 记录作者的制作过程，`previousUrl` 记录可供比较的早期版本，`promptUrl` 记录提示词出处。提供可复制的 `promptText` 时须核对原文并保留出处。
+4. **按证据标记技术。** `technologies` 是可选的字符串数组，例如 `["Three.js", "WebGPU", "WebGL"]`。以对应版本的作者说明、实际执行的渲染代码或浏览器运行记录为准。仅打包依赖、作者在其他作品用过某工具、或画面看起来相似都不足以标记。检查实际依赖后再标记 `singleHtml`。
+5. **验证实际体验。** 打开最终地址，确认模型能操作、动画能渲染、游戏能进入或视频能播放。根据授权与运行方式填写 `access`。两类短片均记录时长 `durationSeconds`，省略 `singleHtml`。
 
 | `access` | 展示方式 | 收录要求 |
 | --- | --- | --- |
 | `external` | 仅原站体验 | 作者提供了可用的试玩页。未确认站内分发授权时使用此方式。 |
 | `embedded` | 站内体验 | 核实授权，记录 `codeUrl`、`codeLicense` 和 `licenseUrl`。在 `public/showcase/<id>.json` 中保存 `html` 和 `license`，并在作品馆内实测。 |
-| `stream` | 播放生成视频 | 记录原片地址和时长 `durationSeconds`，省略 `singleHtml`。 |
+| `stream` | 站内播放 | `videoUrl` 可由浏览器在本站直接播放。 |
+| `x-post` | X 原帖播放 | `sourceUrl` 填作者的 X 单条原帖，`videoUrl` 保留从该帖核对的媒体地址，`cover` 填封面。只在打开详情后加载 X 官方原帖，播放清晰度由平台决定。 |
 
 ### Nano Banana 资源与案例
 
