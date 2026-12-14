@@ -6,6 +6,10 @@
       "title": "碧海之上的龙",
       "author": "gee666",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "模型",
       "description": "从远景切到特写，观察海面上方的龙和鳞片。",
       "controls": "拖动旋转，D 切入特写，R 复位。",
@@ -19,10 +23,52 @@
       "cover": "public/showcase/dragon-experiment.jpg"
     },
     {
+      "id": "aerolab-genx",
+      "title": "AEROLAB · 航空发动机数字展馆",
+      "author": "AI超元域",
+      "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
+      "category": "机械模型",
+      "description": "从 GEnx-1B 的完整外观切换到动态剖面，跟随五步讲解观察气流路径。模型用于教学示意。",
+      "controls": "拖动旋转，滚轮缩放。选「爆炸分解」调节间距，再点「分步讲解」。",
+      "singleHtml": true,
+      "sourceUrl": "https://x.com/AISuperDomain/status/2131700264847700050",
+      "demoUrl": "https://aerolab-genx-1b.jefrey.chatgpt.site/",
+      "processUrl": "https://www.aivi.fyi/llms/gpt-6-3-astra-codex-review",
+      "access": "external",
+      "cover": "public/showcase/aerolab-genx.jpg"
+    },
+    {
+      "id": "iron-front-harbor",
+      "title": "钢铁防线 · 港口保卫战",
+      "author": "AI超元域",
+      "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
+      "category": "游戏",
+      "description": "穿过集装箱和橙色龙门吊，沿码头探索港区。可在同一个场景中切换地面和空中视角。",
+      "controls": "建议使用电脑。首次加载素材较多，待载入完成后选「自由巡港」，按 M 查看港区地图。",
+      "singleHtml": false,
+      "sourceUrl": "https://x.com/AISuperDomain/status/2131703229792780643",
+      "demoUrl": "https://iron-front-harbor-defense.jefrey.chatgpt.site/",
+      "processUrl": "https://www.aivi.fyi/llms/gpt-6-3-astra-codex-review",
+      "access": "external",
+      "cover": "public/showcase/iron-front-harbor.jpg"
+    },
+    {
       "id": "aurelia-isle-of-light",
       "title": "Aurelia · 光之岛",
       "author": "ammosu",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "探索",
       "description": "寻找散落在岛上的碎片，探索程序生成的地貌。",
       "controls": "选择 Begin journey，WASD 移动，按空格跳跃或长按滑翔。",
@@ -40,6 +86,10 @@
       "title": "餅つき、合いの手 · 打年糕",
       "author": "chozo",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "节奏游戏",
       "description": "抓住木槌两次落下之间的空当揉年糕。",
       "controls": "点击开始，长按揉面，松开收手。",
@@ -57,6 +107,10 @@
       "title": "赤道太空电梯与星舰船坞",
       "author": "Fini.Yang",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "机械模型",
       "description": "从地表仰望天梯，再切换到轨道船坞拆解视图。",
       "controls": "按 2 看船坞，按 4 拆解，H 隐藏界面。",
@@ -73,6 +127,10 @@
       "title": "Kinetic Wave 动力雕塑",
       "author": "iamMonzurul",
       "model": "Qwen4-35B-A3B",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "交互艺术",
       "description": "成排的金属球依次起伏，平面上涌出层层波浪。",
       "controls": "用面板调节波形、材质与灯光。",
@@ -90,6 +148,10 @@
       "title": "Puffer Jelly 果冻河豚",
       "author": "Fini.Yang",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "交互艺术",
       "description": "戳动半透明河豚，观察充气时轮廓和软刺的变化。",
       "controls": "按 1 充气，按 2 放气，也可以直接戳动。",
@@ -106,6 +168,10 @@
       "title": "鹈鹕单车穿越记",
       "author": "Jiale077",
       "model": "Gemini 4 Neon",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "动画",
       "description": "一只鹈鹕骑着单车，镜头跟随它沿海岸前进。",
       "controls": "打开后自动播放。",
@@ -123,6 +189,10 @@
       "title": "Felt World 毛毡世界",
       "author": "az9713",
       "model": "Claude Opus 5.5",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "探索",
       "description": "沿着毛毡铺就的公路，驾驶小车穿过软绵绵的世界。",
       "controls": "点击 Start，按画面提示驾驶。",
@@ -140,6 +210,9 @@
       "title": "Metro Dash 都市跑酷",
       "author": "raulbr99",
       "model": "Qwen4-Max",
+      "technologies": [
+        "WebGL"
+      ],
       "category": "跑酷",
       "description": "穿过地铁轨道上的障碍，挑战更高的分数。",
       "controls": "进入跑道，按画面提示躲避障碍。",
@@ -158,6 +231,10 @@
       "title": "扶桑十日",
       "author": "Fini.Yang",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "场景",
       "description": "切换破晓与日食，观察神树、海面和十轮太阳的光色。",
       "controls": "A 切换天象，数字键 1 至 4 切换视角。",
@@ -174,6 +251,10 @@
       "title": "粒子星系",
       "author": "mehdeh",
       "model": "Claude Sonnet 4.5",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "交互艺术",
       "description": "观察螺旋星系旋转，调节参数改变星系的形状。",
       "controls": "拖动参数滑块观察变化。",
@@ -189,6 +270,9 @@
       "title": "Sunken Vigil 沉没守夜",
       "author": "chojondocho",
       "model": "Claude Fable 5.2 XHigh",
+      "technologies": [
+        "WebGL"
+      ],
       "category": "探索",
       "description": "选好角色，从第一层开始探索沉没的地牢。",
       "controls": "选择角色后进入 The Wards。",
@@ -207,6 +291,10 @@
       "title": "万里星环与巨行星日蚀",
       "author": "Fini.Yang",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "场景",
       "description": "从峡湾地表切换到轨道视角，观察星环的尺度。",
       "controls": "按 3 俯瞰轨道，空格切换日蚀循环。",
@@ -223,6 +311,10 @@
       "title": "The Book of Leaks 立体书",
       "author": "HeyAIpenguin",
       "model": "Claude Opus 5.5",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "交互艺术",
       "description": "翻开立体书，观察纸页上的场景如何展开与折叠。",
       "controls": "用翻页控件阅读，推荐宽屏。",
@@ -240,6 +332,10 @@
       "title": "赤壁之战",
       "author": "yazelin",
       "model": "Claude Fable 5",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "场景",
       "description": "借助地图和地名标注，漫游赤壁的水面和两岸。",
       "controls": "选择自由探索，打开地图定位。",
@@ -258,6 +354,10 @@
       "title": "浮游形态志 · 绮缘水母",
       "author": "Fini.Yang",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "交互艺术",
       "description": "分层观察水母的伞缘、触手、细丝与脉动。",
       "controls": "拖动环绕观察，用滚轮缩放。",
@@ -273,6 +373,10 @@
       "title": "Road Runner 夜间公路",
       "author": "Cryptopiy",
       "model": "GPT-5.6 Luna",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "赛车",
       "description": "在夜色中越过车流，沿公路不断刷新里程。",
       "controls": "点击开始，按画面提示控制车辆。",
@@ -290,6 +394,10 @@
       "title": "恒星的一生",
       "author": "seshkalyan-sys",
       "model": "Claude",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "科学模拟",
       "description": "沿时间轴观察恒星演化与周围行星的轨道。",
       "controls": "用时间轴切换演示阶段。",
@@ -305,6 +413,10 @@
       "title": "昆仑悬空天宫",
       "author": "Fini.Yang",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "场景",
       "description": "从云海全景切到南天玉桥，仰看楼阁和飞檐。",
       "controls": "按 2 仰望玉桥，H 隐藏界面。",
@@ -321,6 +433,10 @@
       "title": "Saltwake 潮汐修道院",
       "author": "chojondocho",
       "model": "GPT-6.2 Astra Max",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "探索",
       "description": "踏入潮汐修道院的门厅，在阴影中探索通道。",
       "controls": "开始游戏后按画面提示移动。",
@@ -339,6 +455,10 @@
       "title": "Ocean Battle Racing 海上竞速",
       "author": "fraher",
       "model": "Gemini 3 Pro",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "赛车",
       "description": "在海浪上驾驶小船，与其他选手争夺航线。",
       "controls": "选择难度后按提示起航。",
@@ -353,6 +473,10 @@
       "title": "悬浮群山与云海飞瀑",
       "author": "Fini.Yang",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "场景",
       "description": "在悬浮山石、雾气与飞瀑之间切换观察位置。",
       "controls": "按 2 进入飞瀑石拱视角。",
@@ -369,6 +493,10 @@
       "title": "十一维空间指南",
       "author": "DamionWaltermeyer",
       "model": "Claude Opus",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "科学模拟",
       "description": "逐维切换几何演示，观察高维形体投影。",
       "controls": "选择维度，推荐宽屏浏览。",
@@ -386,6 +514,10 @@
       "title": "Embryo Explorer · 发育阶段图谱",
       "author": "Pratik Gandhi",
       "model": "ChatGPT Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "科学模拟",
       "description": "通过分层的三维示意模型对比不同发育阶段。",
       "controls": "拖动旋转，用分离滑块观察各层结构。",
@@ -401,6 +533,11 @@
       "title": "特洛伊陶罐",
       "author": "az9713",
       "model": "GPT-6 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGPU",
+        "WebGL"
+      ],
       "category": "动画",
       "description": "绕着陶罐观察黑绘人物如何沿曲面展开故事。",
       "controls": "打开后自动播放约 20 秒的实时动画。",
@@ -416,6 +553,11 @@
       "title": "西西弗斯石刻",
       "author": "az9713",
       "model": "GPT-6 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGPU",
+        "WebGL"
+      ],
       "category": "动画",
       "description": "在浅浮雕上观察推石者与岩石的运动。",
       "controls": "打开后自动播放约 20 秒的实时动画。",
@@ -431,6 +573,11 @@
       "title": "巴黎上空",
       "author": "az9713",
       "model": "GPT-6 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGPU",
+        "WebGL"
+      ],
       "category": "动画",
       "description": "跟随热气球升过屋顶，观察城市在薄雾中展开。",
       "controls": "打开后自动播放约 20 秒的实时动画。",
@@ -446,6 +593,11 @@
       "title": "合龙金门大桥",
       "author": "az9713",
       "model": "GPT-6 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGPU",
+        "WebGL"
+      ],
       "category": "动画",
       "description": "观察桥塔、悬索和路面如何逐步连接两岸。",
       "controls": "打开后自动播放约 20 秒的实时动画。",
@@ -461,6 +613,11 @@
       "title": "龟兔赛跑",
       "author": "az9713",
       "model": "GPT-6 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGPU",
+        "WebGL"
+      ],
       "category": "动画",
       "description": "在林间小径旁跟随两位节奏迥异的选手。",
       "controls": "打开后自动播放约 20 秒的实时动画。",
@@ -476,6 +633,10 @@
       "title": "Lumière Park · 光之游乐园",
       "author": "satsuki-c6s",
       "model": "GPT-6 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "场景",
       "description": "从摩天轮到过山车，俯瞰粉彩色微缩乐园。",
       "controls": "拖动旋转，点击右上角切换夜景。",
@@ -490,6 +651,10 @@
       "title": "Aetheris · 差分机",
       "author": "yuechen-li-dev",
       "model": "GPT-6 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "机械模型",
       "description": "观察差分机如何用机械传动逐步完成计算。",
       "controls": "暂停后点 Turn once 单步观察。",
@@ -504,6 +669,10 @@
       "title": "Pelagic · 远洋",
       "author": "az9713",
       "model": "GPT-6 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "场景",
       "description": "在开阔洋面观察波浪、天光和远处海平线。",
       "controls": "切换场景预设观察海况。",
@@ -519,6 +688,10 @@
       "title": "伦敦劳合社大楼",
       "author": "cristianexer",
       "model": "GPT-6 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "模型",
       "description": "观察高技派建筑外露的管线和服务塔。",
       "controls": "拖动环绕，滚轮缩放。",
@@ -533,6 +706,10 @@
       "title": "三体 · 第一舰队穿越星际尘埃云",
       "author": "Fini.Yang",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "场景",
       "description": "从舰队全景切换到近景，观察飞船穿过星际尘埃云。",
       "controls": "按 1 看舰队全景，按 2 近看旗舰。",
@@ -549,6 +726,10 @@
       "title": "流浪地球 · 领航员号国际空间站",
       "author": "Fini.Yang",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "机械模型",
       "description": "在太空中观察大型空间站的离心环与对接结构。",
       "controls": "按 1 查看空间站全景，按 2 查看离心环。",
@@ -565,6 +746,10 @@
       "title": "九龙城寨 · 立体迷宫与启德低空客机",
       "author": "Fini.Yang",
       "model": "GPT-6.2 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "场景",
       "description": "在楼群上空跟随低空客机，切入狭窄的城市街巷。",
       "controls": "按 2 进入暗巷，按 3 切换天气。",
@@ -581,6 +766,10 @@
       "title": "汴京虹桥与西湖烟雨 · 宋式贯木拱桥力学解剖",
       "author": "Fini.Yang",
       "model": "GPT-6.2 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "模型",
       "description": "从桥面转到桥底，观察木梁如何交错成拱。",
       "controls": "按 2 观察编木拱，按 3 切换场景。",
@@ -597,6 +786,10 @@
       "title": "恒山悬空寺 · 绝壁插梁木构力学解剖",
       "author": "Fini.Yang",
       "model": "GPT-6.2 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "模型",
       "description": "沿岩壁观察栈道，再看寺庙底部的木梁支撑。",
       "controls": "按 2 靠近栈道，按 3 切换光照。",
@@ -613,6 +806,10 @@
       "title": "三星堆 · 一号青铜神树与祭祀坑剖面",
       "author": "Fini.Yang",
       "model": "GPT-6.2 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "模型",
       "description": "近看树枝上的金鸟和青铜构件，观察神树的装配方式。",
       "controls": "按 2 查看金鸟特写。",
@@ -629,6 +826,10 @@
       "title": "深海荧光生态缸 · 悬浮海洋立方体",
       "author": "Fini.Yang",
       "model": "GPT-6.2 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "场景",
       "description": "从悬浮水族箱切换到水下，跟随鲸鱼穿过发光的海洋生物。",
       "controls": "按 2 潜入水下，空格释放声呐波。",
@@ -645,6 +846,10 @@
       "title": "透明复古旁轴胶片机（两句话盲测）",
       "author": "Fini.Yang",
       "model": "GPT-6.2 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "机械模型",
       "description": "操作过片扳手，透过透明机身观察齿轮如何卷动胶片。",
       "controls": "W 过片，空格按下快门。",
@@ -661,6 +866,10 @@
       "title": "极光核动力破冰科考船",
       "author": "Fini.Yang",
       "model": "GPT-6.2 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "机械模型",
       "description": "从不同位置观察破冰船的船体结构和周围冰面。",
       "controls": "用方向键操舵调速，按 3 观察极光。",
@@ -677,6 +886,10 @@
       "title": "皇家天文三轴陀飞轮腕表解剖台",
       "author": "Fini.Yang",
       "model": "GPT-6.2 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "机械模型",
       "description": "放大观察腕表中的机芯、齿轮和陀飞轮。",
       "controls": "按 2 拆解机芯，按 3 切换夜光。",
@@ -693,6 +906,10 @@
       "title": "浦江入夜 · 陆家嘴微缩灯光秀",
       "author": "Fini.Yang",
       "model": "GPT-6.2 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "场景",
       "description": "沿黄浦江观察傍晚的滨江建筑与水面。",
       "controls": "选择暖阳、蓝调或灯光秀，滑过江面激起涟漪。",
@@ -709,6 +926,10 @@
       "title": "Morrow · 午夜玩偶馆",
       "author": "Kayou-31",
       "model": "GPT-6 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "模型",
       "description": "在深色展台上近看毛绒玩偶的造型和表情。",
       "controls": "用加减按钮调整观察距离。",
@@ -723,6 +944,10 @@
       "title": "Palm Bay · 海滨公路",
       "author": "nitzangames",
       "model": "GPT-6 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "探索",
       "description": "在海滨城市沿着街区步行，或驾车探索海岸公路。",
       "controls": "打开后按界面指引探索。",
@@ -738,6 +963,10 @@
       "title": "CityMaker · 城市地标 2048",
       "author": "derek-wangpch",
       "model": "GPT-6 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "解谜",
       "description": "用滑动合并地标模型，逐步解锁城市建筑。作者使用模型生成了地标几何。",
       "controls": "选择城市，滑动棋盘或按方向键。",
@@ -753,6 +982,10 @@
       "title": "敦煌莫高窟 · 九层楼与大佛崖窟剖面",
       "author": "Fini.Yang",
       "model": "GPT-6.2 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "模型",
       "description": "进入石窟剖面，观察大佛、藻井和外侧楼阁的空间关系。",
       "controls": "按 2 近看藻井，按 4 拆解崖窟。",
@@ -769,6 +1002,10 @@
       "title": "复兴号穿江南 · 姑苏雨巷与穿湖地铁",
       "author": "Fini.Yang",
       "model": "GPT-6.2 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "场景",
       "description": "列车穿过江南水乡，在雨巷和拱桥之间切换观察位置。",
       "controls": "按 2 切到拱桥特写，按 4 查看剖面。",
@@ -785,6 +1022,10 @@
       "title": "大唐上元夜 · 巨型花灯楼与水运浑天仪",
       "author": "Fini.Yang",
       "model": "GPT-6.2 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "场景",
       "description": "沿水街观灯，再靠近花灯楼观看机械结构。",
       "controls": "按 2 近看花灯，空格放灯。",
@@ -801,6 +1042,10 @@
       "title": "故宫角楼 · 榫卯斗拱全木构解剖沙盘",
       "author": "Fini.Yang",
       "model": "GPT-6.2 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "模型",
       "description": "观察角楼的飞檐和斗拱，并从拆解视图理解构件的层次。",
       "controls": "按 2 近看斗拱，按 4 拆解榫卯。",
@@ -817,6 +1062,10 @@
       "title": "The Bell Pond 光镜池塘",
       "author": "Thomas Guilcher-Trouche · OpenAI",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Godot",
+        "WebGL"
+      ],
       "category": "解谜",
       "description": "在一方池塘中转动镜面，让反射的光线抵达目标。",
       "controls": "拖动镜子调整光路。",
@@ -831,6 +1080,11 @@
       "title": "SHUTO / EDENFALL",
       "author": "Token Gremlin",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGPU",
+        "WebGL"
+      ],
       "category": "赛车",
       "description": "雨夜霓虹和机械龙构成一条未来都市赛道。",
       "controls": "W 加速，A、D 转向，C 切换视角。",
@@ -844,6 +1098,10 @@
       "title": "Sunwind 向日葵山谷",
       "author": "Token Gremlin",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "探索",
       "description": "沿湖骑行，穿过花田和风车，寻找山顶的城堡。",
       "controls": "按住前进键或 Pedal 骑行，用左右键转向。",
@@ -857,6 +1115,10 @@
       "title": "Mossmere · 微缩城邦",
       "author": "Ethan Mollick",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "模拟",
       "description": "从春天开始观察一座小城里的人口、经济和居民故事。",
       "controls": "切换 Vistas 观察不同区域，在 Chronicle 中查看事件。",
@@ -870,6 +1132,10 @@
       "title": "Astra Boy · 云端环道",
       "author": "fal",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "跑酷",
       "description": "沿着悬浮赛道跃过平台，穿越金色圆环。",
       "controls": "用方向控件移动，点 Jump 跳跃。",
@@ -883,6 +1149,9 @@
       "title": "Glass Armonica · 玻璃琴",
       "author": "Katia Gil Guzman · OpenAI",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "WebGL"
+      ],
       "category": "交互艺术",
       "description": "用一组色彩渐变的玻璃碗演奏，观察音高和琴体的对应关系。",
       "controls": "按 A 到 L 一排琴键，或启动演奏。",
@@ -898,6 +1167,10 @@
       "title": "BLACKTIDE · 黑帆对决",
       "author": "あかくま屋",
       "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
       "category": "游戏",
       "description": "在岛屿之间驾驶帆船，观察船身和海面随浪起伏。",
       "controls": "按空格进入游戏。",
@@ -906,6 +1179,88 @@
       "demoUrl": "https://blacktide.ododo1981.chatgpt.site",
       "access": "external",
       "cover": "https://blacktide.ododo1981.chatgpt.site/assets/front.jpg"
+    }
+  ],
+  "renders": [
+    {
+      "id": "yuanmingyuan-1860",
+      "title": "圆明园 · 从遗址到旧景",
+      "author": "数字生命卡兹克",
+      "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Blender"
+      ],
+      "description": "从遗址回望 1860 年前的圆明园，经过大水法、海晏堂和福海。作者自述用时 24 小时，消耗 30 亿 token，参考了 300 多份资料。画面是艺术化复原，具体史实仍需查证。",
+      "durationSeconds": 92.5,
+      "sourceUrl": "https://x.com/Khazix0918/status/2132275712455540912",
+      "videoUrl": "https://video.twimg.com/amplify_video/2132274300627615744/vid/avc1/3840x2160/WNVdLmqSckwqI7vc.mp4",
+      "processUrl": "https://x.com/Khazix0918/status/2132291944424558742",
+      "promptUrl": "https://x.com/Khazix0918/status/2132291944424558742",
+      "access": "x-post",
+      "cover": "https://pbs.twimg.com/amplify_video_thumb/2132274300627615744/img/VoMjQD9BuK2ekEMx.jpg",
+      "promptText": "使用 Blender，以照片级真实的质量，完整重建1860年被毁前的圆明园。尽可能搜集相关历史文献、建筑图纸、地图、绘画和学术复原资料，尊重史实，不能有任何的史实错误，精确还原当时的建筑、园林、水系、室内陈设及自然环境。最终目标制作一段1分半的4K电影级漫游视频，我希望最终效果仿佛真的有人带着现代电影摄影机穿越回了1860年的圆明园。开头有一个现状和往回穿越的那种电影和时间回溯感。\n\n极致追求建模、材质、光影和环境的真实感，彻底消除电子游戏感和廉价CG感。研究如何让场景更加真实，并付诸实践，重新渲染。启动多个独立的子Agent，将视频的不同片段交给它们，让它们判断画面是真实摄影还是计算机渲染，并解释原因。根据反馈不断修改、渲染、审查和迭代，直到子Agent已经很难区分这些画面与真实摄影。在通过子Agent的测试之前，不要主动结束任务，充分利用持续模式所提供的时间和计算资源。最终交付完整的Blender工程和渲染视频。"
+    },
+    {
+      "id": "khazix-space-elevator",
+      "title": "《流浪地球 2》太空电梯",
+      "author": "数字生命卡兹克",
+      "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Blender"
+      ],
+      "description": "镜头从地面一路跟随电梯穿过云层，直达空间站。作者自述用了 24 小时和 14 亿 token，以 Blender 完成这段 150 秒的长镜头。",
+      "durationSeconds": 150,
+      "sourceUrl": "https://x.com/Khazix0918/status/2132261867829821913",
+      "videoUrl": "https://video.twimg.com/amplify_video/2132254454170955777/vid/avc1/3840x2160/IviRTvozANyH6uHC.mp4",
+      "processUrl": "https://x.com/Khazix0918/status/2132291944424558742",
+      "access": "x-post",
+      "cover": "https://pbs.twimg.com/amplify_video_thumb/2132254454170955777/img/xPtBIWHYnkgjGhZQ.jpg"
+    },
+    {
+      "id": "qingming-bianjing",
+      "title": "清明上河图 · 汴京人物版",
+      "author": "数字生命卡兹克",
+      "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Blender"
+      ],
+      "description": "从虹桥上来往的人群到摊前递钱的手，比较加入人物后街市的尺度与节奏。作者称本版用了 24 小时、15 亿 token，加入了 375 个角色，制作中也有人工调整。",
+      "durationSeconds": 60,
+      "sourceUrl": "https://x.com/Khazix0918/status/2132283582483996773",
+      "videoUrl": "https://video.twimg.com/amplify_video/2132282441197043712/vid/avc1/3840x2160/1FU47kwtR1uAf-m8.mp4",
+      "processUrl": "https://x.com/Khazix0918/status/2132291944424558742",
+      "previousUrl": "https://x.com/Khazix0918/status/2131535183144996911",
+      "access": "x-post",
+      "cover": "https://pbs.twimg.com/amplify_video_thumb/2132282441197043712/img/vHeCadRodFxbhO_S.jpg"
+    },
+    {
+      "id": "sea-of-dreams",
+      "title": "梦之海 · 巨冰升空",
+      "author": "AI超元域",
+      "model": "GPT-6.3 Astra",
+      "description": "当海面上升起一块巨冰，海水从四周填回空洞。再看轨道上的冰环与干涸的海床，观察同一变化在不同距离下如何呈现。",
+      "durationSeconds": 140,
+      "sourceUrl": "https://x.com/AISuperDomain/status/2132051937407447152",
+      "videoUrl": "https://video.twimg.com/amplify_video/2132051129458696192/vid/avc1/1706x720/6qDdXDPh0QueicL7.mp4",
+      "processUrl": "https://www.aivi.fyi/llms/gpt-6-3-astra-code-rendered-video-review",
+      "access": "x-post",
+      "cover": "https://pbs.twimg.com/amplify_video_thumb/2132051129458696192/img/VliOJHSPERRD9h65.jpg"
+    },
+    {
+      "id": "kimi-k3-remotion",
+      "title": "KIMI K3 · 11 秒动态图文",
+      "author": "liaojianquan9-source",
+      "model": "GPT-6 Astra",
+      "technologies": [
+        "Remotion"
+      ],
+      "description": "用可编辑的文字、遮罩和线条重做四段画面。对照作者的逐帧记录，看数字和月球标题怎样切换。原片口播部分按设计留白，成片无声。",
+      "durationSeconds": 11,
+      "sourceUrl": "https://github.com/liaojianquan9-source/ljq-broll-video-generator/blob/main/examples/kimi-k3-000-011/README.md",
+      "videoUrl": "https://raw.githubusercontent.com/liaojianquan9-source/ljq-broll-video-generator/main/examples/kimi-k3-000-011/media/generated.mp4",
+      "codeUrl": "https://github.com/liaojianquan9-source/ljq-broll-video-generator/blob/main/examples/kimi-k3-000-011/remotion/composition.tsx",
+      "access": "stream",
+      "cover": "https://raw.githubusercontent.com/liaojianquan9-source/ljq-broll-video-generator/main/examples/kimi-k3-000-011/media/comparison-frame-247.png"
     }
   ],
   "videos": [

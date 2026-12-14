@@ -6,7 +6,7 @@
     <title>AI 作品馆 · 微蕉阁</title>
     <meta
       name="description"
-      content="精选大模型生成的实时 3D、互动游戏和视频，按模型筛选作品，体验并学习源码。"
+      content="精选实时 3D、互动游戏、代码渲染短片和生成视频，按模型和技术筛选作品，体验并学习源码。"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -43,13 +43,16 @@
       <header>
         <h1>AI 作品馆<i>Showcase</i></h1>
         <div class="tabs" hidden>
-          <button id="live" aria-pressed="true">实时 3D</button
-          ><button id="film" aria-pressed="false">生成视频</button>
+          <button id="live" data-section="works" aria-pressed="true">实时 3D</button
+          ><button id="render" data-section="renders" aria-pressed="false">代码渲染</button
+          ><button id="film" data-section="videos" aria-pressed="false">生成视频</button>
         </div>
       </header>
+      <p id="intro"></p>
       <div class="selectors" hidden>
         <select id="model" aria-label="生成模型"></select
         ><select id="kind" aria-label="作品类型"></select
+        ><select id="tech" aria-label="制作技术"></select
         ><label><input id="code" type="checkbox" /> 有源码</label
         ><label><input id="single" type="checkbox" /> 单 HTML</label
         ><label><input id="inside" type="checkbox" /> 站内体验</label
