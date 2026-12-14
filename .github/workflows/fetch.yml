@@ -11,6 +11,10 @@ on:
       - "scripts/**"
       - "fetchers/**"
       - ".github/workflows/fetch.yml"
+      - "showcase.html"
+      - "showcase.js"
+      - "public/showcase.*"
+      - "public/showcase/**"
 
 permissions:
   contents: write
@@ -77,7 +81,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -r public _site/
-          cp index.html cases.html app.js cases.js _site/
+          cp index.html cases.html showcase.html app.js cases.js showcase.js _site/
           touch _site/.nojekyll
 
       - name: Upload artifact

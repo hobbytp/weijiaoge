@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 作品馆 · 微蕉阁</title>
+    <meta
+      name="description"
+      content="精选大模型生成的实时 3D、互动游戏和视频，按模型筛选作品，体验并学习源码。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="public/style.css" />
+    <script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('weijiaoge-theme');
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = saved || (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="public/showcase.css" />
+    <script src="showcase.js" defer></script>
+  </head>
+  <body>
+    <nav class="site-nav">
+      <a href="index.html" class="nav-logo">微蕉阁 <span>·</span> WeiJiaoGe</a>
+      <ul class="nav-links">
+        <li><a href="index.html">资源列表</a></li>
+        <li><a href="cases.html">使用案例</a></li>
+        <li><a href="showcase.html" class="active" aria-current="page">作品馆</a></li>
+      </ul>
+      <button id="theme" class="theme-toggle" aria-label="切换明暗主题">☾</button>
+    </nav>
+    ﻿
+    <main>
+      <header>
+        <h1>AI 作品馆<i>Showcase</i></h1>
+        <div class="tabs" hidden>
+          <button id="live" aria-pressed="true">实时 3D</button
+          ><button id="film" aria-pressed="false">生成视频</button>
+        </div>
+      </header>
+      <div class="selectors" hidden>
+        <select id="model" aria-label="生成模型"></select
+        ><select id="kind" aria-label="作品类型"></select
+        ><label><input id="code" type="checkbox" /> 有源码</label
+        ><label><input id="single" type="checkbox" /> 单 HTML</label
+        ><label><input id="inside" type="checkbox" /> 站内体验</label
+        ><button id="reset" hidden>清空筛选</button><output aria-live="polite"></output>
+      </div>
+      <p id="loading" role="status">正在加载作品…</p>
+      <div id="grid"></div>
+      <p id="empty" hidden>没有匹配的作品，试试清空筛选。</p>
+      <footer>
+        微蕉阁 · 优先推荐附源码的作品　单 HTML 作品可联网加载通用库，作品代码和素材内嵌。<br />有源码表示作者公开了作品代码。勾选多项将只显示同时满足条件的作品。<br /><a
+          href="https://github.com/hobbytp/weijiaoge/issues/new"
+          >反馈失效或申请下架 ↗</a
+        >
+      </footer>
+    </main>
+    <dialog aria-labelledby="name">
+      <div class="bar">
+        <h2 id="name"></h2>
+        <a id="original" target="_blank" rel="noopener">查看原作 ↗</a
+        ><button id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="stage"></div>
+      <div class="info"></div>
+    </dialog>
+  </body>
+</html>
