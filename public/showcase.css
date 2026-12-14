@@ -72,6 +72,11 @@ h1 i {
   background: var(--ink);
   color: var(--bg-primary);
 }
+#intro {
+  margin-top: 8px;
+  color: var(--ink-mid);
+  font-size: 14px;
+}
 .selectors {
   margin: 22px 0;
   gap: 12px;
@@ -155,6 +160,27 @@ input {
 .tile small {
   color: var(--ink-mid);
   font-size: 13px;
+  word-break: keep-all;
+}
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 12px;
+}
+.tile .technologies {
+  margin-top: 6px;
+}
+.technologies span {
+  padding: 1px 7px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--bg-surface);
+}
+.tile,
+dialog {
+  overflow-wrap: anywhere;
 }
 .spotlight {
   width: 100%;
@@ -232,6 +258,12 @@ body:has(dialog[open]) {
 .info {
   padding: 14px 22px;
 }
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg-surface);
+}
 .bar h2 {
   font-size: 19px;
   flex: 1;
@@ -270,6 +302,41 @@ body:has(dialog[open]) {
 }
 #stage iframe {
   height: min(62dvh, 650px);
+}
+.post #stage {
+  background: var(--bg-surface);
+}
+.post #stage iframe {
+  max-width: 550px;
+  margin: auto;
+  height: clamp(550px, 55vw + 390px, 695px);
+}
+@media (min-width: 860px) {
+  .post[open] {
+    display: grid;
+    grid-template-columns: 550px 1fr;
+    align-items: start;
+    padding: 0 12px 12px;
+  }
+  .post .bar {
+    grid-column: 1 / -1;
+  }
+}
+.info .prompt {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.prompt summary {
+  cursor: pointer;
+}
+.prompt p {
+  margin: 10px 0;
+  white-space: pre-wrap;
+}
+.prompt button {
+  color: var(--accent);
 }
 #stage:fullscreen iframe {
   height: 100%;
@@ -423,7 +490,7 @@ footer {
     padding: 10px 12px;
   }
   .selectors select {
-    flex: 1;
+    flex: 1 1 40%;
   }
   .cell .source {
     padding: 9px 0;
@@ -457,7 +524,7 @@ dialog {
   margin: auto;
   max-width: 96vw;
 }
-#stage .loading,
+#stage p,
 .lettering {
   display: grid;
   place-items: center;
