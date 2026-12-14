@@ -92,6 +92,10 @@ body {
   color: var(--ink); text-decoration: none; letter-spacing: 0.02em;
 }
 .site-nav .nav-logo span { color: var(--accent); }
+@media (max-width: 520px) {
+  .site-nav { flex-wrap: wrap; row-gap: 10px; }
+  .site-nav .nav-links { order: 3; width: 100%; justify-content: center; }
+}
 .nav-links { display: flex; gap: 32px; list-style: none; }
 .nav-links a {
   font-size: 0.78rem; font-weight: 500; text-transform: uppercase;
