@@ -59,10 +59,12 @@ export async function extractCasesFromImportantArticles(webItems = []) {
         };
         
         // 使用多案例提取功能
-        const extractedCases = extractMultipleCasesFromArticle(itemWithFullContent);
-        cases.push(...extractedCases);
+        const extractedCases = await extractMultipleCasesFromArticle(itemWithFullContent);
+        if (Array.isArray(extractedCases)) {
+          cases.push(...extractedCases);
+        }
         
-        console.log(`从文章 "${extractedContent.title}" 提取了 ${extractedCases.length} 个案例`);
+        console.log(`从文章 "${extractedContent.title}" 提取了 ${extractedCases?.length || 0} 个案例`);
       } else {
         // 如果无法获取内容，使用预定义的内容作为后备
         const itemWithFullContent = {
@@ -70,10 +72,12 @@ export async function extractCasesFromImportantArticles(webItems = []) {
           description: article.fullContent
         };
         
-        const extractedCases = extractMultipleCasesFromArticle(itemWithFullContent);
-        cases.push(...extractedCases);
+        const extractedCases = await extractMultipleCasesFromArticle(itemWithFullContent);
+        if (Array.isArray(extractedCases)) {
+          cases.push(...extractedCases);
+        }
         
-        console.log(`从预定义内容 "${article.title}" 提取了 ${extractedCases.length} 个案例`);
+        console.log(`从预定义内容 "${article.title}" 提取了 ${extractedCases?.length || 0} 个案例`);
       }
     } catch (error) {
       console.error(`处理重要文章失败: ${article.title}`, error);

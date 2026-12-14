@@ -1,10 +1,159 @@
 // fetchers/adaptors/google-blog.mjs
-// Google 官方博客 (Google Cloud Blog / Google Blog / Google Developers Blog) 专用适配器
+// Google 官方博客 (Google Cloud Blog / Google Blog / Google Developers Blog / DeepMind) 专用适配器
 
 import { JSDOM } from 'jsdom';
 import { BaseAdaptor } from './base.mjs';
-import { CASE_CATEGORIES } from '../case-categorizer.mjs';
+import { CASE_CATEGORIES, categorizeCase } from '../case-categorizer.mjs';
 import { cleanPromptText } from '../text-utils.mjs';
+
+/**
+ * 从 Google Cloud Python SDK 代码块文本中提取所有干净的 prompt 字符串（支持多轮对话）
+ * @param {string} codeText
+ * @returns {string[]}
+ */
+function extractPythonPrompts(codeText) {
+  if (!codeText || typeof codeText !== 'string') return [];
+  const prompts = [];
+  const seen = new Set();
+
+  const addPrompt = (raw) => {
+    const cleaned = cleanPromptText(raw.replace(/\\n/g, '\n').replace(/\\"/g, '"').trim());
+    if (cleaned.length >= 12 && !seen.has(cleaned)) {
+      seen.add(cleaned);
+      prompts.push(cleaned);
+    }
+  };
+
+  // 1. 三引号多行字符串: prompt = """...""" 或 message = """..."""
+  const tripleRx = /(?:prompt|message)\s*=\s*"""([\s\S]*?)"""/g;
+  let m;
+  while ((m = tripleRx.exec(codeText)) !== null) {
+    addPrompt(m[1]);
+  }
+
+  // 2. 双引号单行字符串: prompt = "..." 或 message = "..."
+  const doubleRx = /(?:prompt|message)\s*=\s*"((?:[^"\\]|\\.)+)"/g;
+  while ((m = doubleRx.exec(codeText)) !== null) {
+    addPrompt(m[1]);
+  }
+
+  // 3. interactions.TextContent(text="...")
+  const textContentRx = /TextContent\s*\(\s*text\s*=\s*"((?:[^"\\]|\\.)+)"/g;
+  while ((m = textContentRx.exec(codeText)) !== null) {
+    addPrompt(m[1]);
+  }
+
+  return prompts;
+}
+
+const DEVS_GUIDE_NB3_META = [
+  {
+    match: '01-Image-Gen',
+    title: 'Nano Banana 3 精准胶片街拍与立体文字融合',
+    effect: '使用 35mm 慢速追拍质感与精准气泡立体字排版生成高真实度街拍大片',
+    category: 'artistic',
+    tags: ['Nano Banana 3', '海报排版', '材质光影']
+  },
+  {
+    match: '02-Sticker',
+    title: 'Nano Banana 3 原生透明背景贴纸（RGBA Alpha）',
+    effect: '直接通过 background="transparent" 生成带原生 Alpha 透明通道的模切贴纸，无需抠图',
+    category: 'design',
+    tags: ['Nano Banana 3', '透明背景', '产品设计']
+  },
+  {
+    match: '03-Search',
+    title: 'Nano Banana 3 实时联网搜索生图：大会活动海报',
+    effect: '结合 GoogleSearch 实时检索最新活动日期与地点，并开启高阶 Thinking 渲染精准 Google Sans 排版',
+    category: 'business',
+    tags: ['Nano Banana 3', '实时联网', '海报排版']
+  },
+  {
+    match: '04-Video',
+    title: 'Nano Banana 3 视频帧理解转信息图（Video-to-Image）',
+    effect: '直接输入 YouTube / MP4 视频内容，由模型自动解析视频中的检索词并汇总生成浅蓝白主题信息图',
+    category: 'education',
+    tags: ['Nano Banana 3', '视频生图', '海报排版']
+  },
+  {
+    match: '05-Ref-Images',
+    title: 'Nano Banana 3 多图参考穿搭合成与一致性控制',
+    effect: '单次传入 6 张服饰与人物参考图，精准组合裤装、衬衫、风衣、靴子与手包并保持细节一致',
+    category: 'clothing',
+    tags: ['Nano Banana 3', '多图参考', '人物角色']
+  },
+  {
+    match: '06-Chat',
+    title: 'Nano Banana 3 多轮对话迭代设计球队 Logo',
+    effect: '通过多轮上下文对话先生成西雅图大脚怪篮球队徽初稿，再定向精修局部视觉元素',
+    category: 'design',
+    tags: ['Nano Banana 3', '局部修图', '品牌规范']
+  },
+  {
+    match: '07-Mask',
+    title: 'Nano Banana 3 二值硬蒙版精准局部重绘（Hard Mask）',
+    effect: '传入底图与二值 PNG 蒙版，严格锁定蒙版外像素零漂移，仅在指定区域添加蓝绿皮革条纹',
+    category: 'design',
+    tags: ['Nano Banana 3', '精准蒙版', '局部修图']
+  },
+  {
+    match: '08-Layers',
+    title: 'Nano Banana 3 智能图层拆解（Multi-Layer Decomposition）',
+    effect: '单次请求将室内场景拆解为完整背景板与多个可独立编辑的透明前景栅格图层',
+    category: 'scene',
+    tags: ['Nano Banana 3', '图层拆解', '透明背景']
+  },
+  {
+    match: '09-SVG',
+    title: 'Nano Banana 3 可编辑分层 SVG 杂志封面设计',
+    effect: '基于品牌风格指南生成自带可编辑实时文字（<text>）与命名分组图层的自包含矢量 SVG 封面',
+    category: 'design',
+    tags: ['Nano Banana 3', 'SVG分层', '海报排版', '品牌规范']
+  },
+  {
+    match: '10-Upscale',
+    title: 'Nano Banana 3 原生 8K 高清直出放大（Direct Upsampling）',
+    effect: '通过 task="upscale" 与 image_size="8K" 直接对低分辨率原图进行无损构图超分放大并保存至云存储',
+    category: 'enhancement',
+    tags: ['Nano Banana 3', '8K超分'],
+    fallbackPrompt: 'Upscale the uploaded low-resolution image directly to 8K resolution (task="upscale", image_size="8K") while strictly preserving original composition, fine textures, and aspect ratio.'
+  }
+];
+
+function extractCaptionPrompts(captionText) {
+  if (!captionText) return [];
+  const cleaned = captionText
+    .replace(/\s+/g, ' ')
+    .replace(/^Caption:\s*[\s\S]*?(?=Prompt(?:\s*\d+)?\s*:)/i, '')
+    .trim();
+
+  // 支持多步 Prompt 1: ... Prompt 2: ...
+  const multiMatches = [...cleaned.matchAll(/Prompt\s*\d+\s*:\s*([\s\S]*?)(?=Prompt\s*\d+\s*:|$)/gi)];
+  if (multiMatches.length > 0) {
+    return multiMatches
+      .map(m => cleanPromptText(m[1]))
+      .filter(p => p.length >= 12);
+  }
+
+  const singleMatch = cleaned.match(/Prompt\s*:\s*([\s\S]+)$/i);
+  if (singleMatch) {
+    const p = cleanPromptText(singleMatch[1]);
+    return p.length >= 12 ? [p] : [];
+  }
+
+  return [];
+}
+
+function buildBlogTitleFromAltOrPrompt(alt, promptText, isPro) {
+  const cleanAlt = (alt || '').replace(/\s+/g, ' ').trim();
+  const prefix = isPro ? 'Nano Banana Pro: ' : 'Google 官方示例: ';
+  if (cleanAlt && cleanAlt.length >= 6 && cleanAlt.length <= 70 && !/^https?:\/\//i.test(cleanAlt)) {
+    const capAlt = cleanAlt.charAt(0).toUpperCase() + cleanAlt.slice(1);
+    return `${prefix}${capAlt}`;
+  }
+  const snippet = promptText.split(/[.!?\n]/)[0].trim().slice(0, 52);
+  return `${prefix}${snippet}${promptText.length > 52 ? '...' : ''}`;
+}
 
 export class GoogleBlogAdaptor extends BaseAdaptor {
   constructor() {
@@ -15,12 +164,12 @@ export class GoogleBlogAdaptor extends BaseAdaptor {
 
   /**
    * 匹配 Google 官方博客域名
-   * @param {string} url 
+   * @param {string} url
    * @returns {boolean}
    */
   static match(url) {
     if (!url || typeof url !== 'string') return false;
-    return /(?:cloud\.google\.com\/blog|blog\.google|developers\.googleblog\.com)/i.test(url);
+    return /(?:cloud\.google\.com\/blog|blog\.google|developers\.googleblog\.com|deepmind\.google)/i.test(url);
   }
 
   /**
@@ -37,12 +186,25 @@ export class GoogleBlogAdaptor extends BaseAdaptor {
       const dom = new JSDOM(content);
       const doc = dom.window.document;
 
-      // 如果是 Nano Banana 终极提示词指南，执行结构化高精度提取
+      // 1. Google Cloud 《Ultimate prompting guide for Nano Banana》
       if (url.includes('ultimate-prompting-guide') || doc.title?.includes('ultimate Nano Banana prompting guide')) {
         return this.extractUltimatePromptingGuideCases(doc, url, options);
       }
 
-      // 针对通用 Google 博客文章的 DOM 解析
+      // 2. Google Cloud 《Developer's guide to Nano Banana 3》
+      if (url.includes('devs-guide-to-nano-banana-3') || /developer'?s guide to nano banana 3/i.test(doc.title || '')) {
+        return this.extractDevsGuideNB3Cases(doc, url, options);
+      }
+
+      // 3. Google Blog (blog.google) 轮播卡片 / 图文 Figure 格式（如 Nano Banana Pro Prompt Tips、10 Examples）
+      if (/blog\.google/i.test(url)) {
+        const uniblogCases = this.extractGoogleUniblogCases(doc, url, options);
+        if (uniblogCases.length > 0) {
+          return uniblogCases;
+        }
+      }
+
+      // 4. 针对通用 Google 博客文章的 DOM 解析兜底
       return this.extractGenericGoogleBlogCases(doc, url, options);
     } catch (err) {
       console.error('[GoogleBlogAdaptor] 解析出错:', err.message);
@@ -51,13 +213,274 @@ export class GoogleBlogAdaptor extends BaseAdaptor {
   }
 
   /**
-   * 针对《Ultimate prompting guide for Nano Banana》文章的结构化案例提取
-   * 文章通过交替的文本段落与图片容器（.OYL9D > section）组织 12 组高质量生图/修图实操案例
+   * 针对 Google Cloud 官方《Developer's guide to Nano Banana 3》的结构化提取
+   * 从 .OYL9D 交替的代码区块与 2200px 官方效果图中精准配对提取 10 个核心 Nano Banana 3 案例
    */
-  extractUltimatePromptingGuideCases(doc, url, options = {}) {
+  extractDevsGuideNB3Cases(doc, url, options = {}) {
     const cases = [];
     const container = doc.querySelector('.OYL9D') || doc.querySelector('article') || doc.body;
     const children = Array.from(container.children);
+    const usedImages = new Set();
+
+    for (let i = 0; i < children.length; i++) {
+      const child = children[i];
+      const imgs = Array.from(child.querySelectorAll('img'))
+        .map(img => img.src || img.getAttribute('src'))
+        .filter(src => src && src.startsWith('https://storage.googleapis.com/'));
+      const uniqueImgs = [...new Set(imgs)].filter(src => !usedImages.has(src));
+
+      if (uniqueImgs.length === 0) continue;
+
+      const primaryImg = uniqueImgs[0];
+      const meta = DEVS_GUIDE_NB3_META.find(m => primaryImg.includes(m.match));
+      if (!meta) continue;
+
+      // 向前扫描最多 3 个兄弟区块，提取 Python SDK 代码中的 prompt / message / TextContent
+      let extractedPrompts = [];
+      for (let back = 1; back <= 3 && i - back >= 0; back++) {
+        const prevText = children[i - back]?.textContent || '';
+        const found = extractPythonPrompts(prevText);
+        if (found.length > 0) {
+          extractedPrompts = found;
+          break;
+        }
+      }
+
+      if (extractedPrompts.length === 0 && meta.fallbackPrompt) {
+        extractedPrompts = [meta.fallbackPrompt];
+      }
+
+      if (extractedPrompts.length === 0) continue;
+
+      usedImages.add(primaryImg);
+
+      cases.push({
+        id: `google_nb3_${meta.match.toLowerCase()}`,
+        title: meta.title,
+        category: meta.category,
+        categoryName: CASE_CATEGORIES[meta.category] || '设计相关',
+        prompts: extractedPrompts.map(text => ({ text })),
+        effects: [meta.effect],
+        images: uniqueImgs,
+        tags: meta.tags,
+        model: 'nano-banana-3',
+        sourceUrl: url,
+        source: 'web',
+        sourceType: 'article',
+        confidence: 0.98,
+        extractor: this.name,
+        extractedAt: new Date().toISOString()
+      });
+    }
+
+    return cases;
+  }
+
+  /**
+   * 针对 Google 官方博客 (blog.google) 轮播图 (<uni-media-carousel-slide>) 与图文 (<figure>) 的通用提取
+   */
+  extractGoogleUniblogCases(doc, url, options = {}) {
+    // 清理内联 script/style，防止视频播放器配置 JSON 混入 caption 文本
+    doc.querySelectorAll('script, style, noscript').forEach(el => el.remove());
+
+    const cases = [];
+    const seenImages = new Set();
+    const isPro = /nano-banana-pro/i.test(url) || /nano banana pro/i.test(doc.title || '');
+    const isNB3 = /nano-banana-3/i.test(url) || /nano banana 3/i.test(doc.title || '');
+    const modelTag = isNB3 ? 'Nano Banana 3' : (isPro ? 'Nano Banana Pro' : '');
+
+    const addFromContainer = (container) => {
+      const img = container.querySelector('img[src*="gweb-uniblog-publish-prod"]');
+      if (!img) return;
+      const src = img.src || img.getAttribute('src') || '';
+      if (!src || seenImages.has(src) || src.includes('width-200') || src.includes('fill-300x300')) return;
+
+      const captionEl = container.querySelector('[class*="caption"], figcaption') || container;
+      const prompts = extractCaptionPrompts(captionEl.textContent || '');
+      if (prompts.length === 0) return;
+
+      seenImages.add(src);
+      const title = buildBlogTitleFromAltOrPrompt(img.alt, prompts[0], isPro);
+      const category = categorizeCase(title, img.alt || '', prompts);
+      const effects = [
+        img.alt && img.alt.length >= 8
+          ? `Google 官方示例效果：${img.alt.trim()}`
+          : 'Google 官方博客精选生图与编辑案例'
+      ];
+
+      cases.push({
+        id: `google_uniblog_${cases.length + 1}`,
+        title,
+        category,
+        categoryName: CASE_CATEGORIES[category] || '其他',
+        prompts: prompts.map(text => ({ text })),
+        effects,
+        images: [src],
+        tags: modelTag ? [modelTag] : undefined,
+        model: isNB3 ? 'nano-banana-3' : (isPro ? 'nano-banana-pro' : undefined),
+        sourceUrl: url,
+        source: 'web',
+        sourceType: 'article',
+        confidence: 0.94,
+        extractor: this.name,
+        extractedAt: new Date().toISOString()
+      });
+    };
+
+    // 模式 A：Google Blog 轮播卡片 (如 prompting-tips-nano-banana-pro)
+    const slides = Array.from(doc.querySelectorAll('uni-media-carousel-slide, .uni-media-carousel__slide'));
+    for (const slide of slides) {
+      addFromContainer(slide);
+    }
+
+    // 模式 B：Google Blog 独立图文容器 (如 gemini-nano-banana-examples 的 <uni-inline-image>)
+    const figures = Array.from(doc.querySelectorAll('uni-inline-image, .uni-inline-image, figure, .uni-article-image'));
+    for (const fig of figures) {
+      addFromContainer(fig);
+    }
+
+    return cases;
+  }
+
+  /**
+   * 针对 2026 年新版《Ultimate prompting guide for Nano Banana》（Nano Banana 3 终极指南）的动态结构化提取
+   * 逐个配对 .OYL9D 内的 2200px 官方效果图与紧邻的前置段落提示词
+   */
+  extractUltimateGuideNB3Edition(children, url) {
+    const cases = [];
+    const usedImages = new Set();
+
+    const extractQuotedPrompt = (paragraphText) => {
+      if (!paragraphText) return '';
+      // 优先提取 Prompt: "..." 或 Label: "..." 中的最外层引号提示词（支持内部带短双引号如 "MOTION"）
+      const colonQuoteIdx = paragraphText.search(/(?:Prompt|[:：—-])\s*"/);
+      if (colonQuoteIdx !== -1) {
+        const firstQuote = paragraphText.indexOf('"', colonQuoteIdx);
+        const lastQuote = paragraphText.lastIndexOf('"');
+        if (firstQuote !== -1 && lastQuote > firstQuote + 25) {
+          return cleanPromptText(paragraphText.slice(firstQuote + 1, lastQuote));
+        }
+      }
+      // 其次检查整段引号
+      const firstQ = paragraphText.indexOf('"');
+      const lastQ = paragraphText.lastIndexOf('"');
+      if (firstQ !== -1 && lastQ > firstQ + 30) {
+        return cleanPromptText(paragraphText.slice(firstQ + 1, lastQ));
+      }
+      return '';
+    };
+
+    const filenameToTitle = (imgUrl) => {
+      const stem = (imgUrl.split('/').pop() || '')
+        .replace(/\.max-\d+x\d+.*$/i, '')
+        .replace(/^[0-9]+[a-z]?_-_/i, '')
+        .replace(/_[A-Za-z0-9]{3,8}$/, '')
+        .replace(/[_-]+/g, ' ')
+        .trim();
+      return stem ? `Nano Banana 3: ${stem}` : 'Nano Banana 3 官方终极指南案例';
+    };
+
+    for (let i = 1; i < children.length; i++) {
+      const child = children[i];
+      const imgs = Array.from(child.querySelectorAll('img'))
+        .map(img => img.src || img.getAttribute('src'))
+        .filter(src => src && src.startsWith('https://storage.googleapis.com/gweb-cloudblog-publish/images/') && !src.includes('0_hero'));
+      const uniqueImgs = [...new Set(imgs)].filter(src => !usedImages.has(src));
+      if (uniqueImgs.length === 0) continue;
+
+      const primaryImg = uniqueImgs[0];
+      // 跳过纯首图或无独立提示词段落的纯展示插图
+      if (/01_-_Hero|17a_-_|17b_-_/.test(primaryImg)) continue;
+
+      const prevSection = children[i - 1];
+      if (!prevSection) continue;
+
+      const paragraphs = Array.from(prevSection.querySelectorAll('p, li'))
+        .map(p => p.textContent.replace(/\s+/g, ' ').trim())
+        .filter(t => t.length >= 30);
+
+      if (paragraphs.length === 0) continue;
+
+      // 从后向前查找最具体的提示词段落（跳过通用 "Video or PDF" 等下一节过渡项，优先匹配当前图片主题）
+      let bestPrompt = '';
+      let bestLabel = '';
+      let bestEffect = '';
+
+      // 优先选择带引号 prompt 且与图片主题匹配的段落
+      for (let idx = paragraphs.length - 1; idx >= 0; idx--) {
+        const p = paragraphs[idx];
+        // 如果是 14_-_Grounded_infographic，优先选包含 Search-grounded infographic 的段落
+        if (primaryImg.includes('Grounded_infographic') && /Video or PDF:/i.test(p) && idx > 0) {
+          continue;
+        }
+        const quoted = extractQuotedPrompt(p);
+        if (quoted.length >= 25) {
+          bestPrompt = quoted;
+          const labelMatch = p.match(/^([^:：]{3,75})[:：]/);
+          bestLabel = labelMatch ? labelMatch[1].trim() : '';
+          bestEffect = p.slice(0, 140);
+          break;
+        }
+      }
+
+      // 若为多轮工作流 / 品牌延伸 / 8K 超分等工作流说明段（无双引号包裹），取最后一段工作流指令
+      if (!bestPrompt) {
+        const lastP = paragraphs[paragraphs.length - 1];
+        if (/(?:Chained design session|Spark to brand|Upscaling to 8K|wireframe-to-photo)/i.test(lastP)) {
+          const colonIdx = lastP.indexOf(':');
+          bestLabel = colonIdx > 0 && colonIdx < 80 ? lastP.slice(0, colonIdx).trim() : '';
+          bestPrompt = cleanPromptText(colonIdx > 0 && colonIdx < 80 ? lastP.slice(colonIdx + 1) : lastP);
+          bestEffect = bestLabel || lastP.slice(0, 120);
+        }
+      }
+
+      if (!bestPrompt || bestPrompt.length < 25) continue;
+
+      usedImages.add(primaryImg);
+
+      const title = bestLabel
+        ? `Nano Banana 3: ${bestLabel.replace(/^Step\s*\d+\s*\(([^)]+)\)$/i, '$1')}`
+        : filenameToTitle(primaryImg);
+      const category = categorizeCase(title, primaryImg, [bestPrompt]);
+
+      cases.push({
+        id: `google_ultimate_nb3_${cases.length + 1}`,
+        title,
+        category,
+        categoryName: CASE_CATEGORIES[category] || '设计相关',
+        prompts: [{ text: bestPrompt }],
+        effects: [bestEffect || 'Google Cloud 官方 Nano Banana 3 终极提示词指南实操案例'],
+        images: uniqueImgs,
+        tags: ['Nano Banana 3'],
+        model: 'nano-banana-3',
+        sourceUrl: url,
+        source: 'web',
+        sourceType: 'article',
+        confidence: 0.96,
+        extractor: this.name,
+        extractedAt: new Date().toISOString()
+      });
+    }
+
+    return cases;
+  }
+
+  /**
+   * 针对《Ultimate prompting guide for Nano Banana》文章的结构化案例提取
+   * 同时兼容 2025 初代版（12 组案例）与 2026 年升级后的 Nano Banana 3 终极指南（动态解析全部官方 NB3 图文案例）
+   */
+  extractUltimatePromptingGuideCases(doc, url, options = {}) {
+    const container = doc.querySelector('.OYL9D') || doc.querySelector('article') || doc.body;
+    const children = Array.from(container.children);
+    const containerText = container.textContent || '';
+
+    // 判断是否为 2026 升级版 Nano Banana 3 终极指南
+    const isNB3Edition = /What's new in Nano Banana 3|Layer_decomposition|Transparent_cutouts_for_ecommerce/i.test(container.innerHTML || containerText);
+    if (isNB3Edition) {
+      return this.extractUltimateGuideNB3Edition(children, url);
+    }
+
+    const cases = [];
 
     for (let i = 0; i < children.length; i++) {
       const child = children[i];
@@ -110,7 +533,7 @@ export class GoogleBlogAdaptor extends BaseAdaptor {
           title = '精准文字排版与多语言本地化：美妆产品商用大片';
           prompt = 'A high-end, glossy commercial beauty shot of a sleek, minimalist nude-colored face moisturizer jar resting on a warm studio background. The lighting is soft and radiant. Next to the product, render three lines of text with the following exact styling: For the top line, the word "GLOW" in a flowing, elegant Brush Script font. For the middle line, the text "10% OFF" in a heavy, blocky Impact font. For the bottom line, the text "Your First Order" in a thin, minimalist Century Gothic font. Then translate the text into Korean and Arabic.';
           effect = '实现高精度多字体排版（手写字体、厚重粗体、极简无衬线），并支持同步韩文与阿拉伯文多语言本地化';
-          category = 'commercial';
+          category = 'business';
         } else if (text.includes('typographic poster') && text.includes('New York')) {
           title = '镂空文字窗口海报设计：纽约天际线剪影';
           prompt = 'A typographic poster with a solid black background, bold letters spell "New York", filling the center of the frame. The text acts as a cut-out window. A photograph of New York skyline is visible ONLY inside the letterforms.';
@@ -167,6 +590,8 @@ export class GoogleBlogAdaptor extends BaseAdaptor {
    * 通用 Google 博客文章提取兜底
    */
   extractGenericGoogleBlogCases(doc, url, options = {}) {
+    doc.querySelectorAll('script, style, noscript').forEach(el => el.remove());
+
     const cases = [];
     const article = doc.querySelector('article') || doc.body;
     const headings = Array.from(article.querySelectorAll('h2, h3'));
@@ -196,11 +621,12 @@ export class GoogleBlogAdaptor extends BaseAdaptor {
 
       if (promptText && sectionImages.length > 0) {
         const uniqueImages = [...new Set(sectionImages)];
+        const category = categorizeCase(headingText, '', [promptText]);
         cases.push({
           id: `google_blog_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
           title: headingText,
-          category: 'design',
-          categoryName: '设计相关',
+          category,
+          categoryName: CASE_CATEGORIES[category] || '设计相关',
           prompt: promptText,
           prompts: [{ text: promptText }],
           effects: ['使用 Google Nano Banana 模型生图'],

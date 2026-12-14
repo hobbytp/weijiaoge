@@ -1,9 +1,14 @@
+// fetchers/adaptors/registry.mjs
 
 import { GenericAdaptor } from './generic.mjs';
 import { GoogleBlogAdaptor } from './google-blog.mjs';
+import { PromptHeroAdaptor } from './prompthero.mjs';
+import { BananaPromptsAdaptor } from './bananaprompts.mjs';
 
 const adaptors = [
-  GoogleBlogAdaptor
+  GoogleBlogAdaptor,
+  PromptHeroAdaptor,
+  BananaPromptsAdaptor
 ];
 
 export function getAdaptor(url) {

@@ -282,8 +282,11 @@ function extractEffects(text) {
 function cleanTitle(title) {
   if (!title) return title;
   
-  // 移除数字emoji前缀 (如 ⑥、1️⃣、2️⃣、3️⃣7️⃣等)
-  let cleaned = title.replace(/^[①②③④⑤⑥⑦⑧⑨⑩0-9\uFE0F\u20E3#\s*️⃣]+/g, '');
+  // 移除数字emoji前缀 (如 ⑥、1️⃣、2️⃣、3️⃣7️⃣等) 以及孤立编号前缀 (如 "1. ", "2) "), 保留 2D/3D/4K/8K/2000s 等有意义数字词
+  let cleaned = title
+    .replace(/^[①②③④⑤⑥⑦⑧⑨⑩\uFE0F\u20E3#\s*️⃣]+/g, '')
+    .replace(/^(?:[0-9]\uFE0F?\u20E3\s*)+/g, '')
+    .replace(/^\d+(?:[\.\)）、]\s*|\s+)(?![dDkKsS]\b)/, '');
   
   // 移除常见的无意义前缀
   cleaned = cleaned.replace(/^(?:例\s*\d+[:：]\s*|Case\s*\d+[:：]\s*|案例\s*\d+[:：]\s*)/i, '');
@@ -367,21 +370,63 @@ function inferEffectsFromContent(text) {
   return effects;
 }
 
+// 从 GitHub 仓库 URL 解析 owner / repo / defaultBranch
+function parseGitHubRepoInfo(url, defaultBranch = 'main') {
+  if (!url || typeof url !== 'string') return null;
+  const match = url.match(/github\.com\/([^\/#\?]+)\/([^\/#\?]+)/i);
+  if (!match) return null;
+  return {
+    owner: match[1],
+    repo: match[2].replace(/\.git$/i, ''),
+    branch: defaultBranch || 'main'
+  };
+}
+
+// 过滤徽章、favicon、赞助广告等非案例配图
+function isNoiseImageUrl(url) {
+  if (!url || typeof url !== 'string') return true;
+  return /(?:img\.shields\.io|shields\.io\/badge|star-history\.com|api\.star-history|favicon|badge\.svg|cyberbara|sponsor|avatar\.githubusercontent\.com|contrib\.rocks|visitor-badge|komarev\.com)/i.test(url);
+}
+
+// 将仓库 README 中的相对图片路径准确解析为对应仓库的 raw.githubusercontent.com 地址
+function resolveRepoImageUrl(src, repoInfo) {
+  if (!src || typeof src !== 'string') return '';
+  let trimmed = src.trim().replace(/^<|>$/g, '');
+  if (!trimmed || trimmed.startsWith('data:')) return '';
+
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    // 将 github.com/owner/repo/blob/branch/... 转为 raw.githubusercontent.com
+    const blobMatch = trimmed.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/blob\/([^\/]+)\/(.+)$/i);
+    if (blobMatch) {
+      return `https://raw.githubusercontent.com/${blobMatch[1]}/${blobMatch[2]}/${blobMatch[3]}/${blobMatch[4]}`;
+    }
+    return trimmed;
+  }
+
+  // 清理前导 ./ 或 /
+  const relPath = trimmed.replace(/^\.?\//, '');
+  if (!relPath) return '';
+
+  if (repoInfo && repoInfo.owner && repoInfo.repo) {
+    return `https://raw.githubusercontent.com/${repoInfo.owner}/${repoInfo.repo}/${repoInfo.branch || 'main'}/${relPath}`;
+  }
+  if (relPath.startsWith('images/')) {
+    return `https://raw.githubusercontent.com/PicoTrex/Awesome-Nano-Banana-images/main/${relPath}`;
+  }
+  return '';
+}
+
 // 智能图片提取函数 - 针对不同布局优化
-function extractImages(text, title = '', description = '') {
+function extractImages(text, title = '', description = '', repoInfo = null) {
   const images = [];
   
   // 基础图片提取
   for (const pattern of IMAGE_PATTERNS) {
     let match;
     while ((match = pattern.exec(text)) !== null) {
-      const imageUrl = match[1].trim();
-      if (imageUrl.startsWith('http')) {
+      const imageUrl = resolveRepoImageUrl(match[1], repoInfo);
+      if (imageUrl && !isNoiseImageUrl(imageUrl)) {
         images.push(imageUrl);
-      } else if (imageUrl.startsWith('images/')) {
-        // 处理相对路径的图片，转换为GitHub完整URL
-        const githubUrl = `https://raw.githubusercontent.com/PicoTrex/Awesome-Nano-Banana-images/main/${imageUrl}`;
-        images.push(githubUrl);
       }
     }
   }
@@ -522,26 +567,177 @@ export function extractCaseFromContent(item) {
 
 // 专门处理GitHub README的函数
 export async function extractCasesFromGitHubReadme(item) {
-  const { title, description, url } = item;
-  const cases = [];
-  
-  // 直接使用原始内容，不清理代码块，因为我们需要提取其中的prompt
-  const fullText = description;
-  
-  // 检测README格式
-  
-  // 检测README格式并相应处理 - 优先检查更具体的格式
-  if (item.url?.includes('Awesome-Nano-Banana-images') || /###\s*例\s*\d+[:：]/.test(fullText)) {
-    // PicoTrex仓库格式：使用"### 例 X:"
+  const { description } = item;
+  const fullText = description || '';
+  if (!fullText) return [];
+
+  // 1. PicoTrex 仓库格式：使用 "### 例 X:"
+  if (item.url?.includes('Awesome-Nano-Banana-images') || /###\s*例\s*\d+\s*[:：]/.test(fullText)) {
     return normalizeCaseItems(extractPicoTrexFormat(fullText, item), item);
-  } else if (fullText.includes('Case 1:') || fullText.includes('Case 2:')) {
-    // Super-Maker-AI仓库格式：使用"Case X:"
+  }
+
+  // 2. Super-Maker-AI 仓库格式：使用 "Case X:" + ```yaml 代码块
+  if (item.url?.includes('Super-Maker-AI') || (/Case \d+:/.test(fullText) && /```yaml\b/i.test(fullText))) {
     return normalizeCaseItems(extractSuperMakerFormat(fullText, item), item);
-  } else if (fullText.includes('1️⃣') || fullText.includes('2️⃣')) {
-    // ZHO仓库格式：使用数字emoji
+  }
+
+  // 3. ZHO 仓库格式：使用数字 emoji（排除同时有标准 ### NB3 / ### No. 结构的其他仓库）
+  if (item.url?.includes('ZHO-nano-banana-Creation') || ((fullText.includes('1️⃣') || fullText.includes('2️⃣')) && !/^###\s*(?:NB3-|No\.\s*\d+|Case\s+\d+)/m.test(fullText))) {
     return normalizeCaseItems(await extractZHOFormat(fullText, item), item);
   }
-  return normalizeCaseItems(cases, item);
+
+  // 4. 通用结构化 Awesome README 解析器（适配 Nano Banana 3 / Pro 及动态发现的开源提示词仓库）
+  return normalizeCaseItems(extractGenericAwesomeReadme(fullText, item), item);
+}
+
+// 通用结构化 Awesome-Nano-Banana README 提取器
+// 支持格式：### NB3-001 · Title / ### 1. Title / ### No. 1: Title / ### 1.1. Title / ### Case 100: Title 等
+function extractGenericAwesomeReadme(fullText, item) {
+  const cases = [];
+  const repoInfo = parseGitHubRepoInfo(item.url || '', item.defaultBranch || 'main');
+  const repoSignature = `${item.title || ''} ${item.url || ''} ${item.model || ''}`;
+  const isNB3Repo = /nano[\s\-_]*banana[\s\-_]*3(?![dD]\b)|gempix\s*3|\bnb3\b/i.test(repoSignature);
+  const isProRepo = !isNB3Repo && /nano[\s\-_]*banana[\s\-_]*pro/i.test(repoSignature);
+  const repoModelTag = isNB3Repo ? 'Nano Banana 3' : (isProRepo ? 'Nano Banana Pro' : '');
+  const repoModel = isNB3Repo ? 'nano-banana-3' : (isProRepo ? 'nano-banana-pro' : undefined);
+
+  // 优先按 ### 标题以及显式编号的 #### 案例标题切分（保留 YouMind 等仓库内部的 #### Prompt / #### Generated Images 子块）
+  let sections = fullText
+    .split(/(?=^###\s+|^####\s+(?:NB3-\d+|Case\s+\d+|No\.\s*\d+|\d+(?:\.\d+)*\.?\s+))/m)
+    .filter(s => /^#{3,4}\s+/.test(s));
+  if (sections.length < 3) {
+    sections = fullText.split(/(?=^##\s+)/m).filter(s => /^##\s+/.test(s));
+  }
+
+  const NON_CASE_HEADING_RX = /^(?:sponsor|table of contents|contents|what is|what's new|quick start|how to|getting started|installation|setup|contributing|license|credits|acknowledg|resources|star history|benchmark|open-source ecosystem|browse by|visual showcase|statistics|raycast|faq|changelog|更新日志|目录|关于|赞赏|交流群|tools introduction|related)/i;
+  const NON_PROMPT_CODE_RX = /^(?:\s*(?:pip install|npm |npx |yarn |pnpm |brew |curl |git clone|docker |export |import |from\s+\S+\s+import|const\s+\w+\s*=|let\s+\w+\s*=|def\s+\w+|class\s+\w+|<\?xml|<!DOCTYPE|https?:\/\/))/i;
+
+  const seenPrompts = new Set();
+
+  for (const section of sections) {
+    const firstNewline = section.indexOf('\n');
+    if (firstNewline === -1) continue;
+
+    const headingLine = section.slice(0, firstNewline).trim();
+    const sectionContent = section.slice(firstNewline + 1).trim();
+    const rawHeading = headingLine.replace(/^#{2,4}\s+/, '').trim();
+
+    if (!rawHeading || rawHeading.length < 3) continue;
+    // 移除常见前缀 emoji 进行非案例章节过滤
+    const headingNoEmoji = rawHeading.replace(/^[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\s]+/u, '').trim();
+    if (NON_CASE_HEADING_RX.test(headingNoEmoji)) continue;
+
+    // 清理标题前缀（如 "NB3-001 · ", "No. 1: ", "1.1. ", "Case 100: ", "(via @xxx)", "(by [@xxx](...))"）
+    let cleanedTitle = headingNoEmoji
+      .replace(/^(?:NB3-\d+\s*[·•:\-—]\s*|No\.\s*\d+\s*[:：]\s*|Case\s*\d+\s*[:：]\s*|\d+(?:\.\d+)*\.?\s+)/i, '')
+      .replace(/\s*[\(（]\s*(?:by|via)\s+(?:\[[^\]]+\]\([^)]+\)|[^\)）]+)[\)）]\s*$/i, '')
+      .trim();
+    cleanedTitle = cleanTitle(cleanedTitle);
+    if (!cleanedTitle || cleanedTitle.length < 2) continue;
+
+    // 1. 提取当前章节内的所有有效图片（相对路径自动绑定当前仓库）
+    const rawImages = [];
+    const imgTagRx = /<img\b[^>]*>/gi;
+    let m;
+    while ((m = imgTagRx.exec(sectionContent)) !== null) {
+      const tag = m[0];
+      const srcMatch = tag.match(/\bsrc=["']([^"']+)["']/i);
+      const altMatch = tag.match(/\balt=["']([^"']*)["']/i);
+      if (srcMatch) {
+        rawImages.push({ src: srcMatch[1], alt: altMatch ? altMatch[1] : '' });
+      }
+    }
+    const mdImgRx = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
+    while ((m = mdImgRx.exec(sectionContent)) !== null) {
+      rawImages.push({ src: m[2], alt: m[1] || '' });
+    }
+
+    const geminiPreferred = [];
+    const outputPreferred = [];
+    const normalImages = [];
+    const seenUrls = new Set();
+
+    for (const imgObj of rawImages) {
+      const resolved = resolveRepoImageUrl(imgObj.src, repoInfo);
+      if (!resolved || !resolved.startsWith('http') || isNoiseImageUrl(resolved) || seenUrls.has(resolved)) continue;
+      seenUrls.add(resolved);
+
+      const metaStr = `${imgObj.src} ${imgObj.alt}`;
+      if (/gemini/i.test(metaStr) && !/gpt-?4o/i.test(imgObj.alt)) {
+        geminiPreferred.push(resolved);
+      } else if (/output|result|after|preview|生成|输出/i.test(metaStr)) {
+        outputPreferred.push(resolved);
+      } else if (!/gpt-?4o|awesome-gpt4o-images/i.test(metaStr)) {
+        normalImages.push(resolved);
+      }
+    }
+
+    const images = [...geminiPreferred, ...outputPreferred, ...normalImages].slice(0, 4);
+    if (images.length === 0) continue;
+
+    // 2. 提取当前章节内的有效 Prompt 代码块
+    const prompts = [];
+    const localSeen = new Set();
+    const codeBlockRx = /```([a-zA-Z0-9_-]*)\r?\n([\s\S]*?)```/g;
+    while ((m = codeBlockRx.exec(sectionContent)) !== null) {
+      const lang = (m[1] || '').toLowerCase();
+      if (['bash', 'sh', 'shell', 'python', 'py', 'js', 'javascript', 'ts', 'typescript', 'html', 'css', 'sql', 'diff'].includes(lang)) {
+        continue;
+      }
+      const promptText = cleanPromptText(m[2]);
+      if (promptText.length < 25 || NON_PROMPT_CODE_RX.test(promptText)) continue;
+      const norm = normalizePromptSimple(promptText);
+      if (!localSeen.has(norm)) {
+        localSeen.add(norm);
+        prompts.push(promptText);
+      }
+    }
+
+    // 兜底：若无代码块，尝试匹配 **Prompt:** 后的引用块或段落
+    if (prompts.length === 0) {
+      const labelMatch = sectionContent.match(/\*\*(?:Prompt|提示词)[^*]*\*\*\s*[:：]?\s*(?:\r?\n)+\s*(?:>\s*)?([^\n`]{30,})/i);
+      if (labelMatch) {
+        const promptText = cleanPromptText(labelMatch[1]);
+        if (promptText.length >= 25 && !NON_PROMPT_CODE_RX.test(promptText)) {
+          prompts.push(promptText);
+        }
+      }
+    }
+
+    if (prompts.length === 0) continue;
+
+    const primaryNorm = normalizePromptSimple(prompts[0]);
+    if (seenPrompts.has(primaryNorm)) continue;
+    seenPrompts.add(primaryNorm);
+
+    // 3. 提取简短描述作为效果说明
+    const descMatch = sectionContent.match(/####\s*[^\n]*Description[^\n]*\r?\n+([^\n#<`]{15,240})/i)
+      || sectionContent.match(/^\*([^\n*]{15,200})\*/m);
+    const effects = descMatch
+      ? [descMatch[1].replace(/\s+/g, ' ').trim()]
+      : extractEffects(`${cleanedTitle}\n${sectionContent.slice(0, 500)}`).slice(0, 2);
+
+    const category = categorizeCase(cleanedTitle, effects.join(' '), prompts);
+    const tags = repoModelTag ? [repoModelTag] : undefined;
+
+    cases.push({
+      id: `case:gh_${repoInfo?.repo || 'awesome'}_${cases.length + 1}`,
+      title: cleanedTitle,
+      category,
+      categoryName: CASE_CATEGORIES[category] || '其他',
+      prompts: prompts.slice(0, 3),
+      effects,
+      images,
+      tags,
+      model: repoModel,
+      sourceUrl: item.url,
+      source: item.source || 'github',
+      extractedAt: new Date().toISOString(),
+      originalItem: item
+    });
+  }
+
+  return cases;
 }
 
 // 处理ZHO仓库格式
@@ -980,6 +1176,12 @@ export async function processItemsForCases(items) {
   
   for (const item of items) {
     try {
+      // 跳过 GitHub Issue/PR 及 Google 跳转链接等噪声条目，避免误提取低质无图条目
+      if (item.type === 'issue' || item.type === 'pull') continue;
+      if (item.url && /(?:google\.com\/goto|github\.com\/[^\/]+\/[^\/]+\/(?:issues|pull)\/)/i.test(item.url)) continue;
+      // 跳过搜索摘要级别的裸网页条目（无完整内容且无图片），由专用 Adaptor 或 LLM 全文拉取负责
+      if (item.source === 'web' && !item.fullContent && (item.description || '').length < 600) continue;
+
       // 使用新的多案例提取功能
       const extractedCases = await extractMultipleCasesFromArticle(item);
       
@@ -987,21 +1189,21 @@ export async function processItemsForCases(items) {
       if (Array.isArray(extractedCases)) {
         extractedCases.forEach(caseData => {
           if (caseData.prompts.length > 0) {
-            // 进一步验证prompt的质量
+            // 进一步验证prompt的质量（同时支持英文与中文 Prompt，不再误杀新一代模型名）
             const hasValidPrompts = caseData.prompts.some(prompt => {
               const promptText = typeof prompt === 'string' ? prompt : prompt.text || '';
-              // 检查是否包含具体的操作指令
-              const hasAction = /(create|make|turn|transform|generate|edit|change|convert|craft)/i.test(promptText);
-              // 检查是否包含具体的目标对象
-              const hasTarget = /(figurine|character|scene|style|clothing|outfit|person|image|photo|picture|3d|model|portrait|Bollywood|retro|vintage)/i.test(promptText);
+              // 检查是否包含具体的操作指令（中英文）
+              const hasAction = /(create|make|turn|transform|generate|edit|change|convert|craft|render|design|replace|apply|add|remove|upscale|decompose|生成|制作|转换|替换|设计|绘制|创建|消除|修改|合成|渲染|把|将)/i.test(promptText);
+              // 检查是否包含具体的目标对象（中英文）
+              const hasTarget = /(figurine|character|scene|style|clothing|outfit|person|image|photo|picture|3d|portrait|poster|sticker|logo|product|sprite|layer|svg|mask|landscape|bollywood|retro|vintage|手办|人物|角色|场景|风格|服装|海报|贴纸|图片|照片|产品|插画|图层|蒙版|背景)/i.test(promptText);
               // 检查长度是否足够描述性
-              const isDescriptive = promptText.length >= 30;
+              const isDescriptive = promptText.length >= 25;
               
-              // 排除技术描述
-              const isNotTechnical = !/(built on|using|technology|model|api|function|code|typescript|react|javascript|gemini-3|generate-002|imagen|flash|preview)/i.test(promptText);
+              // 仅排除明显的代码或纯技术文档片段，不再误杀包含 gemini-3 / model 的合法提示词
+              const isNotTechnical = !/(?:^\s*(?:import |from\s+\S+\s+import|const |let |var |function\s+\w+|pip install|npm install|curl )|built on|typescript|javascript|react component)/i.test(promptText);
               
-              // 检查是否像真正的用户prompt（包含形容词、名词等自然语言）
-              const isNaturalLanguage = /(a|an|the|beautiful|stunning|amazing|cute|detailed|realistic|fantasy|anime|cartoon|full-length|photorealistic|moody|studio|golden|warm|vintage|retro|Bollywood|1970s)/i.test(promptText);
+              // 检查是否像真正的用户prompt（中英文自然语言均可）
+              const isNaturalLanguage = /(?:[\u4e00-\u9fff]{6,}|\b(?:a|an|the|with|in|on|of|beautiful|stunning|cute|detailed|realistic|photorealistic|cinematic|studio|vintage|retro|transparent|editorial|minimalist)\b)/i.test(promptText);
               
               return hasAction && hasTarget && isDescriptive && isNotTechnical && isNaturalLanguage;
             });

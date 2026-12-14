@@ -2,13 +2,108 @@
 const SERPAPI_BASE = 'https://serpapi.com/search';
 const SERPER_BASE = 'https://google.serper.dev/search';
 
+// 固定高价值非 GitHub 官方与垂直 Prompt 站点清单（即使未配置搜索 API Key 或搜索排位波动也持续更新）
+export const CURATED_WEB_SOURCES = [
+  {
+    id: 'curated:google-cloud-nb3-dev-guide',
+    title: "Developer's guide to Nano Banana 3 | Google Cloud Blog",
+    url: 'https://cloud.google.com/blog/topics/developers-practitioners/devs-guide-to-nano-banana-3',
+    description: 'Official Google Cloud developer guide covering Nano Banana 3 native alpha transparency, layer decomposition, editable SVG, hard masks, multi-reference, and 8K upsampling.',
+    source: 'web',
+    type: 'article',
+    author: 'Google Cloud',
+    stars: 0,
+    createdAt: null,
+    updatedAt: null,
+    tags: ['web', 'article', 'official', 'nano-banana-3']
+  },
+  {
+    id: 'curated:google-cloud-ultimate-guide',
+    title: 'The ultimate Nano Banana prompting guide | Google Cloud Blog',
+    url: 'https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana',
+    description: 'Official Google Cloud ultimate prompting guide with 12 structured image generation and editing examples.',
+    source: 'web',
+    type: 'article',
+    author: 'Google Cloud',
+    stars: 0,
+    createdAt: null,
+    updatedAt: null,
+    tags: ['web', 'article', 'official']
+  },
+  {
+    id: 'curated:google-blog-pro-tips',
+    title: 'Nano Banana Pro image generation in Gemini: Prompt tips | Google Blog',
+    url: 'https://blog.google/products-and-platforms/products/gemini/prompting-tips-nano-banana-pro/',
+    description: 'Official Google Blog prompt showcase for Nano Banana Pro covering storyboards, infographics, typography translation, lighting, and multi-asset fashion.',
+    source: 'web',
+    type: 'article',
+    author: 'Google Blog',
+    stars: 0,
+    createdAt: null,
+    updatedAt: null,
+    tags: ['web', 'article', 'official', 'nano-banana-pro']
+  },
+  {
+    id: 'curated:google-blog-10-examples',
+    title: '10 examples of Gemini app Nano Banana image editing | Google Blog',
+    url: 'https://blog.google/products-and-platforms/products/gemini/gemini-nano-banana-examples/',
+    description: 'Official Google Blog showcase of 10 creative Nano Banana image editing prompts and outputs.',
+    source: 'web',
+    type: 'article',
+    author: 'Google Blog',
+    stars: 0,
+    createdAt: null,
+    updatedAt: null,
+    tags: ['web', 'article', 'official']
+  },
+  {
+    id: 'curated:prompthero-nb3',
+    title: 'Nano Banana 3 Prompts | PromptHero',
+    url: 'https://prompthero.com/nano-banana-3-prompts',
+    description: 'Community-curated Nano Banana 3 image generation prompts and visual outputs on PromptHero.',
+    source: 'web',
+    type: 'article',
+    author: 'PromptHero',
+    stars: 0,
+    createdAt: null,
+    updatedAt: null,
+    tags: ['web', 'gallery', 'nano-banana-3']
+  },
+  {
+    id: 'curated:prompthero-nb',
+    title: 'Nano Banana Prompts | PromptHero',
+    url: 'https://prompthero.com/nano-banana-prompts',
+    description: 'Top community-favorited Nano Banana and Nano Banana Pro prompts on PromptHero.',
+    source: 'web',
+    type: 'article',
+    author: 'PromptHero',
+    stars: 0,
+    createdAt: null,
+    updatedAt: null,
+    tags: ['web', 'gallery']
+  },
+  {
+    id: 'curated:bananaprompts-org',
+    title: 'Nano Banana Pro Prompts Gallery | BananaPrompts.org',
+    url: 'https://bananaprompts.org/nano-banana-pro-prompts',
+    description: 'Dedicated Nano Banana vertical prompt gallery featuring curated photography, design, and poster prompts.',
+    source: 'web',
+    type: 'article',
+    author: 'BananaPrompts.org',
+    stars: 0,
+    createdAt: null,
+    updatedAt: null,
+    tags: ['web', 'gallery', 'nano-banana-pro']
+  }
+];
+
 function headers() {
   const h = { 'Accept': 'application/json' };
   return h;
 }
 
 function serperHeaders() {
-  const h = { 
+  const h = {
     'X-API-KEY': process.env.SERPER_API_KEY,
     'Content-Type': 'application/json'
   };
@@ -22,10 +117,6 @@ async function serper(query, pages = 1) {
   }
 
   const results = [];
-  // Serper usually returns 10-20 results per request.
-  // We can't easily paginate deep with Serper in the same way as SerpApi (it uses 'page' or 'num'),
-  // but standard /search endpoint supports 'num'.
-  
   for (let page = 0; page < pages; page++) {
     const body = {
       q: query,
@@ -34,18 +125,18 @@ async function serper(query, pages = 1) {
     };
 
     try {
-      const res = await fetch(SERPER_BASE, { 
+      const res = await fetch(SERPER_BASE, {
         method: 'POST',
         headers: serperHeaders(),
         body: JSON.stringify(body)
       });
-      
+
       if (!res.ok) {
         console.error(`Serper error: ${res.status}`);
         break;
       }
       const data = await res.json();
-      
+
       if (data.organic) {
         results.push(...data.organic.map(mapSerperResult));
       }
@@ -96,7 +187,7 @@ async function serpapi(query, pages = 1) {
         break;
       }
       const data = await res.json();
-      
+
       if (data.organic_results) {
         results.push(...data.organic_results.map(mapResult));
       }
@@ -124,21 +215,22 @@ function mapResult(r) {
   };
 }
 
-// 搜索关键词（专注于具体使用案例）
+// 搜索关键词（覆盖 Nano Banana 3 / Pro / 初代具体使用案例）
 const WEB_TERMS = [
+  '"nano banana 3" prompts examples transparent layer svg',
+  '"nano banana 3" use cases guide',
+  '"nano banana pro" prompts examples gallery',
   'nano banana tutorial how to use examples',
-  'gemini 2.5 flash image editing examples',
   'nano banana image editing use cases',
   'gemini nano banana creative examples',
-  'nano banana image generation tutorial',
-  'gemini 2.5 flash image practical examples',
-  'nano banana image manipulation guide',
-  'gemini nano banana real world examples'
+  'nano banana image generation prompts',
+  'gemini 2.5 flash image practical examples'
 ];
 
 export async function fetchFromWeb() {
-  const all = [];
-  
+  // 始终包含精选官方博客与垂直 Prompt 画廊站点
+  const all = [...CURATED_WEB_SOURCES];
+
   // Try Serper first if available
   if (process.env.SERPER_API_KEY) {
     console.log('🔍 Using Serper for web search...');
@@ -156,9 +248,9 @@ export async function fetchFromWeb() {
       all.push(...results);
     }
   }
-  
-  if (all.length === 0) {
-    console.log('⚠️ No search API keys configured or no results found');
+
+  if (all.length === CURATED_WEB_SOURCES.length) {
+    console.log(`ℹ️ 未配置 Serper/SerpAPI Key，将直接使用 ${CURATED_WEB_SOURCES.length} 个精选官方与垂直画廊源`);
   }
 
   return all;

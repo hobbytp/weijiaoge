@@ -52,7 +52,7 @@ export class LLMScanner {
         name: 'Google Gemini (OpenAI 兼容端点)',
         baseURL: process.env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai',
         apiKey: process.env.GEMINI_API_KEY,
-        model: process.env.GEMINI_MODEL || 'gemini-3.8-flash',
+        model: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
         isExhausted: false,
         exhaustedReason: null
       },
@@ -245,15 +245,15 @@ export class LLMScanner {
 
     // 组合批量 Prompt
     const systemPrompt = `
-You are an expert data extractor for "Gemini Nano Banana" (a generative AI image model).
+You are an expert data extractor for "Gemini Nano Banana" (including Nano Banana 1 / 2 / Pro / Nano Banana 3 image generation and editing models).
 Your task is to extract all "Use Cases" from each of the provided web pages.
 
 Each Use Case consists of:
-1. title: Short summary of the case (max 50 chars).
+1. title: Short summary of the case (max 60 chars).
 2. prompt: The exact text prompt used to generate or edit the image.
 3. category: Best category from: [${CASE_CATEGORIES.map(c => `"${c}"`).join(', ')}].
-4. effects: Array of keywords/tags describing the effect (e.g. ["Style Transfer", "Character Consistency"]).
-5. images: Array of image URLs showing input/output results (resolve relative paths using that page's source URL).
+4. effects: Array of keywords/tags describing the effect (e.g. ["Style Transfer", "Transparent PNG", "Layer Decomposition"]).
+5. images: Array of image URLs showing input/output results (extract from inline [IMAGE: url] markers or resolve relative paths using that page's source URL).
 
 Rules:
 - Only extract cases that clearly have a Prompt for image generation.
@@ -278,9 +278,9 @@ Rules:
 If a page has no use cases, return "cases": [] for that page's id.
 `;
 
-    // 格式化各页面文本（每个页面安全截断至 3500 字符，保留最核心的 prompt 描述区域）
+    // 格式化各页面文本（每个页面安全截断至 6000 字符，兼顾正文下方的 prompt 与 [IMAGE: url] 标记）
     const userPrompt = pages.map((p, idx) => {
-      const truncated = (p.content || '').substring(0, 3500);
+      const truncated = (p.content || '').substring(0, 6000);
       return `=== PAGE ${idx + 1} [ID: ${p.id}] [URL: ${p.url || ''}] [TITLE: ${p.title || ''}] ===\n${truncated}`;
     }).join('\n\n');
 
