@@ -28,6 +28,7 @@
     "test:google-blog": "node scripts/test-google-blog-extraction.mjs",
     "test:picotrex": "node scripts/test-picotrex-extraction.mjs",
     "test:gallery": "node scripts/test-gallery-v2-integration.mjs",
+    "test:sources": "node scripts/test-multi-source-and-nb3.mjs",
     "help": "echo '🍌 微蕉阁项目管理命令: make help'"
   },
   "dependencies": {

@@ -416,18 +416,53 @@ assert(!workbenchModal.classList.contains('open') || workbenchModal.style.displa
 console.log('  ✅ 双栏沉浸工作台、Prompt 变量令牌、Studio Handoff 与快捷键测试全部通过！');
 console.log('🎉 Ticket 5 集成测试用例执行完毕！\n');
 
-// 真实数据回归：兼容旧版单个 prompt 字段，并完整加载所有批次。
+// 校验 Nano Banana 3 新特性标签推导与 {argument ...} 变量令牌解析
+const testNb3Case = {
+  title: 'Nano Banana 3 原生透明背景贴纸与分层 SVG',
+  model: 'nano-banana-3',
+  tags: ['Nano Banana 3'],
+  prompts: ['Generate a die-cut sticker on a transparent background with {argument name="accent_hex" default="#1626C7"} and binary mask hard-lock, layered SVG output.'],
+  effects: ['Layer decomposition with 8K upscaling'],
+  images: ['https://example.com/nb3.png'],
+  sourceUrl: 'https://cloud.google.com/blog/topics/developers-practitioners/devs-guide-to-nano-banana-3'
+};
+const tagsNb3 = window.deriveFeatureTags(testNb3Case);
+assert(tagsNb3.includes('Nano Banana 3'), '应包含 #Nano Banana 3 标签');
+assert(tagsNb3.includes('透明背景'), '应推导出 #透明背景 标签');
+assert(tagsNb3.includes('图层拆解'), '应推导出 #图层拆解 标签');
+assert(tagsNb3.includes('SVG分层'), '应推导出 #SVG分层 标签');
+assert(tagsNb3.includes('精准蒙版'), '应推导出 #精准蒙版 标签');
+assert(tagsNb3.includes('8K超分'), '应推导出 #8K超分 标签');
+window.openWorkbench(testNb3Case);
+const argTokens = workbenchPromptContent.querySelectorAll('.prompt-var-token');
+assert(argTokens.length >= 1, 'Nano Banana 3 {argument ...} 变量必须解析为 .prompt-var-token');
+window.closeWorkbench();
+console.log('✅ Nano Banana 3 特性标签与模板变量校验通过');
+
+// 真实数据回归：完整加载所有批次，同时覆盖旧版单个 prompt 字段兼容逻辑。
 const realCasesData = JSON.parse(fs.readFileSync(path.join(rootDir, 'public', 'cases.json'), 'utf-8'));
-const legacyCase = realCasesData.cases.find(c => !c.prompts && typeof c.prompt === 'string');
-assert(legacyCase, '真实数据应覆盖旧版 prompt 字段');
+const existingLegacyCase = realCasesData.cases.find(c => !c.prompts && typeof c.prompt === 'string');
+const legacyCase = existingLegacyCase || {
+  title: 'Legacy Single Prompt Regression Case',
+  category: 'design',
+  categoryName: '设计相关',
+  prompt: 'Create a minimalist ceramic espresso cup on warm sandstone with soft morning studio light',
+  effects: ['单字段 prompt 向后兼容验证'],
+  images: ['https://example.com/legacy-regression.png'],
+  sourceUrl: 'https://example.com/legacy-regression'
+};
+const regressionPayload = structuredClone(realCasesData);
+if (!existingLegacyCase) {
+  regressionPayload.cases.push(legacyCase);
+}
 const loadErrors = [];
 virtualConsole.on('error', (...args) => loadErrors.push(args));
-window.fetch = async () => ({ json: async () => structuredClone(realCasesData) });
+window.fetch = async () => ({ json: async () => structuredClone(regressionPayload) });
 await window.loadCases();
 assert.strictEqual(loadErrors.length, 0, `真实案例加载失败: ${loadErrors.map(args => args.join(' ')).join('\n')}`);
 assert.strictEqual(casesGrid.querySelectorAll('.case-card').length, 24);
 assert(!batchSentinel.classList.contains('hidden'), '存在后续批次时应显示滚动提示');
-for (let i = 24; i < realCasesData.cases.length; i += 24) {
+for (let i = 24; i < regressionPayload.cases.length; i += 24) {
   observerCallback([{ isIntersecting: true }]);
 }
 const expectedCount = Number(document.getElementById('stats').textContent.match(/\d+/)[0]);

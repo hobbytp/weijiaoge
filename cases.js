@@ -77,6 +77,15 @@ function getSimplifiedSourceText(url) {
       return segments[0] || 'GitHub';
     }
 
+    // Google 官方博客与开发者文档
+    if (host === 'cloud.google.com') return 'Google Cloud Blog';
+    if (host === 'blog.google') return 'Google Blog';
+    if (host === 'deepmind.google') return 'Google DeepMind';
+
+    // 第三方垂直 Prompt 画廊站点
+    if (host.includes('prompthero.com')) return 'PromptHero';
+    if (host.includes('bananaprompts.org')) return 'BananaPrompts';
+
     // X/Twitter: 显示为 "@用户名"
     if (host === 'x.com' || host === 'twitter.com') {
       return segments[0] ? `@${segments[0]}` : 'X/Twitter';
@@ -121,6 +130,13 @@ function extractUrlPath(url) {
       }
       return segments[0] || host;
     }
+
+    // Google 官方博客与第三方垂直画廊统一归一化来源名
+    if (host === 'cloud.google.com') return 'Google Cloud Blog';
+    if (host === 'blog.google') return 'Google Blog';
+    if (host === 'deepmind.google') return 'Google DeepMind';
+    if (host.includes('prompthero.com')) return 'PromptHero';
+    if (host.includes('bananaprompts.org')) return 'BananaPrompts';
 
     // X/Twitter: 使用用户名
     if (host === 'x.com' || host === 'twitter.com') {
@@ -500,6 +516,34 @@ if (typeof window !== 'undefined') {
 // ── Hybrid Feature Tag Extraction Engine ────────────────────
 const FEATURE_TAG_RULES = [
   {
+    tag: 'Nano Banana 3',
+    test: (text, item) => /nano[\s\-_]*banana[\s\-_]*3(?![dD]\b)|gempix\s*3|devs-guide-to-nano-banana-3|\bnb3-\d+/i.test(`${text} ${item.sourceUrl || ''} ${item.model || ''}`)
+  },
+  {
+    tag: '透明背景',
+    test: (text) => /transparent background|transparent png|alpha[\s\-]*channel|\brgba\b|die-cut|sticker|透明背景|透明通道|抠图|贴纸/i.test(text)
+  },
+  {
+    tag: '图层拆解',
+    test: (text) => /layer decomposition|decompose.*layer|multi-layer|raster layer|parallax.*layer|split.*layer|图层拆解|分层|多层/i.test(text)
+  },
+  {
+    tag: 'SVG分层',
+    test: (text) => /\bsvg\b|editable text|vector layer|可编辑文字|矢量分层/i.test(text)
+  },
+  {
+    tag: '精准蒙版',
+    test: (text) => /binary mask|hard mask|precision mask|click-select|hard-lock|pixel lock|精准蒙版|二值蒙版|硬蒙版/i.test(text)
+  },
+  {
+    tag: '品牌规范',
+    test: (text) => /hex\s*#|#[0-9a-f]{6}\b|colorway|style guide|brand(?:ing)?|品牌|色值/i.test(text)
+  },
+  {
+    tag: '8K超分',
+    test: (text) => /\b8k\b|upscal|upsampl|超分|高清放大/i.test(text)
+  },
+  {
     tag: '多图参考',
     test: (text, item) => (item.images && item.images.length > 1) || /多图|图一|图二|参考图|结构图|reference|using the attached|blend|fusion|合成/i.test(text)
   },
@@ -542,16 +586,29 @@ const FEATURE_TAG_RULES = [
 ];
 
 function deriveFeatureTags(caseItem) {
-  if (caseItem.tags && Array.isArray(caseItem.tags) && caseItem.tags.length > 0) {
-    return caseItem.tags;
-  }
-  const text = `${caseItem.title || ''} ${(caseItem.prompts || []).map(p => typeof p === 'string' ? p : p.text || '').join(' ')} ${(caseItem.effects || []).join(' ')}`;
   const tags = [];
+  const seen = new Set();
+  const pushTag = (t) => {
+    const clean = String(t || '').trim();
+    if (clean && !seen.has(clean)) {
+      seen.add(clean);
+      tags.push(clean);
+    }
+  };
+
+  // 先采纳数据中显式提供的标签（如 Nano Banana 3 / Nano Banana Pro / 专项能力标签）
+  if (caseItem.tags && Array.isArray(caseItem.tags)) {
+    for (const t of caseItem.tags) pushTag(t);
+  }
+
+  // 再叠加客户端混合规则推导（ADR-0002），保证带显式模型标签的案例同样获得丰富能力标签
+  const text = `${caseItem.title || ''} ${(caseItem.prompts || []).map(p => typeof p === 'string' ? p : p.text || '').join(' ')} ${(caseItem.effects || []).join(' ')}`;
   for (const rule of FEATURE_TAG_RULES) {
     if (rule.test(text, caseItem)) {
-      tags.push(rule.tag);
+      pushTag(rule.tag);
     }
   }
+
   return tags.length > 0 ? tags : ['通用生图'];
 }
 
@@ -877,12 +934,12 @@ function renderPromptWithVariables(rawText) {
   const cleaned = cleanPrompt(rawText);
   if (!cleaned) return '<span style="color: var(--text-tertiary);">（无提示词）</span>';
   
-  // 识别方括号内的变量令牌，如 [Subject], [Style], [Search for...]
-  const parts = cleaned.split(/(\[[^\]\n\r]+\])/g);
+  // 识别方括号内的变量令牌 [Subject] 以及 Nano Banana 3 / YouMind 模板变量 {argument name="..." default="..."}
+  const parts = cleaned.split(/(\[[^\]\n\r]+\]|\{argument\s+[^}\n\r]+\})/g);
   return parts.map(part => {
-    if (part.startsWith('[') && part.endsWith(']')) {
+    if ((part.startsWith('[') && part.endsWith(']')) || (part.startsWith('{argument') && part.endsWith('}'))) {
       const inner = part.slice(1, -1);
-      return `<span class="prompt-var-token" data-var="${escapeHtml(inner)}">[${escapeHtml(inner)}]</span>`;
+      return `<span class="prompt-var-token" data-var="${escapeHtml(inner)}">${escapeHtml(part)}</span>`;
     }
     return escapeHtml(part);
   }).join('');

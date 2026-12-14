@@ -37,6 +37,15 @@ export class SmartDiscoveryExtractor {
         'script, style, noscript, nav, header, footer, aside, form, svg, iframe, [role="navigation"], [aria-hidden="true"], .cookie-banner, .advertisement'
       ).forEach(el => el.remove());
 
+      // 在提取纯文本前将有价值的图片 URL 保留为 [IMAGE: url] 标记，避免 LLM 扫描丢失配图
+      doc.querySelectorAll('img').forEach(img => {
+        const rawSrc = img.getAttribute('src') || img.getAttribute('data-src') || '';
+        if (rawSrc && /^https?:\/\//i.test(rawSrc) && !/(?:favicon|logo|icon|badge|avatar|pixel|tracker|shields\.io)/i.test(rawSrc)) {
+          const marker = doc.createTextNode(`\n[IMAGE: ${rawSrc}]\n`);
+          img.parentNode?.insertBefore(marker, img);
+        }
+      });
+
       const bodyText = doc.body ? (doc.body.textContent || '') : content;
       return bodyText.replace(/[ \t]+/g, ' ').replace(/\n\s*\n/g, '\n\n').trim();
     } catch {
@@ -53,8 +62,8 @@ export class SmartDiscoveryExtractor {
   isCandidateForLLM(text) {
     if (!text || text.length < 30) return false;
 
-    // 维度 1：直接主题强关联（明确提及微蕉或 Nano Banana 或 Gemini 图像）
-    const directTopicRegex = /(?:nano\s*banana|微蕉|gemini\s*(?:flash\s*)?image)/i;
+    // 维度 1：直接主题强关联（明确提及微蕉、Nano Banana 1/2/3/Pro、GEMPIX 3 或 Gemini 图像）
+    const directTopicRegex = /(?:nano[\s\-_]*banana(?:\s*(?:2|3|pro))?|gempix\s*3|微蕉|gemini\s*(?:2\.5\s*|3\s*)?(?:flash\s*|pro\s*)?image)/i;
     if (directTopicRegex.test(text)) {
       return true;
     }
