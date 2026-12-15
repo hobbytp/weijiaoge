@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI 作品馆 · 微蕉阁</title>
+    <link rel="icon" href="public/home/leaf.svg" />
     <meta
       name="description"
       content="精选实时 3D、互动游戏、代码渲染短片和生成视频，按模型和技术筛选作品，体验并学习源码。"
@@ -15,26 +16,19 @@
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
     />
     <link rel="stylesheet" href="public/style.css" />
-    <script>
-      (function () {
-        try {
-          const saved = localStorage.getItem('weijiaoge-theme');
-          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const theme = saved || (prefersDark ? 'dark' : 'light');
-          document.documentElement.setAttribute('data-theme', theme);
-        } catch (e) {}
-      })();
-    </script>
+    <script src="public/theme.js"></script>
     <link rel="stylesheet" href="public/showcase.css" />
-    <script src="showcase.js" defer></script>
+    <script type="module" src="showcase.js"></script>
   </head>
   <body>
     <nav class="site-nav">
       <a href="index.html" class="nav-logo">微蕉阁 <span>·</span> WeiJiaoGe</a>
       <ul class="nav-links">
-        <li><a href="index.html">资源列表</a></li>
-        <li><a href="cases.html">使用案例</a></li>
+        <li><a href="index.html">精选</a></li>
+        <li><a href="cases.html">图像案例</a></li>
         <li><a href="showcase.html" class="active" aria-current="page">作品馆</a></li>
+        <li><a href="wind.html">微蕉工坊</a></li>
+        <li><a href="resources.html">资源索引</a></li>
       </ul>
       <button id="theme" class="theme-toggle" aria-label="切换明暗主题">☾</button>
     </nav>

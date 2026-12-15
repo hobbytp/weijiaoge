@@ -11,7 +11,14 @@ on:
       - "scripts/**"
       - "fetchers/**"
       - ".github/workflows/fetch.yml"
-      - "showcase.html"
+      - "*.html"
+      - "app.js"
+      - "home.js"
+      - "cases.js"
+      - "public/style.css"
+      - "public/theme.js"
+      - "public/players.js"
+      - "public/home/**"
       - "showcase.js"
       - "public/showcase.*"
       - "public/showcase/**"
@@ -78,11 +85,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Build site artifact
-        run: |
-          mkdir -p _site
-          cp -r public _site/
-          cp index.html cases.html showcase.html app.js cases.js showcase.js _site/
-          touch _site/.nojekyll
+        run: node scripts/build-site.mjs
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

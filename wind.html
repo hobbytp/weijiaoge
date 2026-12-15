@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>风过留字 · 微蕉工坊</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Cpath fill='%23b83e24' d='M3 29C-1 11 11 2 30 1c0 17-8 28-23 28l11-15Z'/%3E%3Cpath d='M2 35 20 12' stroke='%23b83e24' stroke-width='2.6'/%3E%3C/svg%3E">
+<meta name="description" content="写下两个字，划过竹帘。看一笔山水如何随风显出你的题字。">
+<style>
+:root{--paper:#f7f4e9;--ink:#173431;--olive:#53665d;--line:#cfcdbd;--red:#af3e25;--serif:Georgia,"Songti SC","Noto Serif CJK SC",SimSun,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at top,#fffcf4,transparent 73%),var(--paper);font:15px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+main{width:min(92%,1140px);margin:auto;padding:0 0 29px}
+h1,h2,p,fieldset{margin:0}
+button,input,a{font:inherit;color:inherit}
+button,a{cursor:pointer}
+button,fieldset,input{border:0;background:transparent;padding:0}
+button,a,input{touch-action:manipulation}
+button:hover,a:hover,summary:hover{color:var(--red)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+header,.brand,.meta,.legend,.options,button,.set,fieldset,form,.story,.heading{display:flex;align-items:center}
+header,.heading,.options,.legend,.story{justify-content:space-between}
+header{height:67px;border-bottom:1px solid var(--line)}
+.brand{font:600 21px var(--serif);letter-spacing:.055em;gap:8px;text-decoration:none;cursor:inherit}
+.brand[href]{cursor:pointer}
+.brand svg{height:29px;width:26px;color:var(--red)}
+.brand small{font:italic 15px Georgia;letter-spacing:.01em;color:var(--olive)}
+.meta{gap:25px;font-size:14px}
+.meta button,button{gap:7px;min-height:42px;justify-content:center}
+svg{width:18px;height:18px;flex:none}
+.heading{margin:23px 0 20px;gap:8px}
+h1{font:normal clamp(40px,4.3vw,65px)/1.18 KaiTi,"STKaiti",var(--serif);letter-spacing:.08em}
+.heading em{font:italic 20px Georgia;color:var(--red);letter-spacing:.01em;margin-left:11px}
+.heading p{color:var(--olive);letter-spacing:.04em}
+.stage{position:relative;padding:9px 0;isolation:isolate;user-select:none;filter:drop-shadow(0 15px 15px #31240b24)}
+.stage:before,.stage:after{content:"";position:absolute;left:0;right:0;height:12px;z-index:2;border-radius:4px;box-shadow:0 2px 3px #0004;pointer-events:none;background:linear-gradient(to right,#715027,#f4db9a 1%,#ded49e 1.3%,transparent 1.4% 98.6%,#b69453 98.7%,#f4db9a 99%,#67401c),linear-gradient(#321e0b,#9a743b 10%,#a28a56 20%,#5a3824 32%,#30221c 64%,#171915 81%,#9a7547 95%,#251802)}
+.stage:before{top:0}.stage:after{bottom:0}
+canvas{width:97.7%;aspect-ratio:2.43;display:block;margin:auto;background:#102e2a;outline-offset:4px;cursor:grab;touch-action:pan-y}
+canvas:active{cursor:grabbing}
+.legend{font-size:13px;color:var(--olive);padding:19px 1.15% 13px;gap:5px}
+#activity{color:var(--red)}
+#activity:before{content:"";display:inline-block;background:var(--red);height:6px;width:6px;border-radius:50%;margin:0 8px 2px 0}
+.options{border-block:1px solid var(--line);padding:19px 0;gap:18px;flex-wrap:wrap}
+.set,form,fieldset{gap:12px;min-width:0}
+input#word{border:1px solid #bcc2b3;background:#fffef8;width:100px;font:600 23px var(--serif);text-align:center;letter-spacing:.15em;padding:7px 6px 7px 11px;height:46px;border-radius:5px}
+#gust,#download,.action{border-radius:5px;padding:0 18px;min-height:46px}
+#gust{color:white;background:var(--red)}
+#gust:hover{background:#912d1b;color:white}
+#download,.action{border:1px solid #b8bcac}
+#download:hover{border-color:currentColor}
+.pills{background:#eae9dc;padding:3px;border-radius:7px;display:flex;border:1px solid #dedfd1;gap:1px}
+.pills button{font-size:14px;min-height:36px;padding:0 14px;border-radius:5px}
+.pills button[aria-pressed=true]{background:var(--ink);color:white}
+.story{margin-top:16px;color:var(--olive);font-size:13px;gap:12px}
+.story a{text-underline-offset:4px}
+#sound[aria-pressed=true]{color:var(--red)}
+dialog{border:0;padding:28px;width:min(94%,620px);max-height:88svh;background:var(--paper);color:var(--ink);border-radius:10px;line-height:1.85}
+dialog::backdrop{background:#061b19ae}
+dialog h2{font-family:var(--serif);letter-spacing:.04em}
+dialog .meta{justify-content:space-between}
+dialog p{margin:10px 0 16px}
+dialog h3{margin:15px 0 6px}
+dialog a,summary{color:var(--red);text-underline-offset:3px}
+summary{cursor:pointer}
+details{border-top:1px solid var(--line);padding:10px 0}
+code{font-size:14px;color:var(--red)}
+dialog .meta button{font:normal 24px var(--serif);width:42px}
+#openGift{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--paper);box-shadow:0 3px 13px #0004}
+#link{width:100%;border-bottom:1px solid var(--line);margin-bottom:15px;padding:8px 0}
+#copyStatus{color:var(--red);font-size:14px}
+body.preview{overflow:hidden;background:transparent}
+.preview main{width:100%;padding:0}
+.preview main>:not(.stage){display:none}
+.preview .stage{height:100vh;filter:none}
+.preview canvas{height:100%;outline-offset:-4px}
+@media(max-width:950px){
+ .options{gap:14px}.set,form,fieldset{gap:8px}
+ #gust,#download,.pills button{padding:0 10px}
+ .heading em{display:none}
+ canvas{aspect-ratio:2.04}
+}
+@media(max-width:760px){
+ header{height:58px}.brand{font-size:18px}.brand small{display:none}.meta{gap:14px;font-size:13px}
+ .heading{align-items:flex-start;flex-direction:column;margin:19px 0 13px}
+ .heading p{font-size:14px}.heading em{display:inline;font-size:15px;margin-left:5px}
+ canvas{aspect-ratio:1.52}
+ .options{display:grid;grid-template-columns:1fr auto;row-gap:16px}
+ fieldset{grid-column:1/-1;grid-row:2}
+ .pills{flex:1}.pills button{flex:1;white-space:nowrap}
+ .set,form,fieldset{gap:10px}
+ #download,#gust{padding:0 14px}
+ input#word{width:88px}
+ .story{align-items:start;flex-wrap:wrap}
+ .hosted .options{grid-template-columns:1fr}
+ .hosted .options form,.hosted fieldset{justify-content:space-between}
+ .hosted .options input,.hosted .set button{flex:1}
+ dialog{padding:18px;font-size:14px}
+}
+@media(max-width:510px){
+ main{width:92%}
+ .stage{padding:7px 0}.stage:before,.stage:after{height:9px}
+ canvas{aspect-ratio:1.23;width:97%}
+ .legend,.story{font-size:12px}
+ .legend{padding:15px 0 13px}
+ .options{font-size:14px;gap:13px 7px;padding:16px 0}
+ #download,#gust{padding:0 11px}
+ .heading em{font-size:14px}
+ #word{min-width:0}
+ input#word{font-size:21px;width:74px;flex:none}
+ .pills button{font-size:13px;padding:0 8px;min-height:37px}
+ form,.set,fieldset{gap:8px}
+}
+@media(max-width:373px){
+ .heading em,.brand svg{display:none}
+ #download,#gust{padding:0 8px}
+ .meta{gap:10px}
+ .legend{font-size:11px}
+ .options svg{display:none}
+ .options form{gap:5px}
+ .pills button{padding:0 4px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a class="brand" id="brand"><svg viewBox="0 0 32 36" aria-hidden="true"><path fill="currentColor" d="M3 29C-1 11 11 2 30 1c0 17-8 28-23 28l11-15Z"/><path d="M2 35 20 12" stroke="currentColor" stroke-width="2"/></svg>微蕉工坊 <small>№ 01</small></a>
+<div class="meta">
+<button id="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 9h5l5-4v14l-5-4H2z"/><path id="waves" d="m16 9 6 6m0-6-6 6"/></svg><span>开启竹音</span></button>
+<button id="about" type="button" aria-haspopup="dialog">制作手记 <span aria-hidden="true">↗</span></button>
+</div>
+</header>
+<div class="heading">
+<h1>风过留字<em>Letters in the wind</em></h1>
+<p>写一两个字，藏进一幅山水里。</p>
+</div>
+<div class="stage"><canvas id="screen" tabindex="0" role="button" aria-label="横扫竹帘或按空格起风"></canvas>
+<button id="openGift" class="action" type="button" hidden>收到一阵风 · 轻触拆开</button></div>
+<div class="legend"><span id="activity" role="status">山海</span><span>轻点或横扫竹帘，风从指尖起</span></div>
+<section class="options" id="options" aria-label="设置题字">
+<form id="write"><label for="word">题字</label><input id="word" value="山海" autocomplete="off" maxlength="8" enterkeyhint="done" aria-describedby="activity" spellcheck="false">
+<button id="gust" type="submit">起风<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M2 8h12a3 3 0 1 0-3-3M1 12h18a3 3 0 1 0-2-5M5 16h9a3 3 0 1 1-3 3"/></svg></button></form>
+<fieldset aria-label="题字停留时长"><span>停留</span><div class="pills"><button type="button" aria-pressed="false" data-hold="0.6">0.6 秒</button><button type="button" aria-pressed="true" data-hold="3">3 秒</button><button type="button" aria-pressed="false" data-hold="still">定格</button></div></fieldset>
+<div class="set"><button id="download" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>保存题字</button>
+<button id="share" class="action" type="button" aria-haspopup="dialog" hidden>寄给朋友</button></div>
+</section>
+<div class="story"><span id="spec">微蕉原创 · 单 HTML</span><a id="source" href="wind.html" download="wind.html">下载完整源码 ↓</a></div>
+</main>
+<dialog id="journal" aria-labelledby="journalTitle">
+<div class="meta"><h2 id="journalTitle">竹帘怎样留住字？</h2><button id="dismiss" aria-label="关闭制作手记">×</button></div>
+<p>我想做一幅可以寄给朋友的山水。字写在竹片背面，风吹过时，山水里才会露出你留下的字。</p>
+<h3>从两件作品里学到什么</h3>
+<p>看 <a href="https://iammonzurul.github.io/kinetic-wave/qwen-vision/04/" target="_blank" rel="noopener">iamMonzurul 的动力雕塑</a>，试着只盯住一颗金属球。单颗球在起伏，动作之间的时差让整排球变成一道波。我把这种时差用来决定每块竹片何时翻面。</p>
+<a id="kinetic" hidden>去《起伏之间》试调波纹的衰减系数 →</a>
+<p><a href="https://developers.openai.com/showcase/glass-armonica" target="_blank" rel="noopener">Katia Gil Guzman 的玻璃琴</a>把手势、动作和琴音联系在一起。这里把竹帘分成音区，竹片翻到侧面时会响起一声短音。开启竹音，反方向划一次，听听音高顺序的变化。</p>
+<h3>短暂停留，能读清吗？</h3>
+<p>选择 0.6 秒和 3 秒，比较同样两个字的阅读时间。计时从最后一片翻到背面开始。把字送给别人时，我会选 3 秒。想仔细看笔画，可以选定格。</p>
+<details><summary>制作简报与实现</summary><p>我们把创作要求整理成一段简报。用一个可离线打开的 HTML 做一幅能写字的竹帘。画出有山、落日和小舟的水面。让竹片依次翻面，合起来显出访客输入的字。轻扫时让声音沿着画面走，提供两种停留时长，允许把题字存成图。</p>
+<p>通过 Codex 制作。山水由程序绘制，字体来自设备，竹片、光影、延时和声音在浏览器内生成。没有引入参考作品的代码或画面。下载的源码只含初始示例，个人题字不会写进源码。下载 HTML，搜索 <code>travelTime</code> 可修改风吹过整幅画所需的秒数。</p></details>
+</dialog>
+<dialog id="parcel" aria-labelledby="parcelTitle">
+<div class="meta"><h2 id="parcelTitle">寄给朋友</h2><button id="cancelShare" aria-label="关闭分享">×</button></div>
+<p>链接里含有你的题字，拿到链接的人都能看到。复制后，请自己发给朋友。</p>
+<input id="link" aria-label="含题字的链接" readonly autocomplete="off">
+<div class="set"><button id="copy" class="action" type="button">复制链接</button><span id="copyStatus" role="status"></span></div>
+</dialog>
+<script>
+const sourceText = '<!doctype html>\n' + document.documentElement.outerHTML
+const $ = id => document.getElementById(id)
+const panel = $('screen'), input = $('word')
+const hosted = /^https?:$/.test(location.protocol)
+const preview = hosted && !!window.frameElement && location.hash==='#preview'
+if(preview)document.body.classList.add('preview')
+else if(hosted){
+  document.body.classList.add('hosted')
+  $('brand').href='index.html#workshop'
+  $('brand').setAttribute('aria-label','微蕉工坊 · 返回微蕉阁首页工坊')
+  $('kinetic').href='index.html?pick=kinetic-wave'
+  $('kinetic').hidden=$('share').hidden=false
+}
+const validWord = value => /^[\p{L}\p{N}]{1,2}$/u.test(value)
+function giftWord(){
+  if(hosted&&!preview&&location.hash.startsWith('#gift=')){
+    try{
+      const value=decodeURIComponent(location.hash.slice(6))
+      if(validWord(value))return value
+    }catch{}
+  }
+}
+const count = 54, travelTime = 1.32, settleTime = .68
+const pi = Math.PI, clamp = (n, low, high) => Math.min(high,Math.max(low,n))
+const sheet = document.createElement('canvas'), ink = sheet.getContext('2d')
+let word = '山海', hold = 3, aspect = 2.43
+function paint(){
+  const c = ink, W = sheet.width = 2048, H = Math.round(W/aspect)
+  sheet.height = 2*H
+  let seed = 873
+  const rand = () => (seed=seed*16807%2147483647)/2147483647
+  function wash(y0,y1,stops){
+    const g=c.createLinearGradient(0,y0,0,y1)
+    stops.forEach(([a,b])=>g.addColorStop(a,b))
+    return g
+  }
+  function line(x1,y1,x2,y2,color,width=1){
+    c.strokeStyle=color;c.lineWidth=width;c.beginPath()
+    c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()
+  }
+  function shape(points,color){
+    c.fillStyle=color;c.beginPath()
+    points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y))
+    c.closePath();c.fill()
+  }
+  const water=.685*H
+  c.fillStyle=wash(0,H,[[0,'#708b80'],[.22,'#cfbc90'],[.48,'#f2c680'],[.665,'#ffe2a1'],[.69,'#a6aa86'],[1,'#174d50']])
+  c.fillRect(0,0,W,H)
+  const sunX=W*.737, sunY=H*.312, rad=Math.min(H*.122,W*.068)
+  let light=c.createRadialGradient(sunX,sunY,0,sunX,sunY,rad*3.4)
+  light.addColorStop(0,'#ffda89b5');light.addColorStop(1,'#fbb15100')
+  c.fillStyle=light;c.fillRect(0,0,W,H)
+  c.fillStyle=wash(sunY-rad,sunY+rad,[[0,'#ffeed1'],[.5,'#ffd482'],[1,'#f6793f']])
+  c.beginPath();c.arc(sunX,sunY,rad,0,2*pi);c.fill()
+  for(let i=0;i<126;i++){
+    let x=rand()*W,y=rand()*.6*H,length=(.015+rand()**3*.27)*W
+    line(x,y,x+length,y-2,'#fff0c933',.6+rand()*2.3)
+  }
+  function ridge(layer,knots,top,bottom,reflection){
+    const k = knots.length-1, step = 3
+    let noise = 0, outline=[]
+    for(let x=0;x<=W+step;x+=step){
+      let t=Math.min(k-.00001,x/W*k),i=Math.floor(t),a=t-i
+      let y=knots[i]+(knots[i+1]-knots[i])*(a*a*(3-2*a))
+      noise=noise*.93+(rand()-.5)*6
+      y=y*H+noise+7*Math.sin(x*.042+layer)+3.6*Math.sin(x*.13)
+      outline.push([x,y])
+    }
+    let shore=water+H*(layer-1)*.016
+    if(reflection){
+      c.save()
+      c.translate(0,shore*2);c.scale(1,-1);c.globalAlpha=.26
+      shape([[0,shore],...outline,[W+step,shore]],top)
+      c.restore()
+    }
+    shape([[0,shore],...outline,[W+step,shore]],wash(0,shore,[[0,top],[.43,top],[1,bottom]]))
+    for(let j=0;j<outline.length;j++){
+      const [x,y]=outline[j]
+      const len=Math.max(0,shore-y)
+      if(!len)continue
+      const dx=-15+Math.cos(x*.011)*13
+      let l=len*(.1+.86*rand()**1.8)
+      line(x,y,x+dx*(l/90),y+l,j%3?'#072f341a':'#ffe6af1f',.5+rand()*3)
+      if(j%3===0)line(x,y,outline[j+1]?.[0]||x,outline[j+1]?.[1]||y,'#ffd99370',2.4)
+    }
+  }
+  ridge(0,[.28,.37,.14,.36,.26,.45,.34,.48,.4,.47,.29,.36,.21,.37,.47,.33,.23],'#949478','#e3ca96')
+  ridge(1,[.39,.23,.42,.31,.5,.49,.36,.56,.54,.44,.53,.41,.48,.34,.36],'#64796a','#c9b788')
+  ridge(2,[.26,.15,.38,.48,.4,.48,.58,.55,.61,.55,.57,.49,.47,.26,.35],'#285350','#9caa86',true)
+  ridge(3,[.22,.43,.41,.54,.63,.62,.7,.74,.74,.75,.65,.59,.55,.45,.34],'#133d3e','#51746a',true)
+  for(let i=0;i<980;i++){
+    const h=rand(),x=rand()*W,y=water+h*(H-water)
+    const size=rand()**2*90+5
+    line(x,y,x+size,y,rand()>.44?'#f9de9e39':'#062f3444',.65+rand()*2)
+  }
+  for(let i=0;i<145;i++){
+    let t=rand(),x=sunX+(rand()-.5)*rad*(1+t*.2),y=water+t*(H-water)
+    line(x-5,y,x+rand()*rad*.3,y,'#f6c17195',.7+rand()*2)
+  }
+  function pine(x,y,h){
+    const drift=h*(rand()-.5)*.32
+    line(x,y,x+drift,y-h,'#092e31',Math.max(2,h*.034))
+    for(let j=1;j<14;j++){
+      const t=j/15,r=(.12+.13*rand())*(1.15-t)*h
+      const px=x+drift*t,py=y-h*t
+      shape([[px,py-h*.19],[px-r,py+rand()*6],[px-r*.2,py-2],[px+r,py+rand()*8]],'#0a3234')
+    }
+  }
+  const left=x=>H*(.58+.68*x+.018*Math.sin(x*55)+.011*Math.cos(x*109))
+  const right=x=>H*(.465+1.43*(1-x)+.013*Math.cos(x*65))
+  for(const [edge,begin,end] of [[left,0,.62],[right,.63,1]]){
+    const pts=[]
+    for(let x=begin;x<=end+.002;x+=.002)pts.push([x*W,edge(x)+rand()*9])
+    shape([[begin*W,H],...pts,[W*end+4,H]],wash(.48*H,H,[[0,'#0b3f41'],[1,'#06292d']]))
+    for(let i=0;i<150;i++){
+      let x=begin+rand()*(end-begin)
+      pine(x*W,edge(x)+H*.016,H*(.012+.19*Math.pow(Math.abs(x-.54)*1.8,3)*rand()))
+    }
+  }
+  function pagoda(x,y,s){
+    c.save();c.translate(x,y);c.scale(s,s)
+    for(let n=0;n<4;n++){
+      let a=36-n*4,z=-n*33
+      c.fillStyle='#0d3030';c.fillRect(-a,z-28,2*a,34)
+      for(let j=-2;j<3;j++){c.fillStyle=j===1?'#fee3a4':'#d3964b';c.fillRect(j*a/3-2,z-16,5,12)}
+      shape([[-1.65*a,z-30],[-.65*a,z-32],[0,z-51],[.78*a,z-32],[1.65*a,z-30],[1.88*a,z-36],[1.64*a,z-24],[-1.6*a,z-24],[-1.88*a,z-36]],'#092f30')
+      line(-a*1.63,z-25,a*1.63,z-25,'#e9b569',1.2)
+    }
+    line(0,-133,0,-180,'#123735',4);c.restore()
+  }
+  pagoda(W*.125,left(.125)+7,H*.00133)
+  function boat(x,y,s){
+    c.save();c.translate(x,y);c.scale(s,s)
+    line(-96,8,142,7,'#f8de9b88',2)
+    shape([[-104,-13],[-65,-4],[66,-4],[100,-12],[69,5],[-71,5]],'#152e2c')
+    shape([[-50,-5],[-40,-25],[5,-29],[23,-5]],'#203733')
+    line(-35,-10,10,-10,'#dfa451',5)
+    line(44,1,43,-34,'#132d2a',6);line(42,-25,70,10,'#172e2b',3)
+    shape([[26,-36],[43,-44],[56,-36]],'#152f29');c.restore()
+  }
+  boat(W*.597,H*.816,Math.min(1,H/940))
+  for(let i=0;i<8;i++){
+    let x=W*(.416+i*.029),y=H*(.17+Math.sin(i*.6)*.026+rand()*.046),size=8+rand()*12
+    c.strokeStyle='#334637';c.lineWidth=2.8;c.beginPath()
+    c.moveTo(x-size,y-4);c.quadraticCurveTo(x-4,y-5,x,y+4);c.quadraticCurveTo(x+4,y-6,x+size,y-7);c.stroke()
+  }
+  // The two sides share one painted landscape. Ink darkens the reverse.
+  c.drawImage(sheet,0,0,W,H,0,H,W,H)
+  c.save();c.translate(0,H)
+  c.fillStyle=wash(0,H,[[0,'#102d2ee0'],[.42,'#0c3b3cca'],[.7,'#0f3439a5'],[1,'#001c1e4d']])
+  c.fillRect(0,0,W,H)
+  const size=Math.min(H*.57,W*(Array.from(word).length > 1 ? .29 : .43))
+  c.font='bold '+size+'px KaiTi,STKaiti,"Kaiti SC","Noto Serif CJK SC",SimSun,serif'
+  c.textAlign='center';c.textBaseline='middle'
+  const chars=Array.from(word),space=size*1.12
+  const gold=wash(H*.14,H*.86,[[0,'#fff1b8'],[.42,'#ffe5a4'],[.74,'#edbc70'],[1,'#bd874a']])
+  c.fillStyle=gold;c.shadowColor='#341403a6';c.shadowBlur=11;c.shadowOffsetY=6
+  chars.forEach((letter,i)=>c.fillText(letter,W/2+(i-(chars.length-1)/2)*space,H*.489,size*1.04))
+  c.shadowColor='transparent'
+  const seal=Math.round(size*.11),sx=W/2+space*chars.length*.5+seal*.2,sy=H*.62
+  c.fillStyle='#bd4423';c.fillRect(sx,sy,seal,seal*1.91)
+  c.strokeStyle='#f7c481';c.lineWidth=2;c.strokeRect(sx+4,sy+4,seal-8,seal*1.91-8)
+  c.font='bold '+Math.round(seal*.77)+'px KaiTi,serif';c.fillStyle='#ffe8aa'
+  c.fillText('微',sx+seal/2,sy+seal*.49);c.fillText('蕉',sx+seal/2,sy+seal*1.39)
+  c.restore()
+  for(let i=0;i<2;i++){
+    const y=i*H
+    for(let j=0;j<2900;j++){
+      const x=rand()*W,top=rand()*H
+      line(x,y+top,x+rand()*2,y+Math.min(H,top+rand()**2*H*.55),rand()<.5?'#ead89710':'#08251f13',.4+rand())
+    }
+    for(let k=0;k<2;k++){
+      let yy=y+H*(k ? .963 : .037)
+      line(0,yy,W,yy,'#120f0aa6',5)
+      line(0,yy-2,W,yy-2,'#f3d9a369',1.4)
+    }
+  }
+}
+const angles = new Float32Array(count).fill(preview||giftWord()?0:pi)
+function makeRenderer(){
+ const gl=panel.getContext('webgl2',{alpha:false,antialias:true})
+ if(!gl){
+   const c=panel.getContext('2d')
+   return ()=>{
+     const w=panel.width/count,h=panel.height,H=sheet.height/2
+     c.fillStyle='#0b2421';c.fillRect(0,0,panel.width,h)
+     angles.forEach((a,i)=>{
+       const cs=Math.cos(a),d=Math.abs(cs)*w*.96,off=(w-d)*.5
+       c.fillStyle='#7e5d2b';c.fillRect(i*w+off-Math.abs(Math.sin(a))*w*.12,0,d+Math.abs(Math.sin(a))*w*.15,h)
+       c.drawImage(sheet,i*sheet.width/count,cs<0?H:0,sheet.width/count,H,i*w+off,0,d,h)
+       c.fillStyle='rgba(14,18,17,'+(1-Math.abs(cs))*.72+')';c.fillRect(i*w+off,0,d,h)
+     })
+   }
+ }
+ const program=gl.createProgram()
+ function shader(type,source){
+   const obj=gl.createShader(type)
+   gl.shaderSource(obj,'#version 300 es\nprecision highp float;\n'+source)
+   gl.compileShader(obj)
+   if(!gl.getShaderParameter(obj,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(obj))
+   gl.attachShader(program,obj)
+ }
+ shader(gl.VERTEX_SHADER,`
+ const int N=${count};
+ uniform float angle[N];
+ out vec2 uv;
+ out vec3 local;
+ flat out vec3 normal;
+ flat out float seed,shade;
+ flat out int face;
+ const vec2 corners[6]=vec2[](vec2(-1,-1),vec2(1,-1),vec2(-1,1),vec2(-1,1),vec2(1,-1),vec2(1,1));
+ void main(){
+   int i=gl_InstanceID;
+   face=gl_VertexID/6;
+   vec2 q=corners[gl_VertexID%6];
+   float side=face%2==0?1.:-1.;
+   vec3 point=vec3(q,side),n=vec3(0,0,side);
+   if(face>=2){point=vec3(side,q.y,q.x);n=vec3(side,0,0);}
+   if(face>=4){point=vec3(q.x,side,q.y);n=vec3(0,side,0);}
+   seed=fract(sin(float(i)*78.982)*309.248);
+   float a=angle[i];
+   float ca=cos(a),sa=sin(a);
+   mat3 R=mat3(ca,0,-sa, 0,1,0, sa,0,ca);
+   vec3 p=R*(point*vec3(.968,1.,.099)/float(N));
+   float x=(2.*float(i)+1.)/float(N)-1.;
+   float z=p.z+(.001*seed);
+   gl_Position=vec4(x+p.x,point.y*1.002,-z*2.,1.-z*.45);
+   uv=vec2((float(i)+.5+point.x*side*.5)/float(N),.25-point.y*.25+(face==1 ? .5 : 0.));
+   normal=R*n;
+   local=point;
+   shade=abs(sin(angle[max(i-1,0)]));
+ }`)
+ shader(gl.FRAGMENT_SHADER,`
+ uniform sampler2D image;
+ in vec2 uv;
+ in vec3 local;
+ flat in vec3 normal;
+ flat in float seed,shade;
+ flat in int face;
+ out vec4 color;
+ void main(){
+   bool edge=face>1;
+   float t=local.x;
+   vec3 base=edge?mix(vec3(.23,.105,.032),vec3(.84,.60,.29),.55+.45*local.z):texture(image,uv).rgb;
+   float groove=smoothstep(.89,1.,abs(t));
+   vec3 n=normal;
+   if(!edge)n=normalize(n+vec3((.1*t+.42*sign(t)*groove)*normal.z,0,0));
+   vec3 l=normalize(vec3(-.55,.6,1.));
+   float lit=.51+.64*max(0.,dot(n,l));
+   float shine=pow(max(0.,dot(n,normalize(l+vec3(0,0,1)))),57.);
+   float shadow=1.-.35*shade*smoothstep(-.6,1.,-t);
+   float m=1.+.033*(seed-.5)-.06*groove;
+   vec3 paint=base*lit*m*shadow+vec3(1.,.83,.45)*shine*(edge ? .18 : .075);
+   if(!edge){
+     float joint=abs(abs(local.y)-.926);
+     float d=length(vec2(t,joint*40.));
+     paint=mix(paint,vec3(.27,.16,.072),1.-smoothstep(.13,.2,d));
+     paint=mix(paint,vec3(.86,.72,.42),1.-smoothstep(.06,.13,d));
+   }
+   color=vec4(paint,1);
+ }`)
+ gl.linkProgram(program)
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+ gl.useProgram(program)
+ const tex=gl.createTexture()
+ gl.bindTexture(gl.TEXTURE_2D,tex)
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE)
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
+ const uniform=gl.getUniformLocation(program,'angle[0]')
+ gl.enable(gl.DEPTH_TEST)
+ gl.clearColor(.045,.103,.092,1)
+ return changed=>{
+   if(changed)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sheet)
+   gl.viewport(0,0,panel.width,panel.height)
+   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+   gl.uniform1fv(uniform,angles)
+   gl.drawArraysInstanced(gl.TRIANGLES,0,36,count)
+ }
+}
+let draw=makeRenderer()
+function repaint(){
+  paint()
+  draw(true)
+}
+function resize(){
+  const box=panel.getBoundingClientRect()
+  if(!box.width||!box.height)return
+  const w=Math.round(box.width*Math.min(2,devicePixelRatio)),h=Math.round(box.height*Math.min(2,devicePixelRatio))
+  if(w===panel.width&&h===panel.height)return
+  panel.width=w;panel.height=h
+  const next=box.width/box.height
+  if(sheet.height<400||Math.abs(next-aspect)>.02){aspect=next;repaint()}
+  else draw()
+}
+panel.addEventListener('webglcontextrestored',()=>{draw=makeRenderer();repaint()})
+panel.addEventListener('webglcontextlost',e=>e.preventDefault())
+new ResizeObserver(resize).observe(panel)
+resize()
+let ctx,master,audible=false
+const tones=[293.66,329.63,440,493.88,587.33,659.26,880,987.77]
+function tapTone(note,start){
+  if(!audible)return
+  for(const [multiple,strength,decay] of [[1,.077,.7],[2.71,.023,.18],[4.15,.011,.08]]){
+    const o=ctx.createOscillator(),g=ctx.createGain()
+    o.frequency.setValueAtTime(tones[note]*multiple*1.024,start)
+    o.frequency.exponentialRampToValueAtTime(tones[note]*multiple,start+.023)
+    g.gain.setValueAtTime(.0001,start)
+    g.gain.linearRampToValueAtTime(strength,start+.003)
+    g.gain.exponentialRampToValueAtTime(.0001,start+decay)
+    o.connect(g);g.connect(master)
+    o.start(start);o.stop(start+decay+.02)
+  }
+}
+if(!preview)$('sound').onclick=async()=>{
+  try{
+    if(!ctx){
+      ctx=new AudioContext()
+      master=ctx.createGain();master.connect(ctx.destination)
+    }
+    if(!audible)await ctx.resume()
+    audible=!audible
+    master.gain.setTargetAtTime(audible?1:0,ctx.currentTime,.012)
+    $('sound').setAttribute('aria-pressed',audible)
+    $('sound').querySelector('span').textContent=audible?'关闭竹音':'开启竹音'
+    $('waves').setAttribute('d',audible?'M16 7q5 5 0 10M19 4q8 8 0 16':'m16 9 6 6m0-6-6 6')
+    if(audible)tapTone(2,ctx.currentTime)
+  }catch{$('activity').textContent='此设备未能开启声音'}
+}
+function message(s){$('activity').textContent=s}
+function readWord(){
+  const value=input.value.replace(/\s/g,'')
+  if(!validWord(value)){
+    message('请输入一两个汉字、字母或数字')
+    input.focus()
+    return
+  }
+  input.value=value
+  return input.value
+}
+let frameId=0,alarm=0,latest=0
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+function turn(t){
+ if(t<=0)return 0
+ if(t>=settleTime)return 1
+ const u=t*10.6
+ return 1-Math.exp(-u)*(Math.cos(u)+Math.sin(u))
+}
+function title(value){
+  if(word!==value){word=value;repaint()}
+  panel.setAttribute('aria-label','题字 '+word+'。轻扫或按空格起风')
+}
+function blow(start=0){
+  if(!$('openGift').hidden){
+    input.value=giftWord()
+    $('openGift').hidden=true
+    $('options').hidden=false
+    panel.setAttribute('aria-label','横扫竹帘或按空格起风')
+    panel.focus({preventScroll:true})
+    history.replaceState(null,'',location.pathname)
+  }
+  const value=readWord()
+  if(!value)return
+  cancelAnimationFrame(frameId);clearTimeout(alarm)
+  const epoch=++latest
+  const original=angles.slice(),base=performance.now()
+  const noMotion=reduced.matches
+  const reset=noMotion||!original.some(a=>a>.001)?0:.4
+  const waits=original.map((_,i)=>noMotion?0:Math.abs(i/(count-1)-start)*travelTime)
+  const finished=Math.max(...waits)+(noMotion?0:settleTime)
+  const delay=hold
+  const cleared=finished+delay
+  let presented=false,switched=false,returning=false
+  const played=new Set()
+  message('风起 · 竹片翻转')
+  function tick(now){
+    if(epoch!==latest)return
+    const t=(now-base)/1000-reset
+    if(t<0){
+      const fade=1-turn((t+reset)*settleTime/reset)
+      angles.forEach((_,i)=>angles[i]=original[i]*fade)
+      draw()
+    }else{
+      if(!switched){title(value);switched=true}
+      const returningNow=t>=cleared
+      for(let i=0;i<count;i++){
+        const relative=t-waits[i]
+        let amount=noMotion?1:turn(relative)
+        if(returningNow)amount=noMotion?0:1-turn(relative-cleared)
+        angles[i]=amount*pi
+        if(!returningNow&&amount>=.5&&i%7===2&&!played.has(i)){
+          played.add(i)
+          if(audible)tapTone(Math.floor(i/7),ctx.currentTime+(noMotion?played.size*.044:0))
+        }
+      }
+      draw()
+      if(t>=finished&&!presented&&!returningNow){
+        presented=true
+        message('「'+value+'」 · '+(delay===Infinity?'定格':'停留 '+delay+' 秒'))
+        if(delay!==Infinity)alarm=setTimeout(()=>frameId=requestAnimationFrame(tick),Math.max(0,(cleared-t)*1000))
+        return
+      }
+      if(returningNow&&!returning){returning=true;message('风落 · 山水归位')}
+      if(t>=cleared+finished){message('再起一阵风');return}
+    }
+    frameId=requestAnimationFrame(tick)
+  }
+  frameId=requestAnimationFrame(tick)
+}
+$('write').onsubmit=e=>{e.preventDefault();input.blur();blow()}
+$('openGift').onclick=()=>blow()
+for(const b of document.querySelectorAll('[data-hold]'))b.onclick=()=>{
+  hold=b.dataset.hold==='still'?Infinity:Number(b.dataset.hold)
+  for(const other of document.querySelectorAll('[data-hold]'))other.setAttribute('aria-pressed',other===b)
+  blow()
+}
+let press=null
+panel.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  panel.setPointerCapture(e.pointerId)
+  press={id:e.pointerId,x:e.clientX}
+}
+panel.onpointerup=e=>{
+  if(!press||e.pointerId!==press.id)return
+  const box=panel.getBoundingClientRect(),dx=e.clientX-press.x
+  const origin=Math.abs(dx)>box.width*.1?(dx>0?0:1):clamp((press.x-box.left)/box.width,0,1)
+  press=null
+  blow(origin)
+}
+panel.onpointercancel=()=>{press=null}
+panel.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();blow()}}
+$('about').onclick=()=>$('journal').showModal()
+$('dismiss').onclick=()=>$('journal').close()
+$('journal').onclose=()=>{
+  if(location.hash==='#journal')history.replaceState(null,'',location.pathname+location.search)
+}
+$('share').onclick=()=>{
+  const value=readWord()
+  if(!value)return
+  $('link').value=location.origin+location.pathname+'#gift='+encodeURIComponent(value)
+  $('copyStatus').textContent=''
+  $('parcel').showModal()
+}
+$('cancelShare').onclick=()=>$('parcel').close()
+$('parcel').onclose=()=>{$('link').value=''}
+$('copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('link').value)
+    $('copyStatus').textContent='已复制链接'
+  }catch{
+    $('link').select()
+    $('copyStatus').textContent='请手动复制链接'
+  }
+}
+function save(blob,filename){
+  const a=document.createElement('a')
+  a.download=filename
+  a.href=URL.createObjectURL(blob)
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('download').onclick=()=>{
+  const value=readWord()
+  if(!value)return
+  latest++;cancelAnimationFrame(frameId);clearTimeout(alarm)
+  title(value);angles.fill(pi);draw()
+  const print=document.createElement('canvas')
+  print.width=sheet.width;print.height=sheet.height/2
+  const c=print.getContext('2d')
+  c.drawImage(sheet,0,-print.height)
+  for(let i=1;i<count;i++){
+    const x=Math.round(print.width*i/count)
+    c.fillStyle='#091e1bcc';c.fillRect(x,0,1.8,print.height)
+    c.fillStyle='#fedc9944';c.fillRect(x-1,0,1,print.height)
+  }
+  print.toBlob(blob=>{
+    if(blob){save(blob,'风过留字-'+value+'.png');message('「'+value+'」 · 已生成题字图')}
+    else message('无法导出图片')
+  })
+}
+$('source').onclick=e=>{
+  e.preventDefault()
+  save(new Blob([sourceText],{type:'text/html;charset=utf-8'}),'wind.html')
+}
+$('spec').textContent='微蕉原创 · 单 HTML · '+(panel.getContext('webgl2')?'WebGL 2':'Canvas 2D')
+message('「山海」 · 待风起')
+title(word)
+function readFragment(){
+  if(location.hash==='#journal')$('journal').showModal()
+  const gift=giftWord()
+  if(!gift&&$('openGift').hidden)return
+  latest++;cancelAnimationFrame(frameId);clearTimeout(alarm)
+  input.value=gift?'':'山海'
+  $('openGift').hidden=!gift
+  $('options').hidden=!!gift
+  angles.fill(0);draw()
+  panel.setAttribute('aria-label',gift?'收到一阵风，轻触或按空格拆开':'横扫竹帘或按空格起风')
+  message(gift?'收到一阵风':'待风起')
+}
+if(!preview){
+  readFragment()
+  window.addEventListener('hashchange',readFragment)
+}
+</script>
+</body>
+</html>

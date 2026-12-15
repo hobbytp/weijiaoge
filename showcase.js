@@ -1,4 +1,6 @@
-﻿let data;
+﻿import { postPlayer, scenePlayer } from './public/players.js';
+
+let data;
 const $ = (s) => document.querySelector(s),
   tabs = [...document.querySelectorAll('.tabs button')],
   model = $('#model'),
@@ -16,17 +18,6 @@ const actions = {
   stream: '播放视频',
   embedded: '站内体验',
   external: '仅原站体验',
-};
-function theme(dark) {
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  $('#theme').textContent = dark ? '☀' : '☾';
-}
-theme(document.documentElement.dataset.theme === 'dark');
-$('#theme').onclick = () => {
-  theme(document.documentElement.dataset.theme !== 'dark');
-  try {
-    localStorage.setItem('weijiaoge-theme', document.documentElement.dataset.theme);
-  } catch {}
 };
 function options(select, label, values) {
   select.replaceChildren(new Option(label, ''), ...[...new Set(values)].map((v) => new Option(v, v)));
@@ -143,14 +134,7 @@ async function play(w, info) {
     if (!response.ok) throw Error();
     const { html, license } = await response.json();
     if (!stage.contains(loading)) return;
-    // Only run curated files in opaque frames. Block remote dependencies even for inline scripts.
-    const policy =
-      "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none';script-src 'unsafe-inline' blob:;style-src 'unsafe-inline';img-src data: blob:;media-src data: blob:;worker-src blob:;form-action 'none';base-uri 'none'\">";
-    const frame = document.createElement('iframe');
-    frame.title = w.title;
-    frame.sandbox = 'allow-scripts';
-    frame.srcdoc = html.replace(/<!doctype html>/i, '<!doctype html>' + policy);
-    stage.replaceChildren(frame);
+    stage.replaceChildren(scenePlayer(html, w.title));
     if (stage.requestFullscreen) {
       const big = element('button', '全屏体验', 'cta');
       big.onclick = () =>
@@ -191,15 +175,7 @@ function openWork(w, study = false) {
     );
     play(w, info);
   } else if (post) {
-    // X serves video through its post player. Never run third-party scripts in the gallery document.
-    const frame = document.createElement('iframe');
-    const id = new URL(w.sourceUrl).pathname.split('/').pop();
-    const theme = document.documentElement.dataset.theme;
-    frame.src = `https://platform.twitter.com/embed/Tweet.html?dnt=true&lang=zh-cn&id=${id}&theme=${theme}`;
-    frame.title = w.title + ' · X 原帖';
-    frame.sandbox = 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox';
-    frame.allowFullscreen = true;
-    stage.replaceChildren(frame);
+    stage.replaceChildren(postPlayer(w.sourceUrl, w.title));
     info.append(element('small', '点击原帖中的播放键观看。若加载缓慢，可打开上方的「作者原帖」。'));
   } else if (w.videoUrl) {
     const video = document.createElement('video');

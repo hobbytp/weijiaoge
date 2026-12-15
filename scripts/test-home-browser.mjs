@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
+
+const browser = await chromium.launch({ channel: 'chrome' });
+try {
+  const page = await browser.newPage({ baseURL: 'http://localhost:5173/', viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route(/^https:/, route => route.abort());
+  await page.goto('./');
+  await page.locator('#workshop iframe').waitFor();
+  assert.equal(await page.locator('iframe').count(), 1);
+  assert(await page.locator('.insight:visible').count() > 0);
+  await page.uncheck('#comments');
+  assert.equal(await page.locator('.insight:visible, .note:visible').count(), 0);
+  await page.click('.snow-fox');
+  await page.locator('#stage .missing').waitFor();
+  assert.equal(await page.locator('#review').evaluate(el => el.open), false);
+  await page.click('.choices button:first-child');
+  await page.click('#share');
+  const link = (await page.inputValue('#link')).split('\n').at(-1);
+  assert.equal(new URL(link).search, '?pick=snow-fox&shot=before');
+  await page.goto('about:blank');
+  await page.goto(link);
+  await page.locator('.choices button:first-child[aria-pressed=true]').waitFor();
+
+  await page.goto('./index.html?pick=kinetic-wave');
+  await page.fill('#factor', '0.23');
+  await page.reload();
+  assert.equal(await page.inputValue('#factor'), '0.23');
+  await page.click('a[href="wind.html#journal"]');
+  await page.click('#dismiss');
+  await page.fill('#word', '风语');
+  await page.click('#share');
+  const gift = await page.inputValue('#link');
+  assert.equal(new URL(gift).hash, '#gift=' + encodeURIComponent('风语'));
+  await page.goto('about:blank');
+  await page.goto(gift);
+  await page.locator('#openGift').waitFor();
+  assert.equal(await page.inputValue('#word'), '');
+  await page.click('#openGift');
+  assert.equal(await page.inputValue('#word'), '风语');
+  assert.equal(new URL(page.url()).hash, '');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.click('#source')]);
+  const html = await readFile(await download.path(), 'utf8');
+  assert(!html.includes('风语') && !html.includes(encodeURIComponent('风语')));
+  assert.deepEqual(errors, []);
+  console.log('Home browser OK');
+} finally {
+  await browser.close();
+}
