@@ -4,14 +4,21 @@ import { chromium } from 'playwright';
 
 const browser = await chromium.launch({ channel: 'chrome' });
 try {
-  const page = await browser.newPage({ baseURL: 'http://localhost:5173/', viewport: { width: 390, height: 844 } });
+  const page = await browser.newPage({ baseURL: process.env.WJG_TEST_URL || 'http://localhost:5173/', viewport: { width: 390, height: 844 } });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.route(/^https:/, route => route.abort());
   await page.goto('./');
-  await page.locator('#workshop iframe').waitFor();
-  assert.equal(await page.locator('iframe').count(), 1);
-  assert(await page.locator('.insight:visible').count() > 0);
+  const workshop = page.locator('#workshop');
+  await workshop.getByRole('heading', { name: '万鱼成鲸' }).waitFor();
+  await page.waitForFunction(() => document.querySelector('#workshop img')?.naturalWidth > 0);
+  await workshop.getByRole('link', { name: '体验万鱼成鲸' }).click();
+  await page.waitForURL('**/shoal.html');
+  await page.waitForFunction(() => typeof school !== 'undefined' && school.length === 10000);
+  await page.getByRole('button', { name: '玩法与创作手记' }).click();
+  await page.getByRole('heading', { name: '低头回望' }).waitFor();
+  await page.goto('./');
+  await page.locator('.insight:visible').first().waitFor();
   await page.uncheck('#comments');
   assert.equal(await page.locator('.insight:visible, .note:visible').count(), 0);
   await page.click('.snow-fox');

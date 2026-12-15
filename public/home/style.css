@@ -139,7 +139,6 @@ nav a[aria-current] { color: var(--red); text-decoration: underline; text-underl
 .note b { color: var(--red); font-size: 13px; margin-right: 10px; }
 .insight { display: block; font-size: 14px; margin: 3px 0; }
 #picks:has(#comments:not(:checked)) :is(.note, .insight) { display: none; }
-#workshop .primary { margin-top: 5px; }
 .section { border-top: 1px solid var(--line); margin: 32px 0 19px; padding-top: 25px; }
 #more .meta { align-items: baseline; }
 #more h3 { font-size: 19px; }
