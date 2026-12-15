@@ -113,7 +113,9 @@ npm run preview
 
 ### Vercel 与 Netlify
 
-使用本页顶部的 **Deploy with Vercel** 或 **Deploy to Netlify** 按钮，可以直接托管仓库中的静态页面。
+使用本页顶部的 **Deploy with Vercel** 或 **Deploy to Netlify** 按钮导入仓库。[Vercel 配置](vercel.json) 选择静态部署，与 GitHub Pages 共用[构建脚本](scripts/build-site.mjs)。在 Netlify 中也可以将构建命令设为 `node scripts/build-site.mjs`，发布目录设为 `_site`。
+
+`server.js` 只用于本地预览。发布时，`index.html` 和 `public/` 应在同一层。部署完成后检查 `/` 和 `/public/showcase.json`，应分别返回首页和作品清单。
 
 ## 开发与验证
 

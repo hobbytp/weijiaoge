@@ -85,11 +85,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Build site artifact
-        run: |
-          mkdir -p _site
-          cp -r public _site/
-          cp index.html resources.html cases.html showcase.html wind.html app.js home.js cases.js showcase.js _site/
-          touch _site/.nojekyll
+        run: node scripts/build-site.mjs
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
