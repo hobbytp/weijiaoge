@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { picks } from '../public/home/picks.js';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
@@ -8,11 +12,27 @@ const { cases } = JSON.parse(read('public/cases.json'));
 const catalog = new Map([...works, ...renders].map(item => [item.id, item]));
 const pages = ['index.html', 'cases.html', 'showcase.html', 'wind.html', 'resources.html'];
 const workflow = read('.github/workflows/fetch.yml');
-const published = workflow.match(/cp (index\.html .+?) _site\//)[1].split(' ');
+const vercel = JSON.parse(read('vercel.json'));
+assert.equal(vercel.framework, null, 'Vercel must not turn the local server into a function');
+assert.equal(vercel.buildCommand, 'node scripts/build-site.mjs');
+assert.equal(vercel.outputDirectory, '_site');
+assert(workflow.includes('run: ' + vercel.buildCommand));
+assert(workflow.includes('path: ' + vercel.outputDirectory));
 
-assert(workflow.includes('cp -r public _site/'));
+const temporary = mkdtempSync(join(tmpdir(), 'weijiaoge-site-'));
+const output = join(temporary, vercel.outputDirectory);
+const published = [...pages, 'app.js', 'home.js', 'cases.js', 'showcase.js', 'public', '.nojekyll'];
+try {
+  execFileSync(process.execPath, [fileURLToPath(new URL('build-site.mjs', import.meta.url))], { cwd: temporary });
+  assert.deepEqual(readdirSync(output).sort(), published.sort());
+  for (const file of [...pages, 'public/style.css', 'public/showcase.json', 'public/home/picks.js']) {
+    assert(readFileSync(join(output, file), 'utf8') === read(file), file);
+  }
+} finally {
+  rmSync(temporary, { recursive: true });
+}
+
 for (const page of pages) {
-  assert(published.includes(page), page);
   const html = read(page);
   if (page === 'wind.html') {
     assert(!/<(?:link|script|img)\b[^>]+(?:src|href)=(?!["']data:image\/)/i.test(html), 'wind.html must work offline');
