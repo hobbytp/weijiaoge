@@ -11,7 +11,14 @@ on:
       - "scripts/**"
       - "fetchers/**"
       - ".github/workflows/fetch.yml"
-      - "showcase.html"
+      - "*.html"
+      - "app.js"
+      - "home.js"
+      - "cases.js"
+      - "public/style.css"
+      - "public/theme.js"
+      - "public/players.js"
+      - "public/home/**"
       - "showcase.js"
       - "public/showcase.*"
       - "public/showcase/**"
@@ -81,7 +88,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -r public _site/
-          cp index.html cases.html showcase.html app.js cases.js showcase.js _site/
+          cp index.html resources.html cases.html showcase.html wind.html app.js home.js cases.js showcase.js _site/
           touch _site/.nojekyll
 
       - name: Upload artifact

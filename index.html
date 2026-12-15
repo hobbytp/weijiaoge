@@ -1,126 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>微蕉阁 (WeiJiaoGe) — Gemini Nano Banana 资源收集</title>
-    <meta name="description" content="持续收集与展示 Gemini Nano Banana 的资源与使用案例。">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap">
-    <link rel="stylesheet" href="public/style.css">
-</head>
-<body>
-
-<div class="page-progress" id="progress-bar"></div>
-
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
-    <button class="lightbox-close" id="lightbox-close" aria-label="关闭">&#x2715;</button>
-    <img id="lightbox-img" src="" alt="放大查看">
-    <p class="lightbox-caption" id="lightbox-caption"></p>
-</div>
-
-<!-- Nav -->
-<nav class="site-nav">
-    <a href="index.html" class="nav-logo">微蕉阁 <span>·</span> WeiJiaoGe</a>
-    <ul class="nav-links">
-        <li><a href="index.html" class="active">资源列表</a></li>
-        <li><a href="cases.html">使用案例</a></li>
-        <li><a href="showcase.html">作品馆</a></li>
-    </ul>
-</nav>
-
-<!-- Hero -->
-<section class="hero">
-    <div>
-        <h1 class="hero-title">The Archive of<br><em>Nano Banana</em></h1>
-        <p class="hero-subtitle">Gemini Nano Banana · 资源聚合与案例展示</p>
-    </div>
-    <div class="hero-stats">
-        <div class="hero-stat-num" id="hero-count">—</div>
-        <div class="hero-stat-label">件资源</div>
-    </div>
-</section>
-
-<!-- Filters -->
-<div class="filters">
-    <div class="filter-group">
-        <label for="q">搜索资源</label>
-        <div class="search-wrapper">
-            <input type="text" id="q" placeholder="标题、描述或作者…">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>微蕉阁 · AI 作品精选</title>
+    <link rel="icon" href="public/home/leaf.svg">
+    <meta name="description" content="看 AI 做出了什么。转动一条机械龙，对照图像提示词，把两个字藏进会随风翻转的竹帘。">
+    <meta property="og:title" content="微蕉阁 · AI 作品精选">
+    <meta property="og:image" content="https://hobbytp.github.io/weijiaoge/public/home/dragon.jpg">
+    <meta property="og:type" content="website">
+    <script src="public/theme.js"></script>
+    <link rel="stylesheet" href="public/home/style.css">
+    <script type="module" src="home.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="index.html" class="brand">
+        <svg viewBox="0 0 32 36" aria-hidden="true">
+          <path fill="currentColor" d="M3 29C-1 11 11 2 30 1c0 17-8 28-23 28l11-15Z"/>
+          <path d="M2 35 20 12" stroke="currentColor" stroke-width="2.6"/>
+        </svg>
+        微蕉阁 <em lang="en">WeiJiaoGe</em>
+      </a>
+      <nav aria-label="主导航">
+        <a href="index.html" aria-current="page">精选</a>
+        <a href="cases.html">图像案例</a>
+        <a href="showcase.html">作品馆</a>
+        <a href="wind.html">微蕉工坊</a>
+        <a href="resources.html">资源索引</a>
+      </nav>
+      <button id="theme" type="button" aria-label="切换明暗主题"></button>
+    </header>
+    <main>
+      <div id="loading" role="status">
+        <p>正在加载精选作品…</p>
+        <noscript>请启用 JavaScript，或直接进入<a href="wind.html">微蕉工坊</a>。</noscript>
+      </div>
+      <section id="picks" hidden>
+        <div class="intro">
+          <h1>本期精选<em lang="en">Editor’s picks</em></h1>
+          <label class="switch"><input type="checkbox" role="switch" id="comments" checked>显示微蕉点评</label>
+          <p>看 AI 做出了什么，动手试试其中的技巧。</p>
         </div>
-    </div>
-    <div class="filter-group">
-        <label for="type">类型</label>
-        <select id="type">
-            <option value="">全部类型</option>
-        </select>
-    </div>
-    <div class="filter-group">
-        <label for="source">来源</label>
-        <select id="source">
-            <option value="">全部来源</option>
-        </select>
-    </div>
-    <div class="filter-group">
-        <label for="sort">排序</label>
-        <select id="sort">
-            <option value="score">综合排序</option>
-            <option value="recent">最新更新</option>
-            <option value="stars">星标数</option>
-        </select>
-    </div>
-</div>
-
-<!-- Stats -->
-<div class="stats-bar" id="stats">加载中…</div>
-
-<!-- List -->
-<ul class="gallery-list" id="list">
-    <li class="loading">正在载入资源数据…</li>
-</ul>
-
-<!-- Footer -->
-<footer class="site-footer">
-    <span>微蕉阁 · WeiJiaoGe</span>
-    <span>数据每日自动更新</span>
-</footer>
-
-<script src="app.js"></script>
-<script>
-// Progress bar on scroll
-(function() {
-    const bar = document.getElementById('progress-bar');
-    window.addEventListener('scroll', function() {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        bar.style.width = (docHeight > 0 ? (scrollTop / docHeight * 100) : 0) + '%';
-    }, { passive: true });
-
-    // Update hero count after data loads
-    const observer = new MutationObserver(function() {
-        const stats = document.getElementById('stats');
-        const text = stats.textContent;
-        const match = text.match(/共\s*([\d,]+)\s*条/);
-        if (match) {
-            document.getElementById('hero-count').textContent = parseInt(match[1]).toLocaleString();
-        }
-    });
-    observer.observe(document.getElementById('stats'), { childList: true, characterData: true, subtree: true });
-
-    // Lightbox (for any future image in cards)
-    const lb = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lightbox-img');
-    const lbCaption = document.getElementById('lightbox-caption');
-    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
-    lb.addEventListener('click', function(e) { if (e.target === lb) closeLightbox(); });
-    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
-    function closeLightbox() { lb.classList.remove('open'); lbImg.src = ''; }
-    window.openLightbox = function(src, caption) {
-        lbImg.src = src; lbCaption.textContent = caption || ''; lb.classList.add('open');
-    };
-})();
-</script>
-</body>
+        <div id="lead" class="grid"></div>
+        <h2 class="section">给创作者的灵感<em lang="en">More to explore</em></h2>
+        <div id="more" class="grid"></div>
+      </section>
+      <article id="detail" hidden></article>
+    </main>
+    <footer>
+      <span>微蕉阁 · 作品与源码归各自作者所有</span>
+      <a href="https://github.com/hobbytp/weijiaoge/issues/new" target="_blank" rel="noopener noreferrer">反馈失效或申请下架 ↗</a>
+    </footer>
+    <dialog id="sharing" aria-labelledby="shareTitle">
+      <form method="dialog" class="line">
+        <h2 id="shareTitle">分享作品</h2>
+        <button aria-label="关闭分享">×</button>
+      </form>
+      <p id="scope"></p>
+      <label for="link" id="targetLabel">分享文案</label>
+      <textarea id="link" rows="6" readonly></textarea>
+      <div class="row">
+        <button class="primary" id="native" hidden>分享到…</button>
+        <button class="primary" id="copyText">复制文案和链接</button>
+        <button class="outline" id="copyLink">仅复制链接</button>
+        <button class="copy" id="copyOriginal">复制作者原作链接</button>
+      </div>
+      <div id="status" role="status"></div>
+    </dialog>
+  </body>
 </html>
