@@ -1,7 +1,7 @@
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 
 const entries = [
-  'index.html', 'resources.html', 'cases.html', 'showcase.html', 'wind.html',
+  'index.html', 'resources.html', 'cases.html', 'showcase.html', 'wind.html', 'shoal.html',
   'app.js', 'home.js', 'cases.js', 'showcase.js', 'public',
 ];
 

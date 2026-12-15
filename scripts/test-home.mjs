@@ -10,7 +10,7 @@ const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8'
 const { works, renders } = JSON.parse(read('public/showcase.json'));
 const { cases } = JSON.parse(read('public/cases.json'));
 const catalog = new Map([...works, ...renders].map(item => [item.id, item]));
-const pages = ['index.html', 'cases.html', 'showcase.html', 'wind.html', 'resources.html'];
+const pages = ['index.html', 'cases.html', 'showcase.html', 'shoal.html', 'resources.html'];
 const workflow = read('.github/workflows/fetch.yml');
 const vercel = JSON.parse(read('vercel.json'));
 assert.equal(vercel.framework, null, 'Vercel must not turn the local server into a function');
@@ -21,11 +21,11 @@ assert(workflow.includes('path: ' + vercel.outputDirectory));
 
 const temporary = mkdtempSync(join(tmpdir(), 'weijiaoge-site-'));
 const output = join(temporary, vercel.outputDirectory);
-const published = [...pages, 'app.js', 'home.js', 'cases.js', 'showcase.js', 'public', '.nojekyll'];
+const published = [...pages, 'wind.html', 'app.js', 'home.js', 'cases.js', 'showcase.js', 'public', '.nojekyll'];
 try {
   execFileSync(process.execPath, [fileURLToPath(new URL('build-site.mjs', import.meta.url))], { cwd: temporary });
   assert.deepEqual(readdirSync(output).sort(), published.sort());
-  for (const file of [...pages, 'public/style.css', 'public/showcase.json', 'public/home/picks.js']) {
+  for (const file of [...pages, 'wind.html', 'public/style.css', 'public/showcase.json', 'public/home/picks.js']) {
     assert(readFileSync(join(output, file), 'utf8') === read(file), file);
   }
 } finally {
@@ -34,9 +34,8 @@ try {
 
 for (const page of pages) {
   const html = read(page);
-  if (page === 'wind.html') {
-    assert(!/<(?:link|script|img)\b[^>]+(?:src|href)=(?!["']data:image\/)/i.test(html), 'wind.html must work offline');
-    assert(html.includes('index.html?pick=kinetic-wave'));
+  if (page === 'shoal.html') {
+    assert(!/<(?:link|script|img)\b[^>]+(?:src|href)=(?!["']data:image\/)/i.test(html), 'shoal.html must work offline');
     continue;
   }
   const nav = html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1];
@@ -48,6 +47,8 @@ for (const page of pages) {
   }
 }
 
+assert(read('wind.html').includes('index.html?pick=kinetic-wave'));
+assert(!/<(?:link|script|img)\b[^>]+(?:src|href)=(?!["']data:image\/)/i.test(read('wind.html')), 'wind.html must work offline');
 assert.equal(new Set(picks.map(item => item.id)).size, picks.length);
 assert.equal(picks[0].id, 'dragon-experiment');
 assert(picks[1].shots && picks.some(item => item.id === 'kinetic-wave'));
