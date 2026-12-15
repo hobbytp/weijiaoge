@@ -15,7 +15,7 @@
   </a>
 </p>
 
-微蕉阁收集 Gemini Nano Banana 的资源与图像案例，也精选不同大模型生成的实时 3D 作品和视频。你可以对照效果图学习提示词，试玩浏览器游戏，或从作品卡片找到作者公开的源码。
+微蕉阁精选用 AI 创作的图像、实时 3D、游戏和短片。你可以转动一条机械龙，看看取景怎样改变画面重心，也可以从一件动力雕塑出发，在微蕉工坊给朋友写一幅会动的山水。
 
 [访问微蕉阁](https://hobbytp.github.io/weijiaoge/) · [反馈失效链接或申请下架](https://github.com/hobbytp/weijiaoge/issues/new)
 
@@ -23,9 +23,19 @@
 
 | 页面 | 可以做什么 | 页面源码 | 数据 |
 | --- | --- | --- | --- |
-| 资源列表 | 搜索、筛选和排序 Nano Banana 相关仓库与文章 | [index.html](index.html) · [app.js](app.js) | [data.json](public/data.json) |
-| 使用案例 | 按分类和功能标签找效果图，在工作台逐步查看、复制提示词，或转到 Google AI Studio 尝试 | [cases.html](cases.html) · [cases.js](cases.js) | [cases.json](public/cases.json) |
+| 精选 | 体验本期作品，切换图像版本、试算源码参数、分享自己的取景 | [index.html](index.html) · [home.js](home.js) | [精选与点评](public/home/picks.js) · [作品清单](public/showcase.json) |
+| 图像案例 | 按分类和功能标签找效果图，在工作台逐步查看、复制提示词，或转到 Google AI Studio 尝试 | [cases.html](cases.html) · [cases.js](cases.js) | [cases.json](public/cases.json) |
 | AI 作品馆 | 按模型和技术找实时 3D、代码渲染短片与生成视频，体验作品、查看源码或制作记录 | [showcase.html](showcase.html) · [showcase.js](showcase.js) | [showcase.json](public/showcase.json) |
+| 微蕉工坊 | 在原创作品《风过留字》中翻动竹帘、保存题字、读制作手记、下载源码 | [wind.html](wind.html) | 单个 HTML，可离线体验 |
+| 资源索引 | 搜索、筛选和排序 Nano Banana 相关仓库与文章 | [resources.html](resources.html) · [app.js](app.js) | [data.json](public/data.json) |
+
+### 从精选动手试
+
+- 在《碧海之上的龙》点「镜头拆解」，保持倍率不变，移动滑块看龙眼怎样进入画面。「分享视角」保留取景，动画进度不会同步。
+- 在《起伏之间》调整衰减系数，观察公式和试算结果，再去看《风过留字》的制作手记。试算不会改动作者原作。
+- 在《风过留字》输入一两个字，点「寄给朋友」复制链接。对方先看到山水，触碰竹帘才显字。题字写在链接的 `#gift=` 片段中，任何拿到链接的人都能读到。离线时可以保存图片。
+
+首页的「显示微蕉点评」开关会在当前浏览器记住选择。关闭后，精选详情中的点评仍可单独展开，原作、源码和练习始终可用。分享链接不传递点评偏好或主题。
 
 ### 在作品馆学习源码
 
@@ -45,7 +55,7 @@
 
 在「代码渲染」里选择 Blender，可以找到数字生命卡兹克的《圆明园》、太空电梯和《清明上河图》。打开《圆明园》可以展开、复制作者提示词。打开汴京人物版，点「对照早期版」可回看作者的空城版本。选择 Remotion 并勾选「有源码」，可查看 11 秒动态图文的实现。
 
-标记「X 原帖播放」的作品由 X 官方播放器提供，打开详情后点击播放键。网络环境或平台访问要求可能影响播放，详情保留作者原帖入口。想看视频模型直接生成的成片，请切换到「生成视频」。
+标记「X 原帖播放」的作品由 X 官方播放器提供，打开详情后点击播放键。精选页的「分享导读」会保留所选版本和时间提示，观看时需手动拖到对应位置。若网络或平台限制播放，可直接打开作者原帖。想看视频模型直接生成的成片，请切换到「生成视频」。
 
 ## 本地预览
 
@@ -55,9 +65,11 @@
 npm run preview
 ```
 
-打开 [资源列表](http://localhost:5173/)、[使用案例](http://localhost:5173/cases.html) 或 AI 作品馆的[实时 3D](http://localhost:5173/showcase.html#works)、[代码渲染](http://localhost:5173/showcase.html#renders)、[生成视频](http://localhost:5173/showcase.html#videos)。页面通过 HTTP 加载 JSON，请使用本地服务打开。
+打开[精选首页](http://localhost:5173/)、[图像案例](http://localhost:5173/cases.html)、[微蕉工坊](http://localhost:5173/wind.html)或[资源索引](http://localhost:5173/resources.html)。作品馆可直达[实时 3D](http://localhost:5173/showcase.html#works)、[代码渲染](http://localhost:5173/showcase.html#renders)和[生成视频](http://localhost:5173/showcase.html#videos)。除工坊外，页面通过 HTTP 加载 JSON。localhost 链接仅供本机预览。
 
 ## 收录与更新
+
+首页由人工选编。按[策展规范](docs/curation.md)维护 [picks.js](public/home/picks.js) 中的顺序、点评与练习。实时作品和渲染短片通过 ID 引用作品馆，图像对照使用作者发布的原图和提示词。定时采集不会替换首页选题。
 
 ### AI 作品馆
 
@@ -97,7 +109,7 @@ npm run preview
 3. 如需启用相关搜索和大模型提取服务，按 [GitHub Secrets 配置说明](GITHUB_SECRETS_SETUP.md) 配置密钥。
 4. 在 **Actions** 中选择 **Fetch and Deploy**，点击 **Run workflow** 手动运行。发布后可访问 `https://<你的用户名>.github.io/weijiaoge/`。
 
-[发布工作流](.github/workflows/fetch.yml) 计划于每周日 02:00 UTC（北京时间周日 10:00）运行。向 `master` 推送匹配工作流路径的改动也会触发发布。工作流自动更新 Nano Banana 数据，并将仓库中的作品馆清单、资源和三个页面一起发布。
+[发布工作流](.github/workflows/fetch.yml) 计划于每周日 02:00 UTC（北京时间周日 10:00）运行。向 `master` 推送匹配工作流路径的改动也会触发发布。工作流自动更新 Nano Banana 数据，并将五个页面、脚本和 `public/` 一起发布。
 
 ### Vercel 与 Netlify
 
@@ -114,13 +126,16 @@ npm run preview
 
 运行 `make help` 可查看其他命令。
 
-### 作品馆检查
+### 首页与作品馆检查
 
 ```sh
+node scripts/test-home.mjs
 node scripts/test-showcase.mjs
 ```
 
-[检查脚本](scripts/test-showcase.mjs) 会检查作品 ID 和最终地址是否重复、链接格式、部分已知中转地址、站内资源及导航入口。通过后会输出 `Showcase OK` 和作品数量。外链可用性、模型归属、授权范围及实际交互仍需人工核实。
+[首页检查](scripts/test-home.mjs) 核对导航和发布文件、精选来源、提示词、导读时间点及练习引用的代码。[作品馆检查](scripts/test-showcase.mjs) 核对作品 ID 和最终地址是否重复、链接格式、部分已知中转地址、站内资源及导航入口。通过后分别输出 `Home OK` 和 `Showcase OK`。外链可用性、模型归属、授权范围及实际交互仍需人工核实。
+
+安装项目依赖与 Google Chrome 后，保持 `npm run preview` 运行，在另一个终端执行 `node scripts/test-home-browser.mjs`。这项检查会阻断外部 HTTPS 请求，验证缺图提示、点评偏好、图像与参数分享、收件人拆信和源码下载。成功时输出 `Home browser OK`。
 
 ### Nano Banana 提取逻辑与测试
 
