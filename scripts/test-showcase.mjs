@@ -24,7 +24,7 @@ for (const item of [...works, ...renders, ...videos]) {
     assert.equal(url.protocol, 'https:', item.id);
     assert(!/^(?:www\.)?(?:t\.co|beatapi\.io|carpentry-liu\.github\.io)$/.test(url.hostname), value);
     if (url.hostname === 'github.com') {
-      assert(!/^\/(?:BeatAPI|dataelement|carpentry-liu)\/awesome-/i.test(url.pathname), value);
+      assert(!/^\/(?:BeatAPI|dataelement|carpentry-liu|flowith-ai)\/awesome-/i.test(url.pathname), value);
     }
   }
   const destination = new URL(item.demoUrl || item.videoUrl);

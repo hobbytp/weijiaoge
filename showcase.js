@@ -191,7 +191,7 @@ function openWork(w, study = false) {
   }
   if (w.codeUrl) {
     const rights = element('small', '', 'rights');
-    if (w.licenseUrl) rights.append(link('MIT 代码许可', w.licenseUrl), '，素材和依赖请另查授权。');
+    if (w.licenseUrl) rights.append(link((w.codeLicense ? w.codeLicense + ' ' : '') + '代码许可', w.licenseUrl), '，素材和依赖请另查授权。');
     else rights.textContent = '源码可供阅读，转载与使用请查阅作者授权。';
     if (w.assetLicenseUrl) rights.append(link('素材许可', w.assetLicenseUrl));
     info.append(rights);
