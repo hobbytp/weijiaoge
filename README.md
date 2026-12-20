@@ -73,7 +73,7 @@ npm run preview
 
 ### AI 作品馆
 
-作品馆由人工精选，优先推荐公开源码的优质作品。编辑 [public/showcase.json](public/showcase.json) 时，按成品的体验方式和制作过程分类。
+作品馆由人工精选，优先推荐公开源码的优质作品。同时勾选「有源码」和「有 Prompt」可查找两者都有的作品。「Astra Games」按收录来源筛选，模型以作者披露为准。编辑 [public/showcase.json](public/showcase.json) 时，按成品的体验方式和制作过程分类。
 
 | 栏目 | 数据字段 | 收录范围 |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ npm run preview
 | 代码渲染 | `renders` | 大模型编写场景、建模或动效代码后渲染出的成片，例如 Blender 漫游与 Remotion 动画 |
 | 生成视频 | `videos` | 视频模型直接生成的短片 |
 
-游戏录屏和操作解说可以作为制作记录。只找到解说时，先查作者发布的最终作品。选稿标准、核验记录和点评示例见[策展规范](docs/curation.md)。
+游戏录屏和操作解说可以作为制作记录。只找到解说时，先查作者发布的最终作品。有源码或提示词、只能核实演示的互动作品，在「实时 3D」中标明演示。选稿标准、核验记录和点评示例见[策展规范](docs/curation.md)。
 
 1. **核对作者和模型。** 以作者原帖、原仓库或官方作品页为准，按作者披露的名称记录模型。允许人工调试，提示词可选。
 2. **保留原始出处和最终地址。** `sourceUrl` 指向作者发布作品的页面，`demoUrl` 直达具体作品的运行页，视频用 `videoUrl` 直达原片。合集和转帖只用于发现线索。同一仓库有多件作品时，分别记录每件作品的入口。
@@ -92,9 +92,18 @@ npm run preview
 | `access` | 展示方式 | 收录要求 |
 | --- | --- | --- |
 | `external` | 仅原站体验 | 作者提供了可用的试玩页。未确认站内分发授权时使用此方式。 |
+| `preview` | 原站演示 | `demoUrl` 指向能观看演示的作品页。在 `controls` 说明平台或访问限制。 |
 | `embedded` | 站内体验 | 核实授权，记录 `codeUrl`、`codeLicense` 和 `licenseUrl`。在 `public/showcase/<id>.json` 中保存 `html` 和 `license`，并在作品馆内实测。 |
 | `stream` | 站内播放 | `videoUrl` 可由浏览器在本站直接播放。 |
-| `x-post` | X 原帖播放 | `sourceUrl` 填作者的 X 单条原帖，`videoUrl` 保留从该帖核对的媒体地址，`cover` 填封面。只在打开详情后加载 X 官方原帖，播放清晰度由平台决定。 |
+| `x-post` | X 原帖播放或原帖演示 | `sourceUrl` 填作者的 X 单条原帖，`videoUrl` 保留从该帖核对的媒体地址，`cover` 填封面。只在打开详情后加载 X 官方原帖，播放清晰度由平台决定。互动作品的录屏放在 `works`，注明演示限制，省略 `demoUrl` 和 `singleHtml`。 |
+
+#### Astra Games 增量采集
+
+运行 `node scripts/collect-astra.mjs`，通过 [YC 公开只读接口](https://astra-games.ycombinator.com/llms.txt) 分页读取清单，无需登录。每周和手动触发的 Fetch and Deploy 工作流也运行此命令，将 `scratch/astra-games.json` 作为 `astra-games` 构件保存。采集不会直接改动作品馆或首页。
+
+1. 对照[核验清单](docs/astra-games.tsv)的前五列检查 ID、页面标识、提示词标志、试玩地址和 X 原帖。报告中 `candidates` 列出新增和变更作品的详情，`missing` 列出本次未见的 ID。点赞变化、同地址的正文修改或后续公开的仓库需要另行复查。
+2. 核实作者、原始 Prompt 或对应源码、演示、授权与重复项。未标记 Prompt 的作品也要查作者原帖和仓库。保留 `astraUrl` 指向作品详情，站内提示词使用详情页的 `#prompt` 链接。复用提示词时按 YC 说明标注原作。
+3. 将通过核验的记录合入作品馆，更新 TSV 中的作品 ID 和核验记录。暂不收录的作品使用 `-` 并记录原因。缺失项先确认原作状态，保留已有编辑信息。运行 `node scripts/test-astra.mjs` 和作品馆检查。
 
 ### Nano Banana 资源与案例
 
@@ -133,11 +142,12 @@ npm run preview
 ```sh
 node scripts/test-home.mjs
 node scripts/test-showcase.mjs
+node scripts/test-astra.mjs
 ```
 
 [首页检查](scripts/test-home.mjs) 核对导航和发布文件、精选来源、提示词、导读时间点及练习引用的代码。[作品馆检查](scripts/test-showcase.mjs) 核对作品 ID 和最终地址是否重复、链接格式、部分已知中转地址、站内资源及导航入口。通过后分别输出 `Home OK` 和 `Showcase OK`。外链可用性、模型归属、授权范围及实际交互仍需人工核实。
 
-安装项目依赖与 Google Chrome 后，保持 `npm run preview` 运行，在另一个终端执行 `node scripts/test-home-browser.mjs`。这项检查会阻断外部 HTTPS 请求，验证缺图提示、点评偏好、图像与参数分享、收件人拆信和源码下载。成功时输出 `Home browser OK`。
+安装项目依赖与 Google Chrome 后，保持 `npm run preview` 运行，在另一个终端执行 `node scripts/test-home-browser.mjs` 和 `node scripts/test-showcase-browser.mjs`。前者验证缺图提示、点评偏好、图像与参数分享、收件人拆信和源码下载。后者验证移动端组合筛选、清空条件、栏目切换与学习链接。两项检查都阻断外部 HTTPS 请求。
 
 ### Nano Banana 提取逻辑与测试
 
