@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+
+const catalog = JSON.parse(readFileSync(new URL('../public/showcase.json', import.meta.url)));
+const browser = await chromium.launch({ channel: 'chrome' });
+try {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route(/^https:/, route => route.abort());
+  await page.goto('http://localhost:5173/showcase.html');
+  await page.locator('#astra').waitFor();
+  for (const section of ['works', 'renders']) {
+    await page.click(`[data-section="${section}"]`);
+    const list = catalog[section];
+    let expected = list;
+    for (const filter of ['prompt', 'code', 'astra']) {
+      await page.check('#' + filter);
+      expected = expected.filter(w => w[filter + 'Url']);
+      assert.deepEqual(await page.locator('#grid strong').allTextContents(), expected.map(w => w.title));
+    }
+    const first = expected[0];
+    await page.locator('#grid .source').first().click();
+    for (const url of [first.codeUrl, first.promptUrl]) {
+      assert.equal(await page.locator(`dialog a[href="${url}"]`).count(), 1);
+    }
+    await page.keyboard.press('Escape');
+    await page.click('#reset');
+    assert.equal(await page.locator('#grid .tile').count(), list.length);
+    assert.equal(await page.locator('.selectors input:checked').count(), 0);
+    await page.check('#astra');
+    const entries = list.filter(w => w.astraUrl);
+    assert.deepEqual(await page.locator('#grid strong').allTextContents(), entries.map(w => w.title));
+    if (section === 'works') {
+      const preview = entries.find(w => w.access === 'preview');
+      await page.locator('.tile').filter({ hasText: preview.title }).click();
+      assert.equal(await page.locator('dialog a.cta').getAttribute('href'), preview.demoUrl);
+      assert.match(await page.locator('dialog a.cta').textContent(), /演示/);
+      await page.keyboard.press('Escape');
+    }
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await page.click('#film');
+  assert(await page.locator('#astra').isHidden());
+  assert.deepEqual(errors, []);
+  console.log('Showcase browser OK');
+} finally {
+  await browser.close();
+}

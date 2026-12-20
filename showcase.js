@@ -7,6 +7,8 @@ const $ = (s) => document.querySelector(s),
   kind = $('#kind'),
   tech = $('#tech'),
   code = $('#code'),
+  hasPrompt = $('#prompt'),
+  astra = $('#astra'),
   single = $('#single'),
   inside = $('#inside'),
   grid = $('#grid'),
@@ -18,6 +20,7 @@ const actions = {
   stream: '播放视频',
   embedded: '站内体验',
   external: '仅原站体验',
+  preview: '原站演示',
 };
 function options(select, label, values) {
   select.replaceChildren(new Option(label, ''), ...[...new Set(values)].map((v) => new Option(v, v)));
@@ -27,25 +30,29 @@ function setup(key) {
   const list = data[section];
   for (const tab of tabs) tab.setAttribute('aria-pressed', tab.dataset.section === section);
   $('#intro').textContent = {
-    works: '旋转模型、探索场景，或试玩互动游戏。',
+    works: '旋转模型、探索场景，或试玩互动游戏。标注「演示」的作品提供录屏或预告片。',
     renders: '看大模型写代码、搭场景后渲染出的短片。部分作品提供制作记录、提示词或源码。',
     videos: '由 AI 模型直接生成的短片。',
   }[section];
   single.parentElement.hidden = inside.parentElement.hidden = kind.hidden = section !== 'works';
   code.parentElement.hidden = !list.some((w) => w.codeUrl);
+  hasPrompt.parentElement.hidden = !list.some((w) => w.promptUrl);
+  astra.parentElement.hidden = !list.some((w) => w.astraUrl);
   options(model, '全部模型', list.map((w) => w.model));
   options(kind, '全部类型', data.works.map((w) => w.type));
   options(tech, '全部技术', list.flatMap((w) => w.technologies || []));
   tech.hidden = tech.options.length === 1;
-  code.checked = single.checked = inside.checked = false;
+  code.checked = hasPrompt.checked = astra.checked = single.checked = inside.checked = false;
   render();
 }
 function render() {
   const film = section !== 'works';
-  const filtered = code.checked || model.value || kind.value || tech.value || inside.checked || single.checked;
+  const filtered = $('.selectors input:checked') || model.value || kind.value || tech.value;
   const list = data[section].filter(
     (w) =>
       (!code.checked || w.codeUrl) &&
+      (!hasPrompt.checked || w.promptUrl) &&
+      (!astra.checked || w.astraUrl) &&
       (!model.value || model.value === w.model) &&
       (!kind.value || kind.value === w.type) &&
       (!tech.value || w.technologies?.includes(tech.value)) &&
@@ -62,13 +69,12 @@ function render() {
     b.className = hero ? 'tile spotlight' : 'tile';
     const art = element('span', '', 'art');
     const preview = cover(w);
-    art.append(
-      preview,
-      element('span', hero ? '编辑精选' : actions[w.access], w.access === 'embedded' ? 'pill local' : 'pill'),
-    );
+    const action = !film && w.access === 'x-post' ? '原帖演示' : actions[w.access];
+    art.append(preview, element('span', hero ? '编辑精选' : action, w.access === 'embedded' ? 'pill local' : 'pill'));
     if (w.singleHtml || film)
       art.append(element('span', film ? w.durationSeconds + ' 秒' : '单 HTML', 'tag'));
-    b.append(art, element('strong', w.title), element('small', w.model + ' · ' + w.author));
+    const credit = w.model === '模型未披露' ? w.author : w.model + ' · ' + w.author;
+    b.append(art, element('strong', w.title), element('small', credit));
     appendTechnologies(b, w);
     if (hero) b.append(element('span', '▶　站内体验', 'cta'));
     b.onclick = () => openWork(w);
@@ -176,7 +182,8 @@ function openWork(w, study = false) {
     play(w, info);
   } else if (post) {
     stage.replaceChildren(postPlayer(w.sourceUrl, w.title));
-    info.append(element('small', '点击原帖中的播放键观看。若加载缓慢，可打开上方的「作者原帖」。'));
+    if (w.controls) info.append(element('p', w.controls));
+    info.append(element('small', '点击原帖中的播放键观看，部分视频会跳转到 X。若加载缓慢，可打开上方的「作者原帖」。'));
   } else if (w.videoUrl) {
     const video = document.createElement('video');
     video.controls = true;
@@ -187,11 +194,11 @@ function openWork(w, study = false) {
     video.play().catch(() => {});
   } else {
     stage.replaceChildren(cover(w));
-    info.append(element('p', w.controls), link('仅原站体验 ↗', w.demoUrl, 'cta'));
+    info.append(element('p', w.controls), link(actions[w.access] + ' ↗', w.demoUrl, 'cta'));
   }
   if (w.codeUrl) {
     const rights = element('small', '', 'rights');
-    if (w.licenseUrl) rights.append(link((w.codeLicense ? w.codeLicense + ' ' : '') + '代码许可', w.licenseUrl), '，素材和依赖请另查授权。');
+    if (w.licenseUrl) rights.append(link('许可说明 · ' + w.codeLicense, w.licenseUrl), '，素材和依赖请另查授权。');
     else rights.textContent = '源码可供阅读，转载与使用请查阅作者授权。';
     if (w.assetLicenseUrl) rights.append(link('素材许可', w.assetLicenseUrl));
     info.append(rights);
@@ -213,11 +220,13 @@ function openWork(w, study = false) {
     info.append(prompt);
   }
   const references = new Map();
+  const astraPrompt = w.astraUrl && w.promptUrl === w.astraUrl + '#prompt';
   for (const [url, label] of [
     [w.codeUrl, w.codeUrl?.endsWith('.zip') ? '↓  源码 ZIP' : '查看源码'],
-    [post ? null : w.sourceUrl, '作品来源'],
+    [post || (astraPrompt && w.sourceUrl === w.astraUrl) ? null : w.sourceUrl, '作品来源'],
     [w.processUrl, '制作记录'],
-    [w.promptUrl, '提示词出处'],
+    [w.promptUrl, astraPrompt ? '查看作者 Prompt · Astra Games' : '提示词出处'],
+    [!astraPrompt && w.astraUrl !== w.sourceUrl && w.astraUrl, 'Astra Games'],
     [w.previousUrl, '对照早期版'],
   ]) {
     if (url) references.set(url, references.has(url) ? references.get(url) + '、' + label : label);
