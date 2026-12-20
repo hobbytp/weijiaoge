@@ -79,7 +79,7 @@ h1 i {
 }
 .selectors {
   margin: 22px 0;
-  gap: 12px;
+  gap: 8px;
   font-size: 14px;
 }
 #model {
@@ -88,7 +88,7 @@ h1 i {
 .selectors select,
 .selectors label {
   max-width: 100%;
-  padding: 9px 14px;
+  padding: 9px 10px;
   border: 1px solid var(--rule);
   background: var(--bg-surface);
   border-radius: 7px;
@@ -375,8 +375,8 @@ footer {
     margin-top: 22px;
   }
   .tabs button {
-    padding: 6px 11px;
-    font-size: 14px;
+    padding: 6px 2vw;
+    font-size: clamp(12px, 3.5vw, 14px);
   }
   #grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -493,6 +493,7 @@ footer {
     padding: 10px 12px;
   }
   .selectors select {
+    min-width: 0;
     flex: 1 1 40%;
   }
   .cell .source {

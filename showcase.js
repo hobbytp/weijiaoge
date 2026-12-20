@@ -3,6 +3,7 @@
 let data;
 const $ = (s) => document.querySelector(s),
   tabs = [...document.querySelectorAll('.tabs button')],
+  order = $('#order'),
   model = $('#model'),
   kind = $('#kind'),
   tech = $('#tech'),
@@ -37,7 +38,9 @@ function setup(key) {
   single.parentElement.hidden = inside.parentElement.hidden = kind.hidden = section !== 'works';
   code.parentElement.hidden = !list.some((w) => w.codeUrl);
   hasPrompt.parentElement.hidden = !list.some((w) => w.promptUrl);
-  astra.parentElement.hidden = !list.some((w) => w.astraUrl);
+  const astraCount = list.filter((w) => w.astraUrl).length;
+  astra.parentElement.hidden = !astraCount;
+  $('#astra-count').textContent = astraCount;
   options(model, '全部模型', list.map((w) => w.model));
   options(kind, '全部类型', data.works.map((w) => w.type));
   options(tech, '全部技术', list.flatMap((w) => w.technologies || []));
@@ -59,12 +62,13 @@ function render() {
       (!inside.checked || w.access === 'embedded') &&
       (!single.checked || w.singleHtml),
   );
+  if (order.value === 'latest') list.sort((a, b) => b.addedOn.localeCompare(a.addedOn));
   $('#reset').hidden = !filtered;
   $('output').textContent = list.length + (film ? ' 段视频' : ' 件作品');
   $('#empty').hidden = !!list.length;
   grid.replaceChildren();
   for (const [i, w] of list.entries()) {
-    const hero = i === 0 && !filtered && !film && w.access === 'embedded';
+    const hero = i === 0 && order.value === 'editorial' && !filtered && !film && w.access === 'embedded';
     const b = document.createElement('button');
     b.className = hero ? 'tile spotlight' : 'tile';
     const art = element('span', '', 'art');
@@ -260,7 +264,7 @@ $('.selectors').onchange = render;
 
 async function load() {
   try {
-    const res = await fetch('public/showcase.json');
+    const res = await fetch('public/showcase.json', { cache: 'no-cache' });
     if (!res.ok) throw Error();
     data = await res.json();
     for (const w of tabs.flatMap((tab) => data[tab.dataset.section])) {
@@ -275,6 +279,7 @@ async function load() {
           ? '模型'
           : w.category;
     }
+    for (const tab of tabs) tab.append(' ' + data[tab.dataset.section].length);
     selectSection();
     window.addEventListener('hashchange', selectSection);
     $('#loading').hidden = true;

@@ -9,6 +9,7 @@ const astraPages = new Set();
 
 for (const item of [...works, ...renders, ...videos]) {
   assert.match(item.id, /^[a-z0-9-]+$/);
+  assert.match(item.addedOn, /^\d{4}-\d{2}-\d{2}$/, item.id);
   assert(!ids.has(item.id), item.id);
   ids.add(item.id);
   assert(item.title && item.model && item.author && item.sourceUrl, item.id);
