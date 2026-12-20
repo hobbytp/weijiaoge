@@ -54,6 +54,18 @@
 | [卡兹克的三部 Blender 短片](https://x.com/Khazix0918/status/2132291944424558742)和[《梦之海》](https://x.com/AISuperDomain/status/2132051937407447152) | 在 X 原帖播放器中逐部点播，确认画面、播放进度与时长。核对《清明上河图》版本及《圆明园》提示词 | 抽测画质为 270p 或 360p，未核验全片 4K。耗时、用量与人物数来自作者，历史准确性未经独立核实。《梦之海》未确认具体渲染工具 |
 | [KIMI K3 动态图文](https://github.com/liaojianquan9-source/ljq-broll-video-generator/blob/main/examples/kimi-k3-000-011/README.md) | 播放 11 秒样片，核对 Remotion 源文件与制作说明 | 作者标注 GPT-6 Astra。未在本地重新渲染 |
 
+### 2026-12-18 Flowith 源码候选核验
+
+线索来自 [Flowith 的 Astra 目录](https://github.com/flowith-ai/awesome-gpt-6.3-astra/tree/1dd424d66cb6e52defe51ad000e5717389ca0492)。本次扫描该快照的 2,896 条记录，其中 25 条标记有代码，另有 1 条带 HTML 演示链接。库中收录作者的原帖、对应源码文件和体验地址，模型归属依据原帖引文或作者仓库。未复制作者程序。
+
+| 处理 | 实际检查 |
+| --- | --- |
+| 实时作品 6 件 | Cloud Lab 调整太阳、Storm Run 控制油门、Hard Dock 开始任务、Ellora 开始浏览并缩放、Rose Window 播放、语核酱切换表情。在桌面 Chrome 中打开作者在线版本并操作；未逐项验证全部功能。Rose Window 的 HTML 仅引用 Three.js 通用库 |
+| 代码渲染 5 件 | 桃花源记、OpenShanshui、Lanternfall、Aetheria、Explainer Video。原帖 MP4 探测时长并抽取中段画面，对照对应项目、工程目录或渲染脚本。桃花源记和 OpenShanshui 的实时版本在本机网络下未完成载入，先收录可验证成片 |
+| 排除 15 条 | Ann Nguyen 的 HTML 演示未见源码；Leaf Yeah、Grand Visions、Chimney、Joka、Daniel White 的链接未能对应同一作品的生成代码；Arena 只有提示词；Kensei、Eason、Sammy 指向第三方工具；shinshin86、robin 主要接入模型；ELF-MN1 仓库中的示例与帖子所示角色未能对应；Peter Gostev 的 630 风格库是供 Astra 使用的素材与代码，当前证据未确认同一案例由 Astra 制作；Jurly 与语核酱项目重复 |
+
+所有新增条目均提供公开源码入口。版权许可按作者仓库标注，未确认许可时保留阅读链接。没有将声明「有源码」等同于可复现或可转载。
+
 ## 微蕉点评怎样写
 
 短评先点出一个值得看的细节，再说它为什么有效。读者能在画面或交互中找到这个细节。长评按需要补充证据、限制和下一步实验，不必每项都写。批评具体设计，避免揣测作者动机。

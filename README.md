@@ -15,7 +15,7 @@
   </a>
 </p>
 
-微蕉阁精选用 AI 创作的图像、实时 3D、游戏和短片。你可以转动一条机械龙，看看取景怎样改变画面重心，也可以从一件动力雕塑出发，在微蕉工坊给朋友写一幅会动的山水。
+微蕉阁精选用 AI 创作的图像、实时 3D、游戏和短片。你可以转动一条机械龙，看看取景怎样改变画面重心，也可以在微蕉工坊的深海中停留，等一头由万尾小鱼组成的鲸回望。
 
 [访问微蕉阁](https://hobbytp.github.io/weijiaoge/) · [反馈失效链接或申请下架](https://github.com/hobbytp/weijiaoge/issues/new)
 
@@ -26,14 +26,15 @@
 | 精选 | 体验本期作品，切换图像版本、试算源码参数、分享自己的取景 | [index.html](index.html) · [home.js](home.js) | [精选与点评](public/home/picks.js) · [作品清单](public/showcase.json) |
 | 图像案例 | 按分类和功能标签找效果图，在工作台逐步查看、复制提示词，或转到 Google AI Studio 尝试 | [cases.html](cases.html) · [cases.js](cases.js) | [cases.json](public/cases.json) |
 | AI 作品馆 | 按模型和技术找实时 3D、代码渲染短片与生成视频，体验作品、查看源码或制作记录 | [showcase.html](showcase.html) · [showcase.js](showcase.js) | [showcase.json](public/showcase.json) |
-| 微蕉工坊 | 在原创作品《风过留字》中翻动竹帘、保存题字、读制作手记、下载源码 | [wind.html](wind.html) | 单个 HTML，可离线体验 |
+| 微蕉工坊 | 在《万鱼成鲸》中引鱼、与巨鲸对视，或在《风过留字》中写一幅会动的山水 | [shoal.html](shoal.html) · [wind.html](wind.html) | 单个 HTML，可离线体验 |
 | 资源索引 | 搜索、筛选和排序 Nano Banana 相关仓库与文章 | [resources.html](resources.html) · [app.js](app.js) | [data.json](public/data.json) |
 
 ### 从精选动手试
 
 - 在《碧海之上的龙》点「镜头拆解」，保持倍率不变，移动滑块看龙眼怎样进入画面。「分享视角」保留取景，动画进度不会同步。
 - 在《起伏之间》调整衰减系数，观察公式和试算结果，再去看《风过留字》的制作手记。试算不会改动作者原作。
-- 在《风过留字》输入一两个字，点「寄给朋友」复制链接。对方先看到山水，触碰竹帘才显字。题字写在链接的 `#gift=` 片段中，任何拿到链接的人都能读到。离线时可以保存图片。
+- 在《万鱼成鲸》的鲸身下方按住海水，等鲸低头，再慢慢移动。点「创作手记」可以下载完整源码。
+- 在[《风过留字》](wind.html)输入一两个字，点「寄给朋友」复制链接。对方先看到山水，触碰竹帘才显字。题字写在链接的 `#gift=` 片段中，任何拿到链接的人都能读到。离线时可以保存图片。
 
 首页的「显示微蕉点评」开关会在当前浏览器记住选择。关闭后，精选详情中的点评仍可单独展开，原作、源码和练习始终可用。分享链接不传递点评偏好或主题。
 
@@ -65,7 +66,7 @@
 npm run preview
 ```
 
-打开[精选首页](http://localhost:5173/)、[图像案例](http://localhost:5173/cases.html)、[微蕉工坊](http://localhost:5173/wind.html)或[资源索引](http://localhost:5173/resources.html)。作品馆可直达[实时 3D](http://localhost:5173/showcase.html#works)、[代码渲染](http://localhost:5173/showcase.html#renders)和[生成视频](http://localhost:5173/showcase.html#videos)。除工坊外，页面通过 HTTP 加载 JSON。localhost 链接仅供本机预览。
+打开[精选首页](http://localhost:5173/)、[图像案例](http://localhost:5173/cases.html)、[微蕉工坊](http://localhost:5173/shoal.html)或[资源索引](http://localhost:5173/resources.html)。作品馆可直达[实时 3D](http://localhost:5173/showcase.html#works)、[代码渲染](http://localhost:5173/showcase.html#renders)和[生成视频](http://localhost:5173/showcase.html#videos)。除工坊外，页面通过 HTTP 加载 JSON。localhost 链接仅供本机预览。
 
 ## 收录与更新
 

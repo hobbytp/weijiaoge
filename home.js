@@ -72,15 +72,11 @@ function card(item, slot) {
 function home([dragon, fox, ...more]) {
   $('lead').innerHTML = card(dragon, 'mainpiece') + card(fox, 'sidepiece') + `
     <article id="workshop" class="sidepiece">
-      <div class="art wind">
-        <iframe title="风过留字 · 轻触或横扫竹帘" src="wind.html#preview"></iframe>
-        <span class="stamp">微蕉原创</span><span class="action">轻触起风</span>
-      </div>
-      <div class="meta">
-        <h3><a href="wind.html">风过留字</a></h3>
-        <div class="tools"><a href="wind.html#journal">制作手记</a></div>
-      </div>
-      <a class="primary" href="wind.html">写两个字送朋友 →</a>
+      <a class="art" href="shoal.html" aria-label="体验万鱼成鲸">
+        <img src="public/home/shoal.jpg" alt="深海中一万尾鱼聚成一头低头回望的鲸">
+        <span class="stamp">微蕉原创</span><span class="action">按住海水，等它回望</span>
+      </a>
+      <div class="meta"><h3><a href="shoal.html">万鱼成鲸</a></h3></div>
     </article>`;
   $('more').innerHTML = more.map(item => card(item, 'regular')).join('');
   $('comments').checked = showNotes;

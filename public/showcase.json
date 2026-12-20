@@ -1184,6 +1184,129 @@
       "cover": "https://blacktide.ododo1981.chatgpt.site/assets/front.jpg"
     },
     {
+      "id": "cloud-lab",
+      "title": "Cloud Lab · 体积云实验室",
+      "author": "Lovis Odin",
+      "model": "GPT-6.3 Astra",
+      "technologies": [
+        "WebGL 2",
+        "GLSL"
+      ],
+      "description": "实时观察云内部的密度和散射光，改变太阳方向、云形与风场，或飞入云中。",
+      "sourceUrl": "https://x.com/OdinLovis/status/2131825651758125216",
+      "cover": "https://pbs.twimg.com/amplify_video_thumb/2131825545273057280/img/Ms3snE8pKnM5cmEe.jpg",
+      "category": "科学模拟",
+      "controls": "选 Orbit 环绕、Sun 拖动太阳、Fly 飞入云层。Inspect 可检查云的内部。",
+      "singleHtml": false,
+      "demoUrl": "https://cloud-lab-lovis.vercel.app/",
+      "access": "external",
+      "codeUrl": "https://github.com/lovisdotio/cloud-lab/tree/main/engine",
+      "codeLicense": "MIT",
+      "licenseUrl": "https://github.com/lovisdotio/cloud-lab/blob/main/LICENSE"
+    },
+    {
+      "id": "storm-run",
+      "title": "Storm Run · 暴风夜归港",
+      "author": "Prasenjit",
+      "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
+      "description": "驾驶小木船穿过夜间风暴，浪峰、白沫、闪电与灯塔共同构成海上的航行场景。",
+      "sourceUrl": "https://x.com/prasenx/status/2132115499186327580",
+      "cover": "https://pbs.twimg.com/amplify_video_thumb/2132114403487309825/img/Ga7BCVj3RK9xtbN7.jpg",
+      "category": "游戏",
+      "controls": "W/S 控制油门，A/D 转舵，C 切换视角，参考灯塔方向。",
+      "singleHtml": false,
+      "demoUrl": "https://starknightt.github.io/storm-run/",
+      "access": "external",
+      "codeUrl": "https://github.com/StarKnightt/storm-run/tree/master/src",
+      "promptUrl": "https://github.com/StarKnightt/storm-run/blob/master/PROMPT.md"
+    },
+    {
+      "id": "interstellar-tars",
+      "title": "Hard Dock · 太空站救援",
+      "author": "sep",
+      "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
+      "description": "围绕旋转空间站展开的对接与救援任务，通过座舱界面观察姿态和舱门。",
+      "sourceUrl": "https://x.com/looper_in_time/status/2132028190524621077",
+      "cover": "https://pbs.twimg.com/amplify_video_thumb/2132027709135966208/img/H0be6KqG-btil5pp.jpg",
+      "category": "游戏",
+      "controls": "点 Play mission 或 Tutorial，按屏幕提示操控飞行和扫描。",
+      "singleHtml": false,
+      "demoUrl": "https://sepehr071.github.io/interstellar-tars/",
+      "access": "external",
+      "codeUrl": "https://github.com/sepehr071/interstellar-tars/blob/main/main.js"
+    },
+    {
+      "id": "ellora-kailasa",
+      "title": "Ellora · 凯拉萨神庙",
+      "author": "Sansynx",
+      "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL",
+        "TypeScript"
+      ],
+      "description": "用三维时间轴展示玄武岩山体从开沟到雕成神庙的过程，属于教学性的历史复原。",
+      "sourceUrl": "https://x.com/sansynx/status/2131654174882632118",
+      "cover": "https://raw.githubusercontent.com/sansynx/elloracaves/main/docs/images/desktop.webp",
+      "category": "科学模拟",
+      "controls": "点击开始，拖动旋转、滚轮缩放，沿底部时间轴选择开凿阶段。",
+      "singleHtml": false,
+      "demoUrl": "https://elloratemples.pages.dev/",
+      "access": "external",
+      "codeUrl": "https://github.com/sansynx/elloracaves/tree/main/src"
+    },
+    {
+      "id": "rose-window",
+      "title": "Rose Window · 彩窗下的微缩城镇",
+      "author": "Rez",
+      "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL"
+      ],
+      "description": "教堂彩窗的投影随太阳移动，照亮地面上的微缩街道、桥梁与房屋。",
+      "sourceUrl": "https://x.com/RezAIT00/status/2131505461593792514",
+      "cover": "https://pbs.twimg.com/amplify_video_thumb/2131505367381114880/img/BKY3EQBpCwQb4mnB.jpg",
+      "category": "动画",
+      "controls": "点击中央播放键，观看光斑和镜头的变化。",
+      "singleHtml": true,
+      "demoUrl": "https://rezait00.github.io/agent-demos/prompts/rose-window/generations/gpt-6.3-astra-codex/rose-window.html",
+      "access": "external",
+      "codeUrl": "https://github.com/RezAIT00/agent-demos/blob/main/prompts/rose-window/generations/gpt-6.3-astra-codex/rose-window.html",
+      "promptUrl": "https://github.com/RezAIT00/agent-demos/blob/main/prompts/rose-window/prompt.md",
+      "processUrl": "https://github.com/RezAIT00/agent-demos/blob/main/prompts/rose-window/generations/gpt-6.3-astra-codex/NOTES.md"
+    },
+    {
+      "id": "langcore-yuhe",
+      "title": "语核酱 · Live2D 头部动作",
+      "author": "Misakago",
+      "model": "GPT-6.3 Astra",
+      "technologies": [
+        "WebGL 2",
+        "Live2D",
+        "MediaPipe"
+      ],
+      "description": "作者公开的头部重绑定演示。工作台可以手动改变表情、视线和头部姿势，并支持本地面捕。",
+      "sourceUrl": "https://x.com/misakagogogo/status/2131961229275197692",
+      "cover": "https://pbs.twimg.com/amplify_video_thumb/2131961162371862528/img/LCMY9mcaNwoXNLl8.jpg",
+      "category": "交互艺术",
+      "controls": "选择表情，或在参数面板调节头部、眼部和口型。",
+      "singleHtml": false,
+      "demoUrl": "https://langcore-live2d-studio.togetherconsider.workers.dev/",
+      "access": "external",
+      "codeUrl": "https://github.com/Misakago/langcore-live2d-studio",
+      "codeLicense": "AGPL-3.0",
+      "licenseUrl": "https://github.com/Misakago/langcore-live2d-studio/blob/main/LICENSE"
+    },
+    {
       "id": "astra-264",
       "title": "废弃泳池里的光 · Afterlight",
       "author": "Thomas Ricouard",
@@ -4592,6 +4715,107 @@
       "codeUrl": "https://github.com/liaojianquan9-source/ljq-broll-video-generator/blob/main/examples/kimi-k3-000-011/remotion/composition.tsx",
       "access": "stream",
       "cover": "https://raw.githubusercontent.com/liaojianquan9-source/ljq-broll-video-generator/main/examples/kimi-k3-000-011/media/comparison-frame-247.png"
+    },
+    {
+      "id": "taohuayuan-film",
+      "title": "桃花源记 · 桃源漫游",
+      "author": "宝玉",
+      "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Blender",
+        "Python",
+        "Three.js"
+      ],
+      "description": "以朗读与镜头串联渔人入桃林、村舍田园和辞行的故事。作者仓库还提供多个实时三维版本。",
+      "sourceUrl": "https://x.com/dotey/status/2131909617349480880",
+      "cover": "https://pbs.twimg.com/amplify_video_thumb/2131908161095221248/img/DGULLSZSgOXhu3zp.jpg",
+      "durationSeconds": 248,
+      "videoUrl": "https://video.twimg.com/amplify_video/2131908161095221248/vid/avc1/1920x1080/h5GRyrENOmZLEkda.mp4",
+      "access": "x-post",
+      "codeUrl": "https://github.com/JimLiu/taohuayuan/tree/main/blender",
+      "promptUrl": "https://github.com/JimLiu/taohuayuan/blob/main/docs/prompt.md",
+      "processUrl": "https://github.com/JimLiu/taohuayuan/blob/main/blender/notes/iterations.md"
+    },
+    {
+      "id": "open-shanshui-film",
+      "title": "Ink, Then Mountains · 开源山水",
+      "author": "Derek Nee",
+      "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Blender",
+        "Python",
+        "Nano Banana 3"
+      ],
+      "description": "水墨从一滴墨延展开来，镜头飞越画山与云海。作者披露 Astra 和 Claude Code Opus 5.5 协作，Nano Banana 3 提供山体绘画。",
+      "sourceUrl": "https://x.com/DerekNee/status/2131346725185175783",
+      "cover": "https://raw.githubusercontent.com/flowith-ai/OpenShanshui/main/docs/hero.webp",
+      "durationSeconds": 29.96,
+      "videoUrl": "https://video.twimg.com/amplify_video/2131334357331972096/vid/avc1/2560x1072/mf2bXjkInB9FdycM.mp4",
+      "access": "x-post",
+      "codeUrl": "https://github.com/flowith-ai/OpenShanshui/blob/main/flight.py",
+      "codeLicense": "MIT",
+      "licenseUrl": "https://github.com/flowith-ai/OpenShanshui/blob/main/LICENSE",
+      "processUrl": "https://github.com/flowith-ai/OpenShanshui"
+    },
+    {
+      "id": "lanternfall",
+      "title": "Lanternfall · 星系战场",
+      "author": "Rez",
+      "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "WebGL 2",
+        "JavaScript"
+      ],
+      "description": "镜头从行星环掠过火山卫星与海洋星球，最终升入轨道舰队战。仓库保存多智能体分工、场景代码和生成记录。",
+      "sourceUrl": "https://x.com/RezAIT00/status/2131537596882825381",
+      "cover": "https://pbs.twimg.com/amplify_video_thumb/2131536406421889024/img/mlWfr-DduAQp4VCH.jpg",
+      "durationSeconds": 48,
+      "videoUrl": "https://video.twimg.com/amplify_video/2131536406421889024/vid/avc1/1080x1350/f7X2j1Ev3CZVyOpA.mp4",
+      "access": "x-post",
+      "codeUrl": "https://github.com/RezAIT00/agent-demos/tree/main/prompts/lanternfall/generations/gpt-6.3-astra-codex-team",
+      "promptUrl": "https://github.com/RezAIT00/agent-demos/blob/main/prompts/lanternfall/prompt.md",
+      "processUrl": "https://github.com/RezAIT00/agent-demos/blob/main/prompts/lanternfall/generations/gpt-6.3-astra-codex-team/NOTES.md"
+    },
+    {
+      "id": "aetheria-living-wallpaper",
+      "title": "Aetheria · 会呼吸的桌面",
+      "author": "Adnaan",
+      "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Swift",
+        "Metal"
+      ],
+      "description": "湖面、群鸟、灯笼和日食构成可互动的 macOS 桌面。这里展示作者用原生渲染器和定时手势制作的短片。",
+      "sourceUrl": "https://x.com/theadnaankhan/status/2131524364034056318",
+      "cover": "https://pbs.twimg.com/amplify_video_thumb/2131518199103451136/img/KhHOlQ2kkEcanWNc.jpg",
+      "durationSeconds": 25.6,
+      "videoUrl": "https://video.twimg.com/amplify_video/2131518199103451136/vid/avc1/1920x1080/LFS2mJauH4Aa9KXk.mp4",
+      "access": "x-post",
+      "codeUrl": "https://github.com/adukhan98/aetheria-mac/blob/main/script/x/main.swift",
+      "promptUrl": "https://github.com/adukhan98/aetheria-mac/blob/main/Art/Prompt.txt",
+      "processUrl": "https://github.com/adukhan98/aetheria-mac"
+    },
+    {
+      "id": "explainer-video-trailer",
+      "title": "Explainer Video · 代码动画预告",
+      "author": "Avery",
+      "model": "GPT-6.3 Astra",
+      "technologies": [
+        "Three.js",
+        "Canvas",
+        "JavaScript"
+      ],
+      "description": "将地图、科普图解、三维尺度比较等形式串成动画预告。原仓库公开了预告片的构建脚本与镜头实现。",
+      "sourceUrl": "https://x.com/AveryRunsAI/status/2132042866725695689",
+      "cover": "https://pbs.twimg.com/amplify_video_thumb/2132041732866928641/img/3MAFQrBkSpGPee0L.jpg",
+      "durationSeconds": 40,
+      "videoUrl": "https://video.twimg.com/amplify_video/2132041732866928641/vid/avc1/1920x1080/4G_pu0QQ2CDuXYDu.mp4",
+      "access": "x-post",
+      "codeUrl": "https://github.com/kaomei/explainer-video/tree/main/core/trailer",
+      "codeLicense": "MIT",
+      "licenseUrl": "https://github.com/kaomei/explainer-video/blob/main/LICENSE",
+      "processUrl": "https://github.com/kaomei/explainer-video/blob/main/core/scripts/build-launch-trailer.mjs"
     },
     {
       "id": "astra-271",
