@@ -44,12 +44,15 @@
       </header>
       <p id="intro"></p>
       <div class="selectors" hidden>
-        <select id="model" aria-label="生成模型"></select
+        <select id="order" aria-label="作品排序">
+          <option value="latest">最新收录</option>
+          <option value="editorial">编辑排序</option></select
+        ><select id="model" aria-label="生成模型"></select
         ><select id="kind" aria-label="作品类型"></select
         ><select id="tech" aria-label="制作技术"></select
         ><label><input id="code" type="checkbox" /> 有源码</label
         ><label><input id="prompt" type="checkbox" /> 有 Prompt</label
-        ><label><input id="astra" type="checkbox" /> Astra Games</label
+        ><label><input id="astra" type="checkbox" /> Astra Games <span id="astra-count"></span></label
         ><label><input id="single" type="checkbox" /> 单 HTML</label
         ><label><input id="inside" type="checkbox" /> 站内体验</label
         ><button id="reset" hidden>清空筛选</button><output aria-live="polite"></output>

@@ -13,7 +13,11 @@ try {
   await page.locator('#astra').waitFor();
   for (const section of ['works', 'renders']) {
     await page.click(`[data-section="${section}"]`);
-    const list = catalog[section];
+    const original = catalog[section];
+    const list = [...original].sort((a, b) => Date.parse(b.addedOn) - Date.parse(a.addedOn));
+    assert.equal(await page.locator('#order').inputValue(), 'latest');
+    assert.deepEqual(await page.locator('#grid strong').allTextContents(), list.map(w => w.title));
+    assert((await page.locator('.tabs [aria-pressed=true]').innerText()).endsWith(' ' + list.length));
     let expected = list;
     for (const filter of ['prompt', 'code', 'astra']) {
       await page.check('#' + filter);
@@ -31,7 +35,11 @@ try {
     assert.equal(await page.locator('.selectors input:checked').count(), 0);
     await page.check('#astra');
     const entries = list.filter(w => w.astraUrl);
+    assert.equal(await page.locator('#astra-count').textContent(), String(entries.length));
     assert.deepEqual(await page.locator('#grid strong').allTextContents(), entries.map(w => w.title));
+    await page.selectOption('#order', 'editorial');
+    assert.deepEqual(await page.locator('#grid strong').allTextContents(), original.filter(w => w.astraUrl).map(w => w.title));
+    await page.selectOption('#order', 'latest');
     if (section === 'works') {
       const preview = entries.find(w => w.access === 'preview');
       await page.locator('.tile').filter({ hasText: preview.title }).click();
