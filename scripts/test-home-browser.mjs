@@ -9,6 +9,19 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   await page.route(/^https:/, route => route.abort());
   await page.goto('./');
+  const featured = page.locator('#lead .mainpiece');
+  await featured.getByRole('heading', { name: '萤火归山 · 怒涛破阵' }).waitFor();
+  await page.waitForFunction(() => document.querySelector('#lead .mainpiece img')?.naturalWidth > 0);
+  await featured.getByRole('link', { name: '试玩萤火归山' }).click();
+  await page.waitForURL('**/public/workshop/yinghuo/index.html');
+
+  await page.goto('./');
+  await page.locator('#more').getByRole('link', { name: '碧海之上的龙', exact: true }).click();
+  await page.waitForURL('**/index.html?pick=dragon-experiment');
+  await page.getByRole('heading', { name: '碧海之上的龙' }).waitFor();
+  await page.locator('#launch').waitFor();
+
+  await page.goto('./');
   const workshop = page.locator('#workshop');
   await workshop.getByRole('heading', { name: '万鱼成鲸' }).waitFor();
   await page.waitForFunction(() => document.querySelector('#workshop img')?.naturalWidth > 0);

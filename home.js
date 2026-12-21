@@ -70,7 +70,17 @@ function card(item, slot) {
 }
 
 function home([dragon, fox, ...more]) {
-  $('lead').innerHTML = card(dragon, 'mainpiece') + card(fox, 'sidepiece') + `
+  const game = 'public/workshop/yinghuo/index.html';
+  $('lead').innerHTML = `
+    <article class="mainpiece">
+      <a class="art" href="${game}" aria-label="试玩萤火归山">
+        <img src="public/workshop/yinghuo.jpg" alt="赤帆战舰迎战玄潮蛟龙">
+        <span class="stamp">微蕉原创 · 街机游戏</span>
+        <span class="action">▶　在线试玩</span>
+      </a>
+      <div class="meta"><h3><a href="${game}">萤火归山 · 怒涛破阵</a></h3></div>
+      <p class="note"><b>微蕉点评</b>先盯住瀑布前两面青旗之间的水道，再在弹幕里找出手的时机。</p>
+    </article>` + card(fox, 'sidepiece') + `
     <article id="workshop" class="sidepiece">
       <a class="art" href="public/workshop/whale.html" aria-label="体验万鱼成鲸">
         <img src="public/home/shoal.jpg" alt="深海中一万尾鱼聚成一头低头回望的鲸">
@@ -78,7 +88,7 @@ function home([dragon, fox, ...more]) {
       </a>
       <div class="meta"><h3><a href="public/workshop/whale.html">万鱼成鲸</a></h3></div>
     </article>`;
-  $('more').innerHTML = more.map(item => card(item, 'regular')).join('');
+  $('more').innerHTML = [dragon, ...more].map(item => card(item, 'regular')).join('');
   $('comments').checked = showNotes;
   $('comments').onchange = () => {
     showNotes = $('comments').checked;
