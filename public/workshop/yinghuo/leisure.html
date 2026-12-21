@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>萤火归山 · 月下行舟 | 微蕉阁</title>
+<meta name="description" content="驾一叶扁舟，接住漂向月光的河灯。在夜色中穿过山谷，把六盏灯送过归山桥。">
+<link rel="icon" href="lantern.png">
+<link rel="stylesheet" href="river.css">
+<script defer src="river.js"></script>
+</head>
+<body>
+<main aria-label="萤火归山">
+  <canvas aria-label="月下行舟，用左右方向键或左右拖动操舵"></canvas>
+  <div id="shade"></div>
+  <div id="tools">
+    <button id="music" aria-label="音效" aria-pressed="false" title="开启音效">
+      <svg viewBox="0 0 24 24"><path d="M10 17V6l10-2v11M10 9l10-2"/><ellipse cx="7" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/><path class="slash" d="M3 3l18 18"/></svg>
+    </button>
+    <button id="help" aria-label="玩法说明" title="玩法说明">
+      <svg viewBox="0 0 24 24"><path d="M8.1 8.6a4.1 4.1 0 1 1 6.1 3.24c-1.44.85-2.2 1.24-2.2 3.31M12 19v.3"/></svg>
+    </button>
+    <button id="pause" aria-label="暂停" title="暂停 (Esc)" hidden>
+      <svg viewBox="0 0 24 24"><path stroke-width="3" d="M8 6v12M16 6v12"/></svg>
+    </button>
+  </div>
+  <section id="opening">
+    <p class="chapter">月下行舟</p>
+    <h1><span id="heading">萤火归山</span><span class="seal">微蕉阁</span></h1>
+    <p id="mission">拾取六盏河灯，渡过归山桥</p>
+    <button id="start" class="primary" disabled>
+      <svg viewBox="0 0 32 26"><path d="M2 15q12 5 28 0l-5 6H7zM15 15V2l-9 11 7-1M18 4l7 9-7-1M10 24h12"/></svg>
+      <span>入画中</span>
+    </button>
+  </section>
+  <section id="hud" hidden>
+    <div id="count" role="status">
+      <svg viewBox="0 0 24 32"><path d="M8 3h8v3H8zM8 23h8v3H8zM12 27v4"/><ellipse cx="12" cy="14.5" rx="10" ry="8.5"/><ellipse cx="12" cy="14.5" rx="5" ry="8.5"/></svg>
+      <b id="score">0</b><span>/ 6</span>
+    </div>
+    <div id="route"><span id="place">听风渡</span><div id="line"><div id="progress"></div></div></div>
+    <p id="message" aria-live="polite"></p>
+    <p id="hint">左右拖动或按 ← → 操舵 · 避开礁石</p>
+  </section>
+  <a id="classic" href="index.html">
+    <svg viewBox="0 0 24 24"><ellipse cx="12" cy="11" rx="9" ry="7"/><ellipse cx="12" cy="11" rx="4" ry="7"/><path d="M9 3h6M9 19h6M12 19v3"/></svg>
+    怒涛破阵
+  </a>
+  <dialog aria-labelledby="dialogTitle">
+    <h2 id="dialogTitle">行舟指南</h2>
+    <p>小舟自动前行。左右拖动水面，或按住 <kbd>←</kbd> <kbd>→</kbd> 或 <kbd>A</kbd> <kbd>D</kbd> 控制方向。</p>
+    <p>沿途有 12 盏金色河灯，靠近即可拾取。撞上礁石会减速并熄灭一盏灯。</p>
+    <p>带着至少 6 盏灯穿过归山桥，即可归航。</p>
+    <button class="primary" id="resume">知道了</button>
+    <button class="plain" id="reset" hidden>重新启程</button>
+    <button class="plain" id="home" hidden>返回主画面</button>
+  </dialog>
+  <noscript>请开启 JavaScript 后再启程。</noscript>
+</main>
+</body>
+</html>

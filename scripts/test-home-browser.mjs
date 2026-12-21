@@ -13,10 +13,26 @@ try {
   await workshop.getByRole('heading', { name: '万鱼成鲸' }).waitFor();
   await page.waitForFunction(() => document.querySelector('#workshop img')?.naturalWidth > 0);
   await workshop.getByRole('link', { name: '体验万鱼成鲸' }).click();
-  await page.waitForURL('**/shoal.html');
+  await page.waitForURL('**/public/workshop/whale.html');
   await page.waitForFunction(() => typeof school !== 'undefined' && school.length === 10000);
   await page.getByRole('button', { name: '玩法与创作手记' }).click();
   await page.getByRole('heading', { name: '低头回望' }).waitFor();
+
+  await page.goto('./shoal.html');
+  await page.getByRole('heading', { name: '微蕉工坊' }).waitFor();
+  assert.equal(await page.getByText('微蕉原创', { exact: true }).count(), 2);
+  await page.waitForFunction(() => [...document.querySelectorAll('.workshop-grid img')].every(img => img.naturalWidth > 0));
+  await page.getByRole('link', { name: '体验万鱼成鲸' }).click();
+  await page.waitForURL('**/public/workshop/whale.html');
+  await page.goBack();
+  await page.getByRole('link', { name: '试玩萤火归山' }).click();
+  await page.waitForURL('**/public/workshop/yinghuo/index.html');
+  await page.getByRole('button', { name: '出战' }).click();
+  await page.locator('#hud:visible').waitFor();
+  await page.getByRole('button', { name: '暂停' }).click();
+  await page.getByRole('button', { name: '继续战斗' }).click();
+  await page.locator('#hud:visible').waitFor();
+
   await page.goto('./');
   await page.locator('.insight:visible').first().waitFor();
   await page.uncheck('#comments');

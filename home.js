@@ -72,11 +72,11 @@ function card(item, slot) {
 function home([dragon, fox, ...more]) {
   $('lead').innerHTML = card(dragon, 'mainpiece') + card(fox, 'sidepiece') + `
     <article id="workshop" class="sidepiece">
-      <a class="art" href="shoal.html" aria-label="体验万鱼成鲸">
+      <a class="art" href="public/workshop/whale.html" aria-label="体验万鱼成鲸">
         <img src="public/home/shoal.jpg" alt="深海中一万尾鱼聚成一头低头回望的鲸">
         <span class="stamp">微蕉原创</span><span class="action">按住海水，等它回望</span>
       </a>
-      <div class="meta"><h3><a href="shoal.html">万鱼成鲸</a></h3></div>
+      <div class="meta"><h3><a href="public/workshop/whale.html">万鱼成鲸</a></h3></div>
     </article>`;
   $('more').innerHTML = more.map(item => card(item, 'regular')).join('');
   $('comments').checked = showNotes;

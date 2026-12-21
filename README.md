@@ -26,7 +26,7 @@
 | 精选 | 体验本期作品，切换图像版本、试算源码参数、分享自己的取景 | [index.html](index.html) · [home.js](home.js) | [精选与点评](public/home/picks.js) · [作品清单](public/showcase.json) |
 | 图像案例 | 按分类和功能标签找效果图，在工作台逐步查看、复制提示词，或转到 Google AI Studio 尝试 | [cases.html](cases.html) · [cases.js](cases.js) | [cases.json](public/cases.json) |
 | AI 作品馆 | 按模型和技术找实时 3D、代码渲染短片与生成视频，体验作品、查看源码或制作记录 | [showcase.html](showcase.html) · [showcase.js](showcase.js) | [showcase.json](public/showcase.json) |
-| 微蕉工坊 | 在《万鱼成鲸》中引鱼、与巨鲸对视，或在《风过留字》中写一幅会动的山水 | [shoal.html](shoal.html) · [wind.html](wind.html) | 单个 HTML，可离线体验 |
+| 微蕉工坊 | 体验微蕉原创《万鱼成鲸》和《萤火归山 · 怒涛破阵》 | [微蕉工坊](shoal.html) | 浏览器直接试玩 |
 | 资源索引 | 搜索、筛选和排序 Nano Banana 相关仓库与文章 | [resources.html](resources.html) · [app.js](app.js) | [data.json](public/data.json) |
 
 ### 从精选动手试

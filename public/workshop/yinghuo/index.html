@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>萤火归山 · 怒涛破阵 | 微蕉阁</title>
+<meta name="description" content="从金陵灯市到雪域龙宫，驾轻舟闯越飞瀑，收六件法宝，铸赤帆战舰，决战玄潮蛟龙。">
+<link rel="icon" href="lantern.png">
+<link rel="stylesheet" href="river.css">
+<link rel="stylesheet" href="arcade.css">
+<script defer src="river.js"></script>
+</head>
+<body>
+<main id="arcade" aria-label="萤火归山">
+  <canvas aria-label="怒涛破阵，拖动或用方向键操舵，自动射击，Shift 闪避，空格清弹"></canvas>
+  <div id="shade"></div>
+  <div id="tools">
+    <button id="music" aria-label="音效" aria-pressed="false" title="开启音效">
+      <svg viewBox="0 0 24 24"><path d="M10 17V6l10-2v11M10 9l10-2"/><ellipse cx="7" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/><path class="slash" d="M3 3l18 18"/></svg>
+    </button>
+    <button id="help" aria-label="玩法说明" title="玩法说明">
+      <svg viewBox="0 0 24 24"><path d="M8.1 8.6a4.1 4.1 0 1 1 6.1 3.24c-1.44.85-2.2 1.24-2.2 3.31M12 19v.3"/></svg>
+    </button>
+    <button id="pause" aria-label="暂停" title="暂停 (Esc / P)" hidden>
+      <svg viewBox="0 0 24 24"><path stroke-width="3" d="M8 6v12M16 6v12"/></svg>
+    </button>
+  </div>
+  <section id="opening">
+    <p class="chapter">怒涛破阵</p>
+    <h1><span id="heading">萤火归山</span><span class="seal">微蕉阁</span></h1>
+    <p id="mission">拾六宝　驾战舰　破龙门</p>
+    <button id="start" class="primary" disabled>
+      <svg viewBox="0 0 32 28"><path d="M3 20q13 4 26 0l-5 5H8zM15 18V2L6 15l7-1M18 5l7 11-7-1M4 17l8-12"/></svg>
+      <span>入画中</span>
+    </button>
+    <p id="best"></p>
+  </section>
+  <nav id="modes" aria-label="其他玩法">
+    <a href="leisure.html">月下行舟</a>
+    <a href="classic.html">湖上点灯</a>
+  </nav>
+  <section id="hud" hidden>
+    <div id="vitals">
+      <div id="health" role="meter" aria-label="船体耐久" aria-valuemin="0" aria-valuemax="5">
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div id="points"><b id="score">000000</b> <span id="combo"></span></div>
+      <div id="weapon"><span id="power">火力 一</span><span id="lamps"></span></div>
+      <div id="vessel"><span id="hull"></span><span id="plate" hidden>护甲</span></div>
+      <div id="forge" role="meter" aria-label="船体升级" aria-valuemin="0" aria-valuemax="55"><i></i></div>
+    </div>
+    <div id="relic" hidden>
+      <svg viewBox="-21 -21 42 42" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd"/></svg>
+      <div><b></b><small></small></div>
+    </div>
+    <div id="route"><span id="place">断水峡</span><div id="line"><div id="progress"></div></div></div>
+    <p id="message" aria-live="polite"></p>
+    <p id="hint"></p>
+    <div id="impact"></div>
+    <div id="finale" hidden>
+      <div><strong></strong><span></span></div>
+    </div>
+  </section>
+  <div id="skills" hidden>
+    <button id="dash" aria-label="闪避" title="闪避 (Shift)" type="button">
+      <svg viewBox="0 0 30 30"><path d="M15 3l10 4v7q0 7-10 13Q5 21 5 14V7zM17 8l-6 8h4l-2 6 6-9h-4z"/></svg>
+      <span>闪避</span><small>Shift</small>
+    </button>
+    <button id="burst" aria-label="清弹" title="清弹 (空格)" type="button">
+      <svg viewBox="0 0 30 30"><path d="M15 2l3 9 7-4-4 7 7 2-9 3-4 9-3-9-10-3 8-3-4-7 7 5z"/></svg>
+      <span>清弹</span><small>空格</small>
+    </button>
+  </div>
+  <dialog aria-labelledby="dialogTitle">
+    <h2 id="dialogTitle">行舟兵法</h2>
+    <p>拖动水面，或用方向键 / WASD 移动。跟着青色准线对准敌人，船头会自动开火。</p>
+    <p>金灯强化连射，绿十字修船。收灯、击破敌人可将轻舟升为铁甲舟和赤帆战舰。护甲能挡一次攻击，战舰会自动发射双炮。</p>
+    <p>驶入发光的菱形法宝即可换装，副武器会自动出手。过关保留船级和法宝，重战恢复入关时的装备。</p>
+    <ul id="codex" aria-label="六件法宝"></ul>
+    <p>水下有红眼时准备迎击，怪兽破水后才能击中。避开红弹和炮击圈，冲瀑前驶入两面青旗之间。</p>
+    <p><kbd>Shift</kbd> 闪避，短暂无敌。<kbd>空格</kbd> 清弹并重创敌人。触屏可直接点技能，擦弹也能蓄力。</p>
+    <button class="primary" id="resume">知道了</button>
+    <button class="plain" id="reset" hidden>本关重来</button>
+    <button class="plain" id="home" hidden>返回主画面</button>
+  </dialog>
+  <noscript>请开启 JavaScript 后再启程。</noscript>
+</main>
+</body>
+</html>

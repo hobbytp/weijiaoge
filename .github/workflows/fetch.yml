@@ -19,6 +19,7 @@ on:
       - "public/theme.js"
       - "public/players.js"
       - "public/home/**"
+      - "public/workshop/**"
       - "showcase.js"
       - "public/showcase.*"
       - "public/showcase/**"
