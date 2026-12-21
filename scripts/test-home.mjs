@@ -28,16 +28,16 @@ try {
   for (const file of [...pages, 'wind.html', 'public/style.css', 'public/showcase.json', 'public/home/picks.js']) {
     assert(readFileSync(join(output, file), 'utf8') === read(file), file);
   }
+  for (const file of ['whale.html', 'yinghuo/index.html', 'yinghuo/river.js', 'yinghuo.jpg']) {
+    const path = 'public/workshop/' + file;
+    assert.deepEqual(readFileSync(join(output, path)), readFileSync(new URL('../' + path, import.meta.url)), path);
+  }
 } finally {
   rmSync(temporary, { recursive: true });
 }
 
 for (const page of pages) {
   const html = read(page);
-  if (page === 'shoal.html') {
-    assert(!/<(?:link|script|img)\b[^>]+(?:src|href)=(?!["']data:image\/)/i.test(html), 'shoal.html must work offline');
-    continue;
-  }
   const nav = html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1];
   const links = Array.from(nav.matchAll(/href="(\w+\.html)"/g), match => match[1]);
   assert.deepEqual(links.slice(-pages.length), pages, page);
@@ -46,6 +46,12 @@ for (const page of pages) {
     assert(read(file).length, file);
   }
 }
+
+const workshop = read('shoal.html');
+for (const path of ['public/workshop/whale.html', 'public/workshop/yinghuo/index.html']) {
+  assert(workshop.includes(`href="${path}"`), path);
+}
+assert(!/<(?:link|script|img)\b[^>]+(?:src|href)=(?!["']data:image\/)/i.test(read('public/workshop/whale.html')), 'whale.html must work offline');
 
 assert(read('wind.html').includes('index.html?pick=kinetic-wave'));
 assert(!/<(?:link|script|img)\b[^>]+(?:src|href)=(?!["']data:image\/)/i.test(read('wind.html')), 'wind.html must work offline');

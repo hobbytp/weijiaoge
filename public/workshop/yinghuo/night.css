@@ -1,0 +1,59 @@
+@font-face{font-family:Shan;src:url(title.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#fff3cf;background:#06182a;font-family:"Songti SC",SimSun,serif}
+main{
+  position:fixed;inset:0;overflow:hidden;touch-action:pinch-zoom;user-select:none;
+  background:linear-gradient(transparent 62%,#02132470),url(valley.png) 50% 48% / cover;
+}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header{position:absolute;left:33%;top:13%;transform:translateX(-50%);text-align:center;text-shadow:0 2px 8px #041925,0 0 22px #0a192f}
+h1{display:flex;align-items:center;justify-content:center;margin:0;white-space:nowrap;font:400 min(7.2vw,13vh)/1.2 Shan,KaiTi,serif;letter-spacing:.04em}
+small{background:#ad3b2c;color:#fff2cd;writing-mode:vertical-rl;font-size:.21em;letter-spacing:.06em;border:1px solid #ffaf75a1;border-radius:3px;padding:.17em .06em;margin:.4em 0 0 .15em;transform:rotate(4deg);text-shadow:none}
+p{font:500 clamp(16px,1.32vw,22px)/1.5 "Kaiti SC",KaiTi,serif;letter-spacing:.14em;white-space:nowrap;margin:.68em 0 0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;padding:0;background:transparent;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid #ffe694;outline-offset:4px}
+#controls{position:absolute;right:max(3vw,env(safe-area-inset-right));top:max(3.5vh,env(safe-area-inset-top));display:flex;gap:12px}
+#controls button,#replay{height:44px;border-radius:24px;border:1px solid #ffe3a278;background:#091e33aa;transition:.2s}
+#controls button{width:44px;display:grid;place-items:center}
+#controls button:hover,#replay:hover{background:#504838;border-color:#ffdf94}
+svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}
+[aria-pressed=true] #slash{display:none}
+.lamp{
+  position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-44%);
+  width:clamp(60px,11.4vmin,126px);aspect-ratio:1;border-radius:50%;
+}
+.lamp:nth-child(even){width:clamp(70px,13.6vmin,150px)}
+.lamp::before,.lamp::after{content:"";position:absolute;inset:0;pointer-events:none;transition:filter .5s,opacity .5s}
+.lamp::before{background:url(lantern.png) center/contain no-repeat;
+  filter:grayscale(.68) sepia(.38) brightness(.78) drop-shadow(0 2px 3px #00111c) drop-shadow(0 0 5px #dffafa55);
+  animation:float 3.6s ease-in-out var(--delay) infinite}
+.lamp::after{top:96%;height:6%;border-radius:50%;border:1px solid #a8eaf469;box-shadow:0 6px 0 -3px #83e2dc65}
+.lamp[aria-pressed=true]{background:radial-gradient(#ffc929ba,transparent 70%)}
+.lamp[aria-pressed=true]::before{filter:saturate(1.5) brightness(1.1) drop-shadow(0 0 10px #ffac3799) drop-shadow(0 0 25px #ff832cb3)}
+.lamp[aria-pressed=true]::after{border-color:#ffd77996;background:radial-gradient(#ffde85ba,transparent 68%);box-shadow:0 3px 10px #ffb632a1,0 10px 0 -2px #ffce7566,0 16px 1px -3px #ffdb644d}
+@media(hover:hover){.lamp[aria-pressed=false]:hover::before{filter:drop-shadow(0 0 6px #fff3b3)}}
+@keyframes float{50%{transform:translateY(-6%) rotate(3deg)}}
+footer{position:absolute;bottom:max(3.7%,env(safe-area-inset-bottom));inset-inline:0;text-align:center;pointer-events:none}
+#score{font-size:clamp(15px,1.25vw,21px);letter-spacing:.13em;text-shadow:0 1px 4px #000}
+#score::before,#score::after{content:"";display:inline-block;width:46px;height:1px;background:linear-gradient(90deg,transparent,#edc078);vertical-align:middle;margin:0 16px}
+#score::after{transform:rotate(180deg)}
+footer:has(#replay:not([hidden])) #score{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#replay{pointer-events:auto;padding:0 1.45em;letter-spacing:.15em}
+@media(max-aspect-ratio:1/1){
+  main{background-position:73.6% 50%}
+  header{left:28.5%;top:12%}
+  h1{font-size:10.6vw}
+  p{font-size:clamp(16px,3.55vw,20px);letter-spacing:0;margin-top:.4em}
+  #controls{top:max(18px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))}
+  footer{bottom:max(2%,env(safe-area-inset-bottom))}
+  .lamp{width:clamp(56px,16vmin,110px)}
+  .lamp:nth-child(even){width:clamp(66px,19vmin,135px)}
+}
+@media(min-aspect-ratio:2/1){
+  main{background-position:50% 29%}
+  header{top:9%}
+  p{margin:.25em 0 0}
+  .lamp,.lamp:nth-child(even){width:max(44px,13vh)}
+  footer{bottom:2%}
+}
+@media(prefers-reduced-motion:reduce){.lamp::before{animation:none}}
