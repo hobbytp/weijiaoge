@@ -46,14 +46,7 @@ header, .brand, nav, .switch, .meta, .tools, .credit, .line, .row, footer, .choi
   gap: 12px;
 }
 header, .meta, .line, footer { justify-content: space-between; }
-header { min-height: 72px; border-bottom: 1px solid var(--line); }
-.brand { gap: 7px; font: bold 26px var(--serif); letter-spacing: 2px; white-space: nowrap; }
-.brand svg { width: 32px; height: 36px; color: var(--red); }
-.brand em { color: var(--muted); font-size: 18px; margin: 0; }
-nav { margin-left: auto; margin-right: 15px; gap: clamp(17px, 2vw, 32px); }
-nav a { padding-block: 12px; }
-nav a[aria-current] { color: var(--red); text-decoration: underline; text-underline-offset: 9px; font-weight: 600; }
-#theme { border: 1px solid var(--line); border-radius: 50%; width: 40px; height: 40px; font: 23px Georgia, serif; }
+.site-header { width: 100%; }
 #loading { padding: 45px 0; }
 #loading a { text-decoration: underline; }
 .intro {
@@ -210,7 +203,6 @@ textarea { width: 100%; }
   .sidepiece h3 { font-size: 18px; }
   .sidepiece .credit { font-size: 12px; }
   .mainpiece .art { aspect-ratio: 1.57; }
-  .brand em { display: none; }
 }
 @media (max-width: 840px) {
   .spread { grid-template-columns: minmax(0, 1fr); }
@@ -221,12 +213,7 @@ textarea { width: 100%; }
 }
 @media (max-width: 740px) {
   body { width: 91%; font-size: 14px; }
-  header { flex-wrap: wrap; padding: 10px 0 3px; gap: 3px; }
-  .brand { font-size: 22px; gap: 4px; }
-  .brand svg { height: 30px; width: 25px; }
-  .brand em { display: block; font-size: 15px; }
-  nav { width: 100%; order: 3; margin: 0; gap: 4px; justify-content: space-between; font-size: clamp(12px, 3.4vw, 14px); }
-  nav a { padding: 10px 0; }
+  .site-header { width: 100%; }
   .intro { margin: 15px 0 12px; }
   h1 { font-size: 27px; }
   h1 em, .section em { display: none; }
