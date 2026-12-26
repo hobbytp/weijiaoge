@@ -74,7 +74,7 @@ function home([dragon, fox, ...more]) {
   $('lead').innerHTML = `
     <article class="mainpiece">
       <a class="art" href="${game}" aria-label="试玩萤火归山">
-        <img src="public/workshop/yinghuo.jpg" alt="赤帆战舰迎战玄潮蛟龙">
+        <img src="public/workshop/yinghuo.jpg" alt="赤帆战舰驶过赤羽涧枫雨古塔江面">
         <span class="stamp">微蕉原创 · 街机游戏</span>
         <span class="action">▶　在线试玩</span>
       </a>
