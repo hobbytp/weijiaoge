@@ -6,19 +6,20 @@
     <title>Gemini Nano Banana 使用案例 — 微蕉阁</title>
     <link rel="icon" href="public/home/leaf.svg">
     <meta name="description" content="Gemini Nano Banana 的具体 Prompt、效果与生成图片展示。">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="public/home/header.css">
     <link rel="stylesheet" href="public/style.css">
+    <script src="public/theme.js"></script>
     <script>
-        (function() {
-            try {
-                const saved = localStorage.getItem('weijiaoge-theme');
-                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                const theme = saved || (prefersDark ? 'dark' : 'light');
-                document.documentElement.setAttribute('data-theme', theme);
-            } catch (e) {}
-        })();
+        if (!window.__wjgThemeReady) {
+            (function() {
+                try {
+                    const saved = localStorage.getItem('weijiaoge-theme');
+                    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    const theme = saved || (prefersDark ? 'dark' : 'light');
+                    document.documentElement.setAttribute('data-theme', theme);
+                } catch (e) {}
+            })();
+        }
     </script>
 </head>
 <body>
@@ -32,35 +33,24 @@
     <p class="lightbox-caption" id="lightbox-caption"></p>
 </div>
 
-<!-- Nav -->
-<nav class="site-nav">
-    <a href="index.html" class="nav-logo">微蕉阁 <span>·</span> WeiJiaoGe</a>
-    <ul class="nav-links">
-        <li><a href="index.html">精选</a></li>
-        <li><a href="cases.html" class="active" aria-current="page">图像案例</a></li>
-        <li><a href="showcase.html">作品馆</a></li>
-        <li><a href="shoal.html">微蕉工坊</a></li>
-        <li><a href="resources.html">资源索引</a></li>
-    </ul>
-    <div class="nav-actions">
-        <button id="theme-toggle" class="theme-toggle" aria-label="切换深色/浅色模式" title="切换深色/浅色模式">
-            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-        </button>
-    </div>
-</nav>
+<!-- Header -->
+<header class="site-header">
+    <a href="index.html" class="brand">
+        <svg viewBox="0 0 32 36" aria-hidden="true">
+            <path fill="currentColor" d="M3 29C-1 11 11 2 30 1c0 17-8 28-23 28l11-15Z"/>
+            <path d="M2 35 20 12" stroke="currentColor" stroke-width="2.6"/>
+        </svg>
+        微蕉阁 <em lang="en">WeiJiaoGe</em>
+    </a>
+    <nav aria-label="主导航">
+        <a href="index.html">精选</a>
+        <a href="cases.html" aria-current="page">图像案例</a>
+        <a href="showcase.html">作品馆</a>
+        <a href="shoal.html">微蕉工坊</a>
+        <a href="resources.html">资源索引</a>
+    </nav>
+    <button id="theme-toggle" class="theme-btn" type="button" aria-label="切换明暗主题"></button>
+</header>
 
 <!-- Hero -->
 <section class="hero">
@@ -248,17 +238,24 @@
     const statsObs = new MutationObserver(updateHeroCount);
     statsObs.observe(statsEl, { childList: true, characterData: true, subtree: true });
 
-    // Theme toggle interaction
+    // Theme toggle fallback when external theme.js is not loaded (e.g. JSDOM tests)
     const themeBtn = document.getElementById('theme-toggle');
-    if (themeBtn) {
-        themeBtn.addEventListener('click', function() {
+    if (themeBtn && !window.__wjgThemeReady) {
+        function paintFallback() {
+            const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            themeBtn.textContent = dark ? '☀' : '☾';
+            themeBtn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+        }
+        paintFallback();
+        themeBtn.onclick = function() {
             const current = document.documentElement.getAttribute('data-theme') || 'light';
             const next = current === 'dark' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-theme', next);
+            paintFallback();
             try {
                 localStorage.setItem('weijiaoge-theme', next);
             } catch (e) {}
-        });
+        };
     }
 })();
 </script>

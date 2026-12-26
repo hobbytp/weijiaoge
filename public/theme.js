@@ -1,4 +1,5 @@
 (() => {
+  window.__wjgThemeReady = true;
   const root = document.documentElement;
   const key = 'weijiaoge-theme';
   function apply() {
@@ -10,7 +11,8 @@
   }
   apply();
   document.addEventListener('DOMContentLoaded', () => {
-    const button = document.getElementById('theme');
+    const button = document.getElementById('theme') || document.getElementById('theme-toggle');
+    if (!button) return;
     function paint() {
       const dark = root.dataset.theme === 'dark';
       button.textContent = dark ? '☀' : '☾';
