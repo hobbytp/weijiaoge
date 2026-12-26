@@ -24,7 +24,7 @@ select:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
-header,
+main > header,
 .row,
 .selectors,
 .info,
@@ -35,11 +35,10 @@ header,
   flex-wrap: wrap;
 }
 main {
-  width: 90%;
-  max-width: 1500px;
-  margin: 36px auto 70px;
+  width: min(92%, 1260px);
+  margin: 27px auto 60px;
 }
-header {
+main > header {
   justify-content: space-between;
   gap: 8px;
 }
@@ -62,7 +61,8 @@ h1 i {
   display: flex;
   padding: 4px;
   border-radius: 30px;
-  background: var(--rule);
+  background: var(--tint);
+  border: 1px solid var(--rule);
 }
 .tabs button {
   padding: 8px 20px;
@@ -148,7 +148,7 @@ input {
   border-radius: 5px;
 }
 .local {
-  background: #af3926;
+  background: #a83622;
 }
 .tag {
   left: auto;
@@ -227,7 +227,7 @@ dialog {
   letter-spacing: 1px;
 }
 .cta {
-  background: #bf432d;
+  background: #a83622;
   color: white;
   padding: 10px 18px;
   display: inline-block;
@@ -236,7 +236,7 @@ dialog {
   align-self: flex-start;
 }
 .cta:hover {
-  background: #9e301e;
+  background: #86271a;
   color: white;
 }
 .spotlight .cta {
@@ -372,7 +372,8 @@ footer {
     display: none;
   }
   main {
-    margin-top: 22px;
+    width: 91%;
+    margin-top: 18px;
   }
   .tabs button {
     padding: 6px 2vw;
@@ -515,7 +516,7 @@ footer {
   border-radius: 6px;
 }
 .study .info .source {
-  background: #af3926;
+  background: #a83622;
   color: #fff;
   padding: 10px 15px;
   border-radius: 6px;
