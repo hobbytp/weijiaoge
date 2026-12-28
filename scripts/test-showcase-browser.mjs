@@ -18,6 +18,26 @@ try {
     assert.equal(await page.locator('#order').inputValue(), 'latest');
     assert.deepEqual(await page.locator('#grid strong').allTextContents(), list.map(w => w.title));
     assert((await page.locator('.tabs [aria-pressed=true]').innerText()).endsWith(' ' + list.length));
+    const reviewed = list.find(w => w.expertReview && w.codeUrl);
+    const plain = list.find(w => !w.expertReview);
+    assert(reviewed && plain, section);
+    const cell = page.locator('#grid > div').nth(list.indexOf(reviewed));
+    const title = page.getByRole('heading', { name: '3DGameExpert · AI 点评', exact: true });
+    const review = page.locator('dialog').getByText(reviewed.expertReview, { exact: true });
+    assert.match(await cell.locator('.tile small').innerText(), /含 AI 点评/);
+    for (const entry of ['.tile', '.source']) {
+      await cell.locator(entry).click();
+      assert(await title.isVisible() && await review.isVisible());
+      assert.equal(await page.locator('dialog a.source').getAttribute('href'), reviewed.codeUrl);
+      assert(await page.locator('dialog').evaluate(el => el.scrollWidth <= el.clientWidth));
+      await page.keyboard.press('Escape');
+    }
+    const plainTile = page.locator('#grid .tile').nth(list.indexOf(plain));
+    assert.doesNotMatch(await plainTile.innerText(), /含 AI 点评/);
+    await plainTile.click();
+    assert.equal(await title.count(), 0);
+    assert.equal(await review.count(), 0);
+    await page.keyboard.press('Escape');
     let expected = list;
     for (const filter of ['prompt', 'code', 'astra']) {
       await page.check('#' + filter);

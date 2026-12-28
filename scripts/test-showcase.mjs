@@ -13,6 +13,7 @@ for (const item of [...works, ...renders, ...videos]) {
   assert(!ids.has(item.id), item.id);
   ids.add(item.id);
   assert(item.title && item.model && item.author && item.sourceUrl, item.id);
+  if ('expertReview' in item) assert(typeof item.expertReview === 'string' && item.expertReview.trim(), item.id);
   if ('technologies' in item) {
     const tags = item.technologies;
     assert(Array.isArray(tags) && tags.length > 0, item.id);
@@ -49,6 +50,9 @@ for (const item of [...works, ...renders, ...videos]) {
   destinations.add(destination.href);
   if (item.cover?.startsWith('public/')) assert(read(item.cover).length > 0, item.id);
 }
+
+assert(works.some(w => w.expertReview), 'Missing 3D work review');
+assert(renders.some(w => w.expertReview), 'Missing render review');
 
 for (const work of works) {
   if (work.access === 'x-post') {

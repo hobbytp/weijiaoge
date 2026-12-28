@@ -78,7 +78,7 @@ function render() {
     if (w.singleHtml || film)
       art.append(element('span', film ? w.durationSeconds + ' 秒' : '单 HTML', 'tag'));
     const credit = w.model === '模型未披露' ? w.author : w.model + ' · ' + w.author;
-    b.append(art, element('strong', w.title), element('small', credit));
+    b.append(art, element('strong', w.title), element('small', credit + (w.expertReview ? ' · 含 AI 点评' : '')));
     appendTechnologies(b, w);
     if (hero) b.append(element('span', '▶　站内体验', 'cta'));
     b.onclick = () => openWork(w);
@@ -199,6 +199,11 @@ function openWork(w, study = false) {
   } else {
     stage.replaceChildren(cover(w));
     info.append(element('p', w.controls), link(actions[w.access] + ' ↗', w.demoUrl, 'cta'));
+  }
+  if (w.expertReview) {
+    const review = element('section', '', 'expert-review');
+    review.append(element('h3', '3DGameExpert · AI 点评'), element('p', w.expertReview));
+    info.append(review);
   }
   if (w.codeUrl) {
     const rights = element('small', '', 'rights');

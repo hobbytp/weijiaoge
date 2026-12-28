@@ -325,6 +325,17 @@ body:has(dialog[open]) {
     grid-column: 1 / -1;
   }
 }
+.expert-review {
+  width: 100%;
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  line-height: 1.7;
+}
+.expert-review h3 {
+  margin: 0 0 4px;
+  color: var(--ink-mid);
+  font-size: 14px;
+}
 .info .prompt {
   width: 100%;
   padding: 12px;
