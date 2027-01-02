@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { extractCasesFromImportantArticles } from '../fetchers/article-extractor.mjs';
-import { CASE_CATEGORIES, extractCaseFromContent, processItemsForCases } from '../fetchers/case-extractor.mjs';
+import { CASE_CATEGORIES, extractCaseFromContent, processItemsForCases, sanitizeEffects } from '../fetchers/case-extractor.mjs';
 import { fetchFromGitHub } from '../fetchers/github.mjs';
 import { extractIntelligently, getExtractionStats } from '../fetchers/hybrid-extractor.mjs';
 import { SimpleCacheManager } from '../fetchers/simple-cache-manager.mjs';
@@ -258,6 +258,7 @@ export function mergePreservedCases(freshCases, oldCases) {
     const hasImages = Array.isArray(c.images) && c.images.length > 0;
     const hasPrompts = (Array.isArray(c.prompts) && c.prompts.length > 0) || (typeof c.prompt === 'string' && c.prompt.trim().length > 0);
     if (!hasImages || !hasPrompts) return false;
+    if (c.curated) return true;
 
     const groupKey = getSourceGroupKey(url);
     return !refreshedGroups.has(groupKey);
@@ -283,6 +284,7 @@ function getPromptFingerprint(caseItem) {
 
 function scoreCaseQuality(c) {
   let s = 0;
+  if (c.curated) s += 500;
   if (Array.isArray(c.images) && c.images.length > 0) s += 100 + Math.min(c.images.length, 5) * 5;
   if (Array.isArray(c.tags) && c.tags.length > 0) s += 15;
   if (c.model) s += 10;
@@ -356,6 +358,66 @@ const root = path.resolve(__dirname, '..');
 const outDir = path.join(root, 'public');
 const outFile = path.join(outDir, 'data.json');
 const casesFile = path.join(outDir, 'cases.json');
+const curatedCasesFile = path.join(outDir, 'curated-cases.json');
+
+/**
+ * 加载编辑手工核验并维护的精选案例（public/curated-cases.json），确保 CI 自动更新时始终保留
+ */
+export function loadCuratedCases(filePath = curatedCasesFile) {
+  if (!fs.existsSync(filePath)) return [];
+  try {
+    const raw = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+    const list = Array.isArray(raw) ? raw : (raw.cases || []);
+    return list
+      .filter(c => c && typeof c === 'object')
+      .map(c => {
+        const category = c.category || DEFAULT_CATEGORY;
+        return {
+          ...c,
+          curated: true,
+          category,
+          categoryName: c.categoryName || CASE_CATEGORIES[category] || DEFAULT_CATEGORY_NAME,
+          source: c.source || 'curated',
+          extractor: c.extractor || 'CuratedEditorial',
+          confidence: c.confidence ?? 0.99
+        };
+      });
+  } catch (err) {
+    console.warn(`⚠️ 读取精选案例文件失败 (${filePath}): ${err.message}`);
+    return [];
+  }
+}
+
+/**
+ * 统一精简与清洗案例数据：剥离前端不用字段，清理 Prompt 前缀与污染的效果描述
+ */
+export function slimAndSanitizeCases(cases) {
+  return cases
+    .map(({ originalItem, id, extractedAt, ...rest }) => {
+      if (Array.isArray(rest.prompts)) {
+        rest.prompts = rest.prompts.map(p => {
+          const raw = typeof p === 'string' ? p : p.text || '';
+          const text = cleanPromptText(raw);
+          return typeof p === 'string' ? { text } : { ...p, text };
+        }).filter(p => p.text);
+      } else if (typeof rest.prompt === 'string') {
+        const cleaned = cleanPromptText(rest.prompt);
+        rest.prompts = cleaned ? [{ text: cleaned }] : [];
+      }
+      rest.effects = sanitizeEffects(rest.effects);
+      const srcUrl = rest.sourceUrl || '';
+      const isPicoTrex = srcUrl.includes('Awesome-Nano-Banana-images');
+      rest.images = Array.isArray(rest.images)
+        ? rest.images.filter(img => {
+            if (typeof img !== 'string' || !img.trim()) return false;
+            if (!isPicoTrex && img.includes('PicoTrex/Awesome-Nano-Banana-images')) return false;
+            return true;
+          })
+        : [];
+      return rest;
+    })
+    .filter(c => Array.isArray(c.prompts) && c.prompts.length > 0);
+}
 
 function dedupe(items) {
   const seen = new Map();
@@ -477,8 +539,12 @@ async function main() {
   const generalItems = items.filter(it => it.type !== 'readme');
   const cases = await processItemsForCases(generalItems);
 
-  // 合并本轮全部新案例，并增量保留未刷新来源的历史高质量案例
-  const freshCases = [...processedCases, ...importantCases, ...cases];
+  // 合并编辑精选案例、本轮全部新案例，并增量保留未刷新来源的历史高质量案例
+  const curatedCases = loadCuratedCases();
+  if (curatedCases.length > 0) {
+    console.log(`✨ 已加载 ${curatedCases.length} 个编辑精选案例 (${path.relative(root, curatedCasesFile)})`);
+  }
+  const freshCases = [...curatedCases, ...processedCases, ...importantCases, ...cases];
   const mergedCases = mergePreservedCases(freshCases, oldCases);
 
   // 智能去重
@@ -486,24 +552,8 @@ async function main() {
   const deduplicatedCases = deduplicateCases(mergedCases);
   console.log(`📊 去重前: ${mergedCases.length} 个案例，去重后: ${deduplicatedCases.length} 个案例，去除了 ${mergedCases.length - deduplicatedCases.length} 个重复或噪声案例`);
 
-  // 精简案例数据：剥离前端不使用的 originalItem、id、extractedAt，并规范清理 prompt
-  const slimCases = deduplicatedCases
-    .map(({ originalItem, id, extractedAt, ...rest }) => {
-      if (Array.isArray(rest.prompts)) {
-        rest.prompts = rest.prompts.map(p => {
-          const raw = typeof p === 'string' ? p : p.text || '';
-          const text = cleanPromptText(raw);
-          return typeof p === 'string' ? { text } : { ...p, text };
-        }).filter(p => p.text);
-      } else if (typeof rest.prompt === 'string') {
-        const cleaned = cleanPromptText(rest.prompt);
-        rest.prompts = cleaned ? [{ text: cleaned }] : [];
-      }
-      if (!Array.isArray(rest.effects)) rest.effects = [];
-      if (!Array.isArray(rest.images)) rest.images = [];
-      return rest;
-    })
-    .filter(c => Array.isArray(c.prompts) && c.prompts.length > 0);
+  // 精简案例数据：剥离前端不使用的 originalItem、id、extractedAt，并规范清理 prompt 与 effects
+  const slimCases = slimAndSanitizeCases(deduplicatedCases);
 
   const casesPayload = {
     version: 1,

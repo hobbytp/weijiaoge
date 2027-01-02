@@ -15,6 +15,7 @@ on:
       - "app.js"
       - "home.js"
       - "cases.js"
+      - "public/curated-cases.json"
       - "public/style.css"
       - "public/theme.js"
       - "public/players.js"

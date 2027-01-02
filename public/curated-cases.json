@@ -1,0 +1,966 @@
+{
+  "version": 1,
+  "updatedAt": "2027-01-02",
+  "cases": [
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "复古未来奥尼尔太空殖民地全景",
+      "category": "scene",
+      "categoryName": "场景合成",
+      "model": "gpt-image-2.5",
+      "tags": [
+        "GPT Image 2.5",
+        "科幻建筑",
+        "黄金光影"
+      ],
+      "prompts": [
+        {
+          "text": "Create a retro-futuristic illustration in the style of 1970s NASA space colony concept art. Show a family of three—a man, a woman in a yellow dress, and a young boy—standing on a viewing deck, looking out of large circular windows. Through the left window, depict the dark void of space with a bright sun and a distant planet. Through the main, large window, reveal the interior of a massive O'Neill cylinder, featuring a curving landscape of green hills, a blue lake, scattered trees, and futuristic white architecture. Use a warm, optimistic color palette with soft lighting and the textured, painted quality of a vintage sci-fi matte painting."
+        }
+      ],
+      "effects": [
+        "模拟 1970 年代手绘科普插画质感，在单幅 16:9 画面中精准建立前景家庭与巨型弯曲奥尼尔圆柱栖息地的纵深透视。"
+      ],
+      "images": [
+        "https://static.atlascloud.ai/prompt/gpt-image-2-5-official/retrofuturism.jpg"
+      ],
+      "aspectRatio": "16:9",
+      "author": "OpenAI",
+      "sourceUrl": "https://openai.com/index/introducing-chatgpt-images-2-5/",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "45° 等距剖面东京深夜拉面馆微缩景观",
+      "category": "figurine",
+      "categoryName": "3D手办制作",
+      "model": "nano-banana-3",
+      "tags": [
+        "Nano Banana 3",
+        "等距微缩",
+        "材质光影"
+      ],
+      "prompts": [
+        {
+          "text": "A charming ultra-detailed 3D isometric cutaway miniature diorama of a late-night Tokyo alleyway ramen shop on a clean square floating base, 45-degree isometric camera angle against a soft neutral slate-gray studio background. Exterior details: weathered cedar wood facade, glowing warm red paper lantern with crisp kanji \"拉麺\", navy blue noren fabric curtain, miniature vending machine, rain-dampened cobblestone corner with a tiny red bicycle and potted fern. Cutaway interior reveals a cozy L-shaped warm cypress wooden counter with five tiny stools, steaming copper broth pot behind the counter, miniature bowls of tonkotsu ramen with sliced chashu and soft-boiled egg, neatly stacked ceramic bowls, tiny spice jars, and warm tungsten pendant lamps casting cozy golden reflections. Tactile handcrafted architectural model aesthetic, subtle tilt-shift depth, studio softbox key light plus glowing practical interior lanterns, museum-grade miniature detail."
+        }
+      ],
+      "effects": [
+        "以 45° 等距视角切开木构街角小店，清晰呈现灯笼暖光、吧台蒸汽与霓虹招牌，同时保持微缩体块边缘利落。"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/xianyu110/awesome-nano-banana-3-prompts/main/images/4d53d60d7d.webp"
+      ],
+      "aspectRatio": "1:1",
+      "author": "magiccodelab",
+      "sourceUrl": "https://github.com/magiccodelab",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "LIMORA 六宫格柠檬饮料微缩商业广告",
+      "category": "business",
+      "categoryName": "商业相关",
+      "model": "gpt-image-2",
+      "tags": [
+        "GPT Image 2",
+        "分镜广告",
+        "产品设计"
+      ],
+      "prompts": [
+        {
+          "text": "Create a Cannes-level premium summer beverage campaign poster for a fictional lemon drink brand called \"LIMORA\", using a strict 2-column by 3-row grid layout with six perfectly aligned panels. Preserve the exact structural logic of the composition: each panel shows the same tiny ultra-realistic young woman on a bright sandy beach interacting with oversized lemons, lemon slices, lemon juice, or the final branded drink, while selected panels include a giant realistic human hand entering from above. The full poster must feel like one unified high-end advertising storyboard in motion, where the eye flows continuously from fresh citrus fruit to crafted beverage desire. The lemon product world must remain the absolute visual hero across all six panels.\n\nOverall composition:\nUse a clean six-panel grid with thin white dividers, equal panel proportions, consistent horizon line, consistent beach-ocean background, and unified lighting. Every panel should feel self-contained yet rhythmically connected, as if six consecutive scenes from the same luxury summer commercial were frozen at their most iconic moments. Keep the miniature woman and the oversized lemon-related object centered in each frame, with the sea softly blurred in the background and the sand sharply rendered in the foreground. The full page must read instantly from a distance, with strong commercial clarity and polished editorial control.\n\nOrbit visual flow:\nDesign the entire set around one strong circulation of motion from panel 1 to panel 6. The action should escalate visually: touch, recline, squeeze, travel, embrace, taste. Use repeating directional rhythms in hair movement, arm gestures, leg angles, juice droplets, spoon angle, lemon slice placement, straw tilt, and the position of the entering hand so the eye naturally sweeps across the poster in a flowing wave. Build subtle diagonal energy inside every panel, making the citrus world feel alive, breezy, sparkling, and in motion. The whole set should feel like summer energy orbiting around the brand’s lemon drink.\n\nNarrative panel sequence:\nPanel 1: the tiny woman hugs a giant whole lemon on the sand while a giant adult hand descends from above, delicately positioning the lemon. Her pose is lively and slightly off-balance, as if the scene has just begun.\nPanel 2: she reclines elegantly inside a halved lemon as though it were a luxury beach chaise, wearing dark sunglasses and holding a tiny parasol drink pick, while a floating lemon slice is lowered from above like a radiant citrus sun.\nPanel 3: a giant hand squeezes a vertically cut lemon from above, sending translucent juice streams and droplets downward in a sparkling arc. The woman reacts dynamically beneath it, arms raised, body tilted, caught in the middle of the citrus action.\nPanel 4: she rides in a small refined wooden cart piled with lemons, being pulled by a whimsical premium lemon-shaped creature or rolling lemon harness. The cart must feel physically grounded, artisanal, and stylish rather than cartoonish.\nPanel 5: the hero climax panel. A tall branded LIMORA lemonade glass dominates the frame, packed with ice cubes, lemon slices, pale sparkling liquid, condensation, a fresh green straw, and a refined cocktail umbrella. The tiny woman hugs the cold glass joyfully, and this panel must be the strongest product-selling moment in the entire composition.\nPanel 6: she sits inside a halved lemon while a large polished spoon descends from above carrying glossy lemon sorbet or crushed lemon ice, creating a final delicious serving beat with playful anticipation.\n\nHero product focus:\nThe real hero is the lemon beverage system: whole citrus fruit, sliced fruit, squeezed juice, ice, sparkling drink, sorbet, and premium serving details. Every lemon must feel hyper-real, fragrant, sunlit, juicy, and tactile, with detailed skin pores, subtle waxy oil sheen, translucent membranes, wet cut surfaces, and bright natural citrus pulp. The branded glass in panel 5 must be the most visually dominant product object in the set, with crystal-clear glass, refined original English branding reading \"LIMORA\", elegant condensation, premium ice refraction, and luminous pale-yellow drink clarity.\n\nCharacter design:\nDepict one recurring ultra-realistic miniature young woman across all six panels, wearing the same fitted green floral mini dress and white sandals, with long dark wavy hair and naturally expressive features. She must look like a real scaled-down human placed into a surreal oversized citrus world. Keep anatomy coherent and believable in every frame: correct head-to-body proportion, realistic shoulders, collarbones, arms, waist, hips, thighs, knees, calves, ankles, and feet, with perfectly formed hands and five fingers clearly visible. Her expressions should shift panel by panel: surprised delight, relaxed confidence, playful alarm, exhilaration, joyful refreshment, amused anticipation. Skin must remain photorealistic with pores, natural tonal shifts, faint knee and elbow texture, realistic skin elasticity, and no plastic AI beauty finish.\n\nLighting:\nUse bright premium seaside daylight with a soft upper-left sun direction and gentle atmospheric diffusion. Maintain luminous fresh summer lighting across all six scenes, with short, soft-edged shadows and crisp dimensional highlights. Juice droplets, lemon pulp, ice cubes, spoon edges, sunglasses, glass rim, and condensation should all catch clean sparkling highlights. Lighting must feel luxurious, refreshing, and physically consistent from panel to panel.\n\nMaterials:\nLemons: ultra-detailed peel pores, subtle dimpling, natural rind thickness, glistening wet pulp, believable cut translucency, realistic juice behavior.\nDrink glass: high-clarity premium glass, accurate refraction, heavy base, condensation beads, crisp logo print, ice transparency, sparkling carbonated liquid feel.\nSorbet and juice: glossy, semi-translucent, cold, wet, appetizing, physically accurate.\nDress: lightweight summer cotton with tiny green floral print, natural wrinkles, fabric tension, and wind-responsive edges.\nHair and skin: realistic strands, fine flyaways, natural shine, believable skin texture.\nLarge hand: realistic adult fingers, soft skin compression, natural nails, coherent scale perspective.\nCart and props: refined warm wood grain, polished wheels, believable joints and harness elements.\nBeach environment: fine sunlit sand with miniature footprints and pressure marks, soft shoreline blur, clean turquoise sea with pale foam.\n\nColor system:\nBuild the palette around lemon yellow, fresh citrus green, turquoise sea, pale sky blue, warm beach beige, crisp white highlights, and restrained natural skin tones. Yellow must remain the dominant hero color, supported by green and turquoise. Keep the image bright, appetizing, summery, clean, and internationally commercial. Avoid random accent colors.\n\nTypography and branding:\nDo not copy any text from the sample. Keep typography minimal and original. Place refined English branding only on the hero glass and optionally a tiny campaign line below the full grid, such as: \"LIMORA — Bright in Motion\". Typography must feel premium, modern, minimal, and secondary to the visual storytelling.\n\nArt direction:\nHyper-real premium surreal advertising photography, luxury FMCG campaign, storyboard energy, elegant humor, cinematic micro-world illusion, high-end beverage styling, global summer launch poster, polished magazine-grade finish, sharp product realism, strong narrative rhythm, premium brand coherence.\n\nNegative prompt:\ncopied text, Chinese text, existing brand names, cartoon style, toy-like figure, grotesque oversized head, deformed anatomy, extra fingers, missing fingers, fused fingers, twisted wrists, broken limbs, distorted feet, AI plastic skin, over-smoothed skin, fake citrus texture, unrealistic juice physics, muddy lemon pulp, cloudy glass, weak product focus, inconsistent lighting, inconsistent horizon, messy grid, cluttered props, meme aesthetic, cheap humor, childish illustration, low-resolution detail, oversaturated colors, dead black patches, distorted giant hand perspective"
+        }
+      ],
+      "effects": [
+        "用 2×3 严格六宫格串联「触碰—倚躺—榨汁—运载—拥抱主杯—品尝」递进叙事，全画幅锁定同一微缩人物与海滨日光一致性。"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/freestylefly/awesome-gpt-image-2/main/data/images/case532.jpg"
+      ],
+      "aspectRatio": "4:5",
+      "author": "@ou_zhen599",
+      "sourceUrl": "https://x.com/ou_zhen599/status/2091160215928574397",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "一句话白昼街景无缝切换雨夜霓虹",
+      "category": "scene",
+      "categoryName": "场景合成",
+      "model": "flux-3.1",
+      "tags": [
+        "FLUX 3.1",
+        "光影重打",
+        "局部修图"
+      ],
+      "prompts": [
+        {
+          "text": "Make it night, with the street lamp and the windows lit."
+        }
+      ],
+      "effects": [
+        "在保留原有建筑结构与构图的前提下，仅凭一句指令将日景重打为雨夜湿滑路面与暖冷霓虹倒影。"
+      ],
+      "images": [
+        "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_d462796a9175.jpg"
+      ],
+      "aspectRatio": "3:2",
+      "author": "",
+      "sourceUrl": "https://varg.ai/how-to/edit-a-photo-without-changing-the-rest",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "美国国家公园复古邮票八枚套装",
+      "category": "design",
+      "categoryName": "设计相关",
+      "model": "gpt-image-2.5",
+      "tags": [
+        "GPT Image 2.5",
+        "海报排版",
+        "品牌规范"
+      ],
+      "prompts": [
+        {
+          "text": "A 2x4 grid of eight vintage postage stamps with perforated edges on a black background, designed as mid-century travel illustrations. Top row left to right: Stamp 1 labeled 'Yellowstone' 'NATIONAL PARK' 'WY, MT, ID' with a geyser, captioned 'AMERICA'S FIRST NATIONAL PARK'. Stamp 2 labeled 'Grand Canyon' 'NATIONAL PARK' 'ARIZONA' with canyon views, captioned 'A WORLD OF WONDER'. Stamp 3 labeled 'Acadia' 'NATIONAL PARK' 'MAINE' with a coastal lighthouse, captioned 'WHERE MOUNTAINS MEET THE SEA'. Stamp 4 labeled 'Zion' 'NATIONAL PARK' 'UTAH' showing red cliffs, captioned 'NATURE'S CATHEDRAL'. Bottom row left to right: Stamp 5 labeled 'Glacier' 'NATIONAL PARK' 'MONTANA' with snowy peaks and a lake, captioned 'CROWN OF THE CONTINENT'. Stamp 6 labeled 'Great Smoky Mountains' 'NATIONAL PARK' 'TENNESSEE / NORTH CAROLINA' with misty hills, captioned 'FOREVER WILD'. Stamp 7 labeled 'Denali' 'NATIONAL PARK' 'ALASKA' featuring a snowy mountain and caribou, captioned 'THE GREAT ONE'. Stamp 8 labeled 'Everglades' 'NATIONAL PARK' 'FLORIDA' showing a swamp sunset and a heron, captioned 'RIVER OF GRASS'."
+        }
+      ],
+      "effects": [
+        "单次生成 2×4 八枚带齿孔的复古国家公园纪念邮票，每枚准确拼写园名与面值，统一套色版画风格。"
+      ],
+      "images": [
+        "https://static.atlascloud.ai/prompt/gpt-image-2-5-official/vintage-national-park-stamps.jpg"
+      ],
+      "aspectRatio": "3:2",
+      "author": "OpenAI",
+      "sourceUrl": "https://openai.com/index/introducing-chatgpt-images-2-5/",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "高奢植物调香水商业棚拍（焦散光影）",
+      "category": "business",
+      "categoryName": "商业相关",
+      "model": "nano-banana-3",
+      "tags": [
+        "Nano Banana 3",
+        "产品设计",
+        "材质光影"
+      ],
+      "prompts": [
+        {
+          "text": "High-fashion commercial studio product photography of a luxury botanical perfume bottle, 3:4 vertical. A heavy architectural square thick-walled clear glass flacon filled with warm golden-amber fragrance liquid (#D97706), topped with a brushed matte walnut wood cylindrical cap. Center front of the bottle features a textured ivory cotton-paper label with razor-sharp serif typography reading \"SOLSTICE\", smaller sans-serif \"NO. 04 · CEDAR & BERGAMOT\", and bottom line \"EAU DE PARFUM 100ML\". The bottle rests on a raw honed travertine stone plinth angled subtly toward camera, surrounded by a fresh sliced green bergamot, a small cedar twig, and delicate sunlit glass caustics dancing across warm sand-beige plaster backdrop (#F3ECE1). Shot on Hasselblad medium format 80mm f/4, dramatic late-afternoon golden sunlight from the right with soft fill, authentic glass thickness, liquid meniscus, and natural shadows, zero plastic sheen."
+        }
+      ],
+      "effects": [
+        "利用琥珀玻璃瓶身折射出细腻焦散光斑与极简衬线瓶标排版，适合商业静物与美妆电商主图直出。"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/xianyu110/awesome-nano-banana-3-prompts/main/images/271fa5b18a.webp"
+      ],
+      "aspectRatio": "3:4",
+      "author": "magiccodelab",
+      "sourceUrl": "https://github.com/magiccodelab",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "Meta Quest 3 VR 头显九层爆炸视图海报",
+      "category": "technical",
+      "categoryName": "技术相关",
+      "model": "gpt-image-2",
+      "tags": [
+        "GPT Image 2",
+        "产品设计",
+        "信息图"
+      ],
+      "prompts": [
+        {
+          "text": "{\n  \"type\": \"产品爆炸视图海报\",\n  \"subject\": \"VR 头显\",\n  \"style\": \"简洁的高科技 3D 渲染，摄影棚灯光，发光装饰\",\n  \"background\": \"{argument name=\\\"background color\\\" default=\\\"柔和的紫蓝色渐变\\\"}\",\n  \"header\": {\n    \"logo\": \"∞ {argument name=\\\"product name\\\" default=\\\"Meta Quest 3\\\"}\",\n    \"subtitle\": \"{argument name=\\\"main catchphrase\\\" default=\\\"以全新的结构，重塑全新的现实。\\\"}\"\n  },\n  \"layout\": {\n    \"centerpiece\": \"VR 头显的垂直堆叠爆炸视图，展示了 9 层不同的内部组件：外壳、摄像头传感器、带芯片的主板、Pancake 透镜、内部框架、电池组、侧带、顶部头带和面部接口衬垫。\",\n    \"callout_labels\": {\n      \"count\": 8,\n      \"left_side\": [\n        \"Snapdragon® XR2 Gen 2\\n卓越的处理性能，带来实时沉浸体验。\",\n        \"可调节 IPD 机构\\n为广大用户提供舒适的佩戴感。\",\n        \"精密设计的头带\\n追求舒适与稳定的工程学设计。\"\n      ],\n      \"right_side\": [\n        \"前面板\\n精致的设计与优化的重量平衡。\",\n        \"追踪摄像头\\n实现高精度的位置追踪与环境感知。\",\n        \"Pancake 透镜\\n轻薄设计，提供广阔视野与清晰画质。\",\n        \"高性能电池\\n优化电源设计，支持长时间续航。\",\n        \"柔软的面部接口\\n确保长时间佩戴依然舒适。\"\n      ]\n    },\n    \"footer\": {\n      \"left_text_block\": {\n        \"headline\": \"{argument name=\\\"bottom headline\\\" default=\\\"体验，源于结构的进化。\\\"}\",\n        \"body\": \"每一个零件都蕴含着支撑沉浸式体验的前沿科技与匠心设计。Meta Quest 3 从内部构建未来，为您带来超乎想象的体验。\"\n      },\n      \"right_logo\": \"∞ Meta\"\n    }\n  }\n}"
+        }
+      ],
+      "effects": [
+        "使用结构化 JSON 提示词控制 9 层垂直堆叠内部零件与左右 8 处中英文双语引线标注，逻辑与排版高度可控。"
+      ],
+      "images": [
+        "https://cms-assets.youmind.com/media/1776658772018_lukyfw_HGSUfldbIAEiMWZ.jpg"
+      ],
+      "aspectRatio": "2:3",
+      "author": "wory＠ホッピング中",
+      "sourceUrl": "https://x.com/wory37303852",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "零错字复古黄金时代漫画封面",
+      "category": "artistic",
+      "categoryName": "艺术相关",
+      "model": "flux-3.1",
+      "tags": [
+        "FLUX 3.1",
+        "海报排版",
+        "风格迁移"
+      ],
+      "prompts": [
+        {
+          "text": "Aged 1950s horror comic book cover, worn paper, halftone print. Masthead at the top: \"MIDNIGHT FEATURE\". Issue box top left: \"No. 13\" and \"10¢\". A lone night-shift projectionist looks up in terror as a shadowy creature crawls out of the cinema screen behind him. Tagline in a yellow banner at the bottom: \"THE FILM THAT WATCHED BACK!\". Every word spelled exactly as written, no other text."
+        }
+      ],
+      "effects": [
+        "还原经典半调网点印刷与纸张做旧纹理，在多层级报头、期号与对话气泡中保持英文排版清晰无误。"
+      ],
+      "images": [
+        "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_2445cbc825e2.jpg"
+      ],
+      "aspectRatio": "3:4",
+      "author": "",
+      "sourceUrl": "https://varg.ai/how-to/use-flux-3-1-image",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "复古现代 3×3 几何排版海报网格",
+      "category": "design",
+      "categoryName": "设计相关",
+      "model": "gpt-image-2.5",
+      "tags": [
+        "GPT Image 2.5",
+        "海报排版",
+        "风格迁移"
+      ],
+      "prompts": [
+        {
+          "text": "A 3x3 grid of nine minimalist graphic design posters with a mid-century modern aesthetic, set against a cream background. Each poster features bold, clean sans-serif typography and vibrant, flat geometric illustrations in a palette of primary blue, red, orange, yellow, forest green, pink, and black. The first poster shows the text \"Travel Farther\" above a colorful striped road receding toward a yellow semi-circle sun. The second poster features the word \"CREATE\" in bubbly blue psychadelic font above wavy colored ribbons. The third poster displays \"GROW TOGETHER\" with a geometric flower illustration. The fourth poster contains \"LISTEN MORE\" with layered, colorful silhouette profiles. The fifth poster shows \"FIND YOUR BALANCE\" above a stack of colorful semi-circles and a black circle. The sixth poster features \"DRINK MORE WATER\" in bold white letters on a solid blue background with an orange circle. The seventh poster contains \"LEARN SOMETHING NEW\" next to a pink geometric staircase leading to an archway. The eighth poster displays \"SEE THE BEAUTY\" over a halftone print of a human eye layered with colorful circles. The ninth poster has \"CHOOSE KINDNESS\" at the bottom, below a geometric abstract pattern featuring a pink heart shape."
+        }
+      ],
+      "effects": [
+        "九宫格同步演绎包豪斯与中世纪现代几何图形，九组励志短语字形稳定、色彩节律统一。"
+      ],
+      "images": [
+        "https://static.atlascloud.ai/prompt/gpt-image-2-5-official/mid-century-modern-posters.jpg"
+      ],
+      "aspectRatio": "3:4",
+      "author": "OpenAI",
+      "sourceUrl": "https://openai.com/index/introducing-chatgpt-images-2-5/",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "2×2 空间磨砂玻璃 3D SaaS 图标套件（透明底）",
+      "category": "design",
+      "categoryName": "设计相关",
+      "model": "nano-banana-3",
+      "tags": [
+        "Nano Banana 3",
+        "透明背景",
+        "产品设计"
+      ],
+      "prompts": [
+        {
+          "text": "A clean 2x2 grid set of four 3D frosted glass UI app icons floating with even spacing, isolated on a completely transparent background with alpha transparency, no solid background, no checkerboard. Top-left: translucent cobalt blue cloud sync icon with cyan core. Top-right: frosted emerald shield lock icon with silver metallic ring. Bottom-left: amber-orange lightning bolt icon inside a rounded glass squircle. Bottom-right: violet four-point sparkle magic star icon with soft luminous core. Spatial glassmorphism material, smooth specular highlights, clean crisp edges for UI compositing."
+        }
+      ],
+      "effects": [
+        "面向界面设计直接输出原生透明通道 3D 磨砂玻璃图标组，省去后期抠图并保持统一打光角度。"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/xianyu110/awesome-nano-banana-3-prompts/main/images/13ab050a85.webp"
+      ],
+      "aspectRatio": "1:1",
+      "author": "magiccodelab",
+      "sourceUrl": "https://github.com/magiccodelab",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "城市生命系统图谱（地上至基岩剖面信息图）",
+      "category": "education",
+      "categoryName": "教育相关",
+      "model": "gpt-image-2",
+      "tags": [
+        "GPT Image 2",
+        "信息图",
+        "海报排版"
+      ],
+      "prompts": [
+        {
+          "text": "Vertical 9:16 isometric cutaway infographic \"城市生命系统图谱 / Urban Metabolism Atlas\". Smart city from sky to bedrock: skyscrapers, streets, subway, utility tunnels, water/sewage/gas/heating pipes, fiber, data center, flood tanks, aquifers, geothermal wells, bedrock. Color-coded flows for power/water/data/traffic/waste. 12 numbered panels bilingual CN/EN: 能源/水循环/交通/数据/垃圾/建筑/公共服务/ 物流/气候韧性/生态/地质/治理看板. 24h timeline at bottom. Style: engineering white paper + scientific atlas, light paper bg, crisp lines, 8K. No cyberpunk, no gibberish text, must show both above AND below ground."
+        }
+      ],
+      "effects": [
+        "9:16 竖版等距剖面完整串联摩天楼群、地下管廊、数据中心至地热基岩，用 12 组中英双语分区梳理城市代谢。"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/freestylefly/awesome-gpt-image-2/main/data/images/case1.jpg"
+      ],
+      "aspectRatio": "9:16",
+      "author": "小红书号insight_express",
+      "sourceUrl": "https://github.com/freestylefly/awesome-gpt-image-2",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "坐标边界框精准分区排版艺术海报",
+      "category": "design",
+      "categoryName": "设计相关",
+      "model": "flux-3.1",
+      "tags": [
+        "FLUX 3.1",
+        "海报排版",
+        "构图控制"
+      ],
+      "prompts": [
+        {
+          "text": "Minimalist exhibition poster on warm textured bone paper. Large bold deep-charcoal grotesque headline reading \"MONOLITH\" <title_1> spans the top, a sculpted fluted terracotta arch <arch_1> stands in the center, a date block reading \"DEC 03 - FEB 18\" <dates_1> at lower left and a venue credit reading \"BASEL PAVILION\" <venue_1> at lower right."
+        }
+      ],
+      "effects": [
+        "在提示词中直接给出各元素坐标盒位置，实现对主标题、主体图像与底部信息的像素级版面约束。"
+      ],
+      "images": [
+        "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_7b1d4c27e3a4.jpg"
+      ],
+      "aspectRatio": "4:5",
+      "author": "",
+      "sourceUrl": "https://github.com/vargHQ/skills/blob/main/flux-3-1-image/SKILL.md",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "雨夜赛博朋克巨构都市全景",
+      "category": "scene",
+      "categoryName": "场景合成",
+      "model": "gpt-image-2.5",
+      "tags": [
+        "GPT Image 2.5",
+        "材质光影",
+        "镜头视角"
+      ],
+      "prompts": [
+        {
+          "text": "A wide-angle shot of a futuristic cyberpunk metropolis at night. A lone silhouette stands on a wet, reflective balcony looking out at towering skyscrapers. A massive, pixelated blue hologram of a woman's face is projected on a building to the left. Elevated highways stretch across the chasm with flying vehicles drifting between buildings. Moody lighting with cool blue and warm amber tones, atmospheric haze, and wet textures."
+        }
+      ],
+      "effects": [
+        "以低饱和冷青与暖霓虹雾气营造电影级景深，远景巨型全息广告与前景剪影形成强烈尺度反差。"
+      ],
+      "images": [
+        "https://static.atlascloud.ai/prompt/gpt-image-2-5-official/cyberpunk.jpg"
+      ],
+      "aspectRatio": "16:9",
+      "author": "OpenAI",
+      "sourceUrl": "https://openai.com/index/introducing-chatgpt-images-2-5/",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "Linear 级暗黑模式 AI 可观测性看板 UI",
+      "category": "technical",
+      "categoryName": "技术相关",
+      "model": "nano-banana-3",
+      "tags": [
+        "Nano Banana 3",
+        "界面样机",
+        "海报排版"
+      ],
+      "prompts": [
+        {
+          "text": "Ultra-clean modern dark-mode SaaS web application UI design presentation mockup for an AI observability platform named \"PulseTrace\", 16:9 widescreen. Displayed inside a sleek frameless macOS browser window floating over a subtle radial obsidian-to-indigo gradient background (#090D16 to #111827). Left slim sidebar with clean icons and crisp labels: \"Overview\", \"Traces\", \"Models\", \"Costs\", \"Alerts\", \"Settings\". Top header displays \"LLM Production Overview\" and a pill badge \"Last 24 Hours\". Top row shows four refined dark-glass KPI cards with crisp numerals and emerald/amber trend pills: \"Total Requests 1.42M (+12.4%)\", \"Avg Latency 418ms (-8.1%)\", \"Token Cost $384.20\", \"Success Rate 99.94%\". Main center panel shows a glowing smooth teal-and-violet area chart titled \"Request Volume & P95 Latency\" with clean axes. Bottom panel displays a neat structured table titled \"Recent Model Runs\" with columns Model, Latency, Tokens, Status (\"gemini-nano-banana-3\", \"gemini-4-neon\", green \"200 OK\" badges). Linear and Vercel inspired design system, crisp Inter sans-serif typography, 1px hairline borders, pixel-sharp UI legibility."
+        }
+      ],
+      "effects": [
+        "精确渲染暗黑模式侧边栏、实时延迟折线图与指标卡片层级，文字清晰可读，适合产品原型快速提案。"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/xianyu110/awesome-nano-banana-3-prompts/main/images/17c607f504.webp"
+      ],
+      "aspectRatio": "16:9",
+      "author": "magiccodelab",
+      "sourceUrl": "https://github.com/magiccodelab",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "复古羊皮纸水彩手绘成都美食地图",
+      "category": "artistic",
+      "categoryName": "艺术相关",
+      "model": "gpt-image-2",
+      "tags": [
+        "GPT Image 2",
+        "信息图",
+        "手绘转实景"
+      ],
+      "prompts": [
+        {
+          "text": "{\n  \"type\": \"手绘地图信息图\",\n  \"style\": \"{argument name=\\\"art style\\\" default=\\\"复古羊皮纸上的水彩墨水手绘插画\\\"}\",\n  \"title_section\": {\n    \"text\": \"{argument name=\\\"city name\\\" default=\\\"成都\\\"} {argument name=\\\"map title\\\" default=\\\"吃货暴走地图\\\"}\",\n    \"mascot\": \"戴着墨镜并竖起大拇指的卡通红辣椒\"\n  },\n  \"border\": \"{argument name=\\\"border decoration\\\" default=\\\"绿叶与红辣椒藤蔓\\\"}\",\n  \"layout\": {\n    \"background\": \"带有黄色道路、蓝色河流和绿色公园区域的纹理米色羊皮纸\",\n    \"sections\": [\n      {\n        \"title\": \"地标建筑\",\n        \"count\": 6,\n        \"illustrations\": [\"传统凉亭\", \"传统寺院\", \"带有攀爬熊猫的现代摩天大楼\", \"高耸的电视塔\", \"传统牌坊\", \"工业建筑\"],\n        \"labels\": [\"人民公园\", \"文殊院\", \"IFS\", \"339电视塔\", \"宽窄巷子\", \"东郊记忆\"]\n      },\n      {\n        \"title\": \"美食地点\",\n        \"count\": 12,\n        \"illustrations\": [\"麻婆豆腐\", \"红油水饺\", \"冷锅串串\", \"三大炮\", \"蛋烘糕\", \"九宫格火锅\", \"肥肠粉\", \"钵钵鸡\", \"冒菜\", \"盖碗茶\", \"冰粉\", \"兔头\"],\n        \"labels\": [\"1 陈麻婆豆腐\", \"2 钟水饺\", \"3 春熙路\", \"4 宽窄巷子·三大炮\", \"5 建设路·叶婆婆蛋烘糕\", \"6 玉林路·小龙坎火锅\", \"7 香香巷·肥肠粉\", \"8 武侯祠大街·钵钵鸡\", \"9 东郊记忆·冒椒火辣\", \"10 人民公园·鹤鸣茶社\", \"11 锦里古街·冰粉\", \"12 双流老妈兔头\"]\n      },\n      {\n        \"title\": \"图例\",\n        \"position\": \"右下角\",\n        \"count\": 5,\n        \"items\": [\"红点\", \"绿色建筑\", \"绿树\", \"蓝线\", \"黄色双线\"],\n        \"labels\": [\"美食地点\", \"地标景点\", \"公园绿地\", \"河流湖泊\", \"主要道路\"]\n      }\n    ],\n    \"centerpiece\": \"坐着吃竹子的大熊猫\",\n    \"bottom_right_extras\": [\"带有东南西北方向的复古罗盘\", \"带有红辣椒图标的免责声明：'温馨提示：吃辣需谨慎，肠胃要保护~'\"]\n  }\n}"
+        }
+      ],
+      "effects": [
+        "通过 JSON 结构指定 6 座地标、12 道经典川味小吃与图例罗盘，在复古羊皮纸上完成高密度中文手绘导览图。"
+      ],
+      "images": [
+        "https://cms-assets.youmind.com/media/1776662673014_nf0taw_HGRMNDybsAAGG88.jpg"
+      ],
+      "aspectRatio": "1:1",
+      "author": "皮皮特",
+      "sourceUrl": "https://x.com/mm_zzm44854",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "实拍照片转手工毛线针织玩偶质感",
+      "category": "style",
+      "categoryName": "风格转换",
+      "model": "flux-3.1",
+      "tags": [
+        "FLUX 3.1",
+        "材质光影",
+        "风格迁移"
+      ],
+      "prompts": [
+        {
+          "text": "Turn this astrophoto into a chunky hand-knitted wool blanket that carries the same nebula pattern and colours in its stitches, draped over a grey sofa in a cozy living room, soft daylight"
+        }
+      ],
+      "effects": [
+        "将参考照片中的主体忠实转译为粗毛线钩织玩偶，细致保留针脚纹理、毛绒纤维与柔和棚拍景深。"
+      ],
+      "images": [
+        "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_ef23e1bd8967.jpg"
+      ],
+      "aspectRatio": "4:3",
+      "author": "",
+      "sourceUrl": "https://varg.ai/how-to/use-flux-3-1-image",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "旧金山陡街与金门海湾厚涂刮刀油画",
+      "category": "artistic",
+      "categoryName": "艺术相关",
+      "model": "gpt-image-2.5",
+      "tags": [
+        "GPT Image 2.5",
+        "风格迁移",
+        "材质光影"
+      ],
+      "prompts": [
+        {
+          "text": "An impressionistic oil painting of a steep San Francisco street looking down towards the bay, featuring the Golden Gate Bridge in the background and Coit Tower on the right hill. The medium is thick impasto oil with visible palette knife textures. A vibrant color palette is used, featuring a bright blue sky and water, an orange-red bridge, pastel-colored houses in pink, yellow, and orange, and lush green trees with pink bougainvillea. A small white sailboat floats in the bay under bright, clear daylight casting defined shadows on the descending street."
+        }
+      ],
+      "effects": [
+        "用厚重刮刀色块与印象派阳光冷暖对比勾勒旧金山坡道街景，笔触立体感强且无数码平滑痕迹。"
+      ],
+      "images": [
+        "https://static.atlascloud.ai/prompt/gpt-image-2-5-official/impressionist-cityscape.jpg"
+      ],
+      "aspectRatio": "3:4",
+      "author": "OpenAI",
+      "sourceUrl": "https://openai.com/index/introducing-chatgpt-images-2-5/",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "中世纪现代风卢马岛复古旅行海报",
+      "category": "artistic",
+      "categoryName": "艺术相关",
+      "model": "nano-banana-3",
+      "tags": [
+        "Nano Banana 3",
+        "海报排版",
+        "风格迁移"
+      ],
+      "prompts": [
+        {
+          "text": "Mid-century travel poster for a fictional island, in a flat screen-print style with a limited palette of turquoise, sand, coral and navy. A small red cable car climbs above a curved harbor with pastel houses, sailboats and palm silhouettes, drawn in bold simplified shapes on subtly textured paper. Large art-deco lettering at the bottom reads \"LUMA ISLAND\", with a smaller word above it reading \"VISIT\". No other text."
+        }
+      ],
+      "effects": [
+        "结合丝网印刷颗粒感与复古旅行招贴构图，在海岛索道景观中自然融入几何标题字体。"
+      ],
+      "images": [
+        "https://banana3.pro/prompts/retro-island-travel-poster.webp"
+      ],
+      "aspectRatio": "2:3",
+      "author": "xianzhi2023",
+      "sourceUrl": "https://github.com/xianyu110/awesome-nano-banana-3-prompts",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "地下列车场动漫角色设定与 12 格动作分镜板",
+      "category": "artistic",
+      "categoryName": "艺术相关",
+      "model": "gpt-image-2",
+      "tags": [
+        "GPT Image 2",
+        "人物角色",
+        "分镜广告"
+      ],
+      "prompts": [
+        {
+          "text": "Create a single vertical anime animation development board for an original high-energy action short film titled \"Underground Train Yard Clash.\"\n\nThe final output must be ONE combined image only, clearly divided into 2 sections:\nTOP SECTION: Character design sheet\nBOTTOM SECTION: 12-frame storyboard page\n\nCreate fully original anime characters. Do not imitate any existing anime, manga, game, or copyrighted character designs. Keep everything original, cinematic, dynamic, and easy to understand.\n\nSTYLE: Premium anime pre-production board, loose pencil sketches mixed with semi-rendered anime keyframes, dramatic lighting, strong contrast, speed lines, impact frames, red panel borders, blue motion arrows, handwritten notes, timing notes, and lens notes.\n\nTOP SECTION — CHARACTER DESIGN SHEET\nUse a light neutral paper-like background.\n\nFighter A: Young anime street fighter, around 19, messy spiky dark brown hair, sharp hazel eyes, lean muscular build, cocky expression. Outfit: sleeveless zip jacket worn open, fitted tank top underneath, cargo pants, taped ankles, sneakers. Personality: fast, reckless, unpredictable, improvises mid-fight. Show front view, side view, back view, 3/4 view, low crouched dash stance, flying knee pose, wall-rebound kick pose, and a few expressions.\n\nFighter B: Disciplined rival fighter, around 23, short clean-cut dark hair, calm brown eyes, broad powerful build, focused expression. Outfit: fitted compression long-sleeve, military trousers, heavy boots, forearm wraps. Personality: structured, powerful, shuts down opponents with efficiency. Show front view, side view, back view, 3/4 view, upright guard stance, shoulder block pose, single heavy straight punch pose, and a few expressions.\n\nAdd small handwritten design notes and compact anime color swatches.\n\nBOTTOM SECTION — STORYBOARD PAGE\nUse a dark black background for the entire storyboard section. Do not use beige, yellow, or paper-colored background here.\n\nCreate 12 cinematic anime storyboard panels in a clean grid. Use red panel borders, blue motion arrows, handwritten camera notes, timing notes, and action notes. Keep both fighters visually consistent.\n\n12 STORYBOARD FRAMES:\n\n➤ Split-screen with thick black divider: Fighter A balancing on top of a stationary train car, arms loose, grinning (upper frame); Fighter B standing on the concrete platform below, arms at his sides, waiting (lower frame).\n\n➤ Split-screen close-ups: Fighter A's sneaker taps the train roof impatiently; Fighter B's forearm wraps tighten as he clenches his fists.\n\n➤ Wide shot of the underground train yard — dim overhead lights, parked train cars, Fighter A drops down from the roof to face Fighter B on the platform.\n\n➤ Fighter A dashes forward and launches a flying knee strike.\n\n➤ Tracking shot of the flying knee closing in fast.\n\n➤ Slow-motion: Fighter B raises his forearm and blocks the knee hard, shockwave of force visible in slow motion.\n\n➤ Fighter B grabs Fighter A mid-air and slams him down onto the concrete platform.\n\n➤ Fighter A bounces up immediately and sprints toward a train car wall.\n\n➤ Fighter A rebounds off the wall and launches a spinning heel kick.\n\n➤ Fighter B side-steps and the kick misses, Fighter A stumbles forward.\n\n➤ Fighter B delivers one single devastating straight punch directly into Fighter A's chest.\n\n➤ Aftermath: Train yard goes quiet. Fighter B stands on the platform, composed. Fighter A is down against the base of the train car, dim lights flickering above, train cars stretching into darkness behind them.\n\nENVIRONMENT: Underground train yard, dim overhead industrial lights, concrete platform, parked train cars, dark tunnels stretching beyond, dust, scattered gravel, flickering lights.\n\nFINAL GOAL: Make the board clean, readable, cinematic, and production-ready. The top section should clearly show the character designs. The bottom section should clearly show the 12-frame action choreography on a black storyboard background."
+        }
+      ],
+      "effects": [
+        "单图上下分区：上栏素纸展示双主角多角度三视图，下栏纯黑底排布 12 格红框蓝箭头武打动作分镜。"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/freestylefly/awesome-gpt-image-2/main/data/images/case550.jpg"
+      ],
+      "aspectRatio": "2:3",
+      "author": "@Strength04_X",
+      "sourceUrl": "https://x.com/Strength04_X/status/2093726038400585925",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "多参考图同框融合：宠物、产品与角色合拍",
+      "category": "composition",
+      "categoryName": "图像合成",
+      "model": "flux-3.1",
+      "tags": [
+        "FLUX 3.1",
+        "多图参考",
+        "场景合成"
+      ],
+      "prompts": [
+        {
+          "text": "A cozy holiday card photo: the ginger cat from image 1, the brindle French bulldog puppy from image 2, the lop-eared rabbit from image 3, the golden retriever from image 4 and the green budgie from image 5 sit together on a rug in front of a decorated Christmas tree and a fireplace, each wearing a tiny red knitted scarf. Keep each animal's face, coat and markings exactly as in its photo. At the top, elegant gold script reads \"Happy Holidays from all of us\"."
+        }
+      ],
+      "effects": [
+        "同时引入多张独立参考图中的主体与物品，在统一自然光线与景深下完成无缝同框合成。"
+      ],
+      "images": [
+        "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_d606b2c17df3.jpg"
+      ],
+      "aspectRatio": "4:3",
+      "author": "",
+      "sourceUrl": "https://varg.ai/how-to/combine-reference-images-into-one-ai-image",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "科莫湖烫金雕花婚礼请柬奢华平拍",
+      "category": "design",
+      "categoryName": "设计相关",
+      "model": "gpt-image-2.5",
+      "tags": [
+        "GPT Image 2.5",
+        "海报排版",
+        "材质光影"
+      ],
+      "prompts": [
+        {
+          "text": "An overhead flat lay photo of an elegant wedding invitation on heavy, textured ivory paper with deckled edges. The design features elaborate gold foil baroque framing with cherubs, lions, a crown, and a vintage Lake Como illustration at the bottom. Text on the invitation reads verbatim: 'TOGETHER WITH THEIR FAMILIES', 'Amelia Rose', '&', 'Ethan James', 'REQUEST THE HONOR OF YOUR PRESENCE AT THEIR MARRIAGE', 'SATURDAY, THE FOURTEENTH OF JUNE TWO THOUSAND TWENTY-FIVE AT FIVE O'CLOCK IN THE EVENING', 'Villa Eterna LAKE COMO, ITALY', and 'DINNER, DANCING, AND A LIFETIME OF LOVE TO FOLLOW'. Styled with a sage-green velvet ribbon containing the gold text 'A LOVE MORE BEAUTIFUL THAN TIME', a gold wax seal, white roses, and antique gold accessories. Soft, warm natural lighting emphasizing the rich metallic textures."
+        }
+      ],
+      "effects": [
+        "精细还原手写花体烫金字、棉纸压凹质感、丝绒衬底与白玫瑰静物，呈现真实商业平面摄影观感。"
+      ],
+      "images": [
+        "https://static.atlascloud.ai/prompt/gpt-image-2-5-official/wedding-invitation.jpg"
+      ],
+      "aspectRatio": "2:3",
+      "author": "OpenAI",
+      "sourceUrl": "https://openai.com/index/introducing-chatgpt-images-2-5/",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "FORMA 建筑工艺设计杂志封面",
+      "category": "design",
+      "categoryName": "设计相关",
+      "model": "nano-banana-3",
+      "tags": [
+        "Nano Banana 3",
+        "海报排版",
+        "产品设计"
+      ],
+      "prompts": [
+        {
+          "text": "Cover of a fictional design magazine, flat and straight on. The masthead runs across the top in huge bold sans-serif letters reading \"FORMA\". The cover image is a sculptural terracotta lounge chair on a sand-colored set, lit by hard sunlight that throws a long graphic shadow. One coverline in the lower left reads \"THE NEW CRAFT ISSUE\", and a small label in the top right corner reads \"NO. 12\". No barcode and no other text."
+        }
+      ],
+      "effects": [
+        "克制的留白构图搭配巨型无衬线刊头与雕塑感陶土扶手椅摄影，直观体现编辑级平面排版掌控力。"
+      ],
+      "images": [
+        "https://banana3.pro/prompts/design-magazine-cover.webp"
+      ],
+      "aspectRatio": "3:4",
+      "author": "xianzhi2023",
+      "sourceUrl": "https://github.com/xianyu110/awesome-nano-banana-3-prompts",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "25 级石阶人类演化 3D 信息图",
+      "category": "education",
+      "categoryName": "教育相关",
+      "model": "gpt-image-2",
+      "tags": [
+        "GPT Image 2",
+        "信息图",
+        "3D渲染"
+      ],
+      "prompts": [
+        {
+          "text": "{\n  \"type\": \"演化时间轴信息图\",\n  \"instruction\": \"以 REFERENCE_0 作为结构基础，将平面矢量设计转化为高度逼真的 3D 信息图。将平滑的坡道替换为独特的石阶，并将所有生物升级为照片级真实的 3D 模型。\",\n  \"style\": {\n    \"background\": \"{argument name=\\\"background style\\\" default=\\\"复古纹理羊皮纸\\\"}\",\n    \"staircase\": \"{argument name=\\\"staircase material\\\" default=\\\"逼真的纹理石块\\\"}\",\n    \"subjects\": \"{argument name=\\\"organism style\\\" default=\\\"高度精细的照片级真实 3D 渲染\\\"}\"\n  },\n  \"layout\": {\n    \"main_title\": \"{argument name=\\\"main title\\\" default=\\\"人类演化\\\"}\",\n    \"sections\": [\n      {\n        \"position\": \"左侧边栏\",\n        \"count\": 8,\n        \"labels\": [\"L0: 单细胞生命\", \"L1: 多细胞生物\", \"L2: 动物界\", \"L3: 脊索动物\", \"L4: 上陆革命\", \"L5: 哺乳纲\", \"L6: 人科演化\", \"L7: 智人纪元\"]\n      },\n      {\n        \"position\": \"右上角\",\n        \"title\": \"获得的功能 / 失去的功能\",\n        \"description\": \"带有加号和减号图标的图例\"\n      },\n      {\n        \"position\": \"底部中心\",\n        \"title\": \"演化关键里程碑\",\n        \"count\": 6,\n        \"description\": \"包含 6 个展示从猿到人演化剪影图形的时间轴\"\n      }\n    ],\n    \"centerpiece\": {\n      \"description\": \"蜿蜒的石阶，共有 25 个编号台阶，展示特定生物。\",\n      \"count\": 25,\n      \"notable_elements\": [\n        \"第 07 阶: 水母\",\n        \"第 09 阶: 菊石\",\n        \"第 10 阶: 三叶虫\",\n        \"第 24 阶: 直立行走的人类\",\n        \"第 25 阶: {argument name=\\\"future evolution concept\\\" default=\\\"带有问号的发光宇宙剪影\\\"}\"\n      ]\n    }\n  }\n}"
+        }
+      ],
+      "effects": [
+        "把传统平面演化树升级为蜿蜒 25 级纹理石阶与写实 3D 生物模型，配合左侧 8 阶段纪元目录一目了然。"
+      ],
+      "images": [
+        "https://cms-assets.youmind.com/media/1776661968404_8a5flm_HGQc_KOaMAA2vt0.jpg"
+      ],
+      "aspectRatio": "9:16",
+      "author": "知识猫图解",
+      "sourceUrl": "https://x.com/GeekCatX",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "指定色板一键重塑室内软装风格",
+      "category": "style",
+      "categoryName": "风格转换",
+      "model": "flux-3.1",
+      "tags": [
+        "FLUX 3.1",
+        "品牌规范",
+        "局部修图"
+      ],
+      "prompts": [
+        {
+          "text": "Restyle the living room in image 1 with the colours and materials of image 2: hot magenta lacquered walls, a cobalt blue velvet sofa, mustard bouclé cushions, a terracotta tile floor and a brushed brass floor lamp. Keep the room's layout, the window and the snowy trees, the furniture shapes and the camera exactly the same."
+        }
+      ],
+      "effects": [
+        "严格遵循指定配色方案替换空间墙面、家具与织物色彩，同时完整保留原有建筑结构与窗外自然光。"
+      ],
+      "images": [
+        "https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_91a01e53127b.jpg"
+      ],
+      "aspectRatio": "16:9",
+      "author": "",
+      "sourceUrl": "https://varg.ai/how-to/combine-reference-images-into-one-ai-image",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "单张商品图裂变 3×3 商业广告与生活场景矩阵",
+      "category": "business",
+      "categoryName": "商业相关",
+      "model": "nano-banana-3",
+      "tags": [
+        "Nano Banana 3",
+        "多图参考",
+        "产品设计"
+      ],
+      "prompts": [
+        {
+          "text": "Using the uploaded reference photo of this azure glass eau de parfum bottle, generate a crisp 3×3 grid collage displaying 9 distinct, photorealistic commercial product photography scenes while strictly locking the exact bottle shape, cap finish, glass color, and label typography across every frame. Include these nine dedicated frames: 1) Home shelf lifestyle use, 2) Outdoor nature stream scene, 3) Extreme macro label & cap detail shot, 4) Real hands-on usage by a person, 5) Minimal architectural studio plinth setup, 6) Premium botanical water-ripple advertising scene, 7) Everyday desk practical usage, 8) Creative overhead geometric flat-lay composition, and 9) Dramatic backlit product hero shot. Clean separated square tiles, consistent commercial DSLR lighting, natural shadows, ultra-realistic 4K advertising quality."
+        }
+      ],
+      "effects": [
+        "基于同一瓶身锁定外观与包装细节，一次输出居家、户外、棚拍、特写等 9 组可直接投放的商业场景图。"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/xianyu110/awesome-nano-banana-3-prompts/main/images/050e7b2dce.webp"
+      ],
+      "aspectRatio": "1:1",
+      "author": "Ur Meer",
+      "sourceUrl": "https://x.com/UrMeer289",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "梦幻未来城市复古编辑艺术海报",
+      "category": "artistic",
+      "categoryName": "艺术相关",
+      "model": "gpt-image-2",
+      "tags": [
+        "GPT Image 2",
+        "海报排版",
+        "风格迁移"
+      ],
+      "prompts": [
+        {
+          "text": "Create a visually unforgettable editorial art poster of a dreamlike futuristic world where familiar everyday life meets surreal architecture. Grand sculptural buildings, winding roads, oversized plants, tiny people, unexpected floating elements, dramatic perspective, cinematic atmosphere, and one iconic focal point. Blend vintage travel-poster design with modern luxury editorial aesthetics, sophisticated muted colors, soft natural light, subtle film grain, tactile paper texture, clean geometric shapes, minimal composition, nostalgic yet futuristic, whimsical but premium, highly detailed, instantly recognizable silhouette, Pinterest-worthy, Instagram-viral aesthetic, collectible art print, no clutter, no photorealism, vertical 4:5."
+        }
+      ],
+      "effects": [
+        "将超现实雕塑建筑、巨型绿植与微缩行人融进低饱和复古纸纹海报，构图克制而极具收藏级视觉记忆点。"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/freestylefly/awesome-gpt-image-2/main/data/images/case540.jpg"
+      ],
+      "aspectRatio": "4:5",
+      "author": "@Naiknelofar788",
+      "sourceUrl": "https://x.com/Naiknelofar788/status/2093230701986672924",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "可编辑活文字云架构流程图（分层 SVG）",
+      "category": "technical",
+      "categoryName": "技术相关",
+      "model": "nano-banana-3",
+      "tags": [
+        "Nano Banana 3",
+        "SVG分层",
+        "信息图"
+      ],
+      "prompts": [
+        {
+          "text": "Generate a clean modern technical architecture diagram as a layered vector SVG with editable live <text> nodes and semantic <g> groups. White background (#FFFFFF), minimalist flat Swiss-grid style. Flow left to right: 'Client App' -> 'Edge CDN' -> 'API Gateway' -> three parallel service boxes ('Auth Service', 'Image Worker', 'Billing Engine') -> 'Cloud Database' and 'Object Storage'. Use #0F172A for primary strokes and labels, #2563EB for active highlight borders, #EFF6FF for soft card fills, and clean sans-serif typography (Inter). Keep all connector arrows orthogonal with crisp arrowheads and aligned spacing."
+        }
+      ],
+      "effects": [
+        "展示 Nano Banana 3 原生矢量分层能力：节点连线、箭头对齐与英文服务名清晰利落，可直接用于技术方案配图。"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/xianyu110/awesome-nano-banana-3-prompts/main/images/e64f0cda9f.webp"
+      ],
+      "aspectRatio": "16:9",
+      "author": "GetNanoBanana3",
+      "sourceUrl": "https://github.com/xianyu110/awesome-nano-banana-3-prompts",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "木质道场双少女武术对决动态插画",
+      "category": "character",
+      "categoryName": "角色编辑",
+      "model": "gpt-image-2",
+      "tags": [
+        "GPT Image 2",
+        "人物角色",
+        "材质光影"
+      ],
+      "prompts": [
+        {
+          "text": "一幅极具动态感的动漫插画，描绘了两名少女在传统木质道场内进行激烈武术对决的场景。在前景中，一名留着 {argument name=\"character 1 hair\" default=\"黑色高丸子头配红色丝带\"} 的少女摆出强有力的低位武术架势，正奋力挥拳。她身穿 {argument name=\"character 1 outfit\" default=\"带有红色流苏的白色中式上衣和红色宽松长裤\"}，强烈的红色能量斩击环绕着她挥动的四肢。在右侧半空中，一名留着 {argument name=\"character 2 hair\" default=\"浅紫色双丸子头\"} 的少女优雅地跃起，自信地微笑着，身穿 {argument name=\"character 2 outfit\" default=\"带有金色刺绣的深绿色连衣裙和黑色紧身裤\"}，伴随着扫过的蓝色水流状能量轨迹。背景是质朴的木质寺庙内部，上方悬挂着一块写有“{argument name=\"sign text\" default=\"武術会\"}”的醒目招牌。场景充满了爆发性的动作感，飞扬的尘土、破碎的木质地板、发光的彩色粒子特效，以及将角色与精细背景完美区分开来的戏剧性低角度光影。"
+        }
+      ],
+      "effects": [
+        "以低角度仰拍定格红蓝能量轨迹与飞溅木屑，双角色发饰、服饰刺绣与上方「武術会」木匾中文牌匾清晰稳定。"
+      ],
+      "images": [
+        "https://cms-assets.youmind.com/media/1776756799880_c8u8w7_HGUKjjaasAAvVRa.jpg"
+      ],
+      "aspectRatio": "4:3",
+      "author": "たねもみ 2.0 / Tanemomi Ver2.0",
+      "sourceUrl": "https://x.com/Tanemomi_Ver2",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "镂空机械腕表微距双视角对比摄影",
+      "category": "enhancement",
+      "categoryName": "图像增强",
+      "model": "nano-banana-3",
+      "tags": [
+        "Nano Banana 3",
+        "产品设计",
+        "材质光影"
+      ],
+      "prompts": [
+        {
+          "text": "{\n  \"prompt_type\": \"photorealistic_luxury_watch_macro\",\n  \"subject\": {\n    \"primary_object\": \"Audemars Piguet Royal Oak Openworked (Skeleton) stainless steel luxury wristwatch\",\n    \"orientation\": \"Tilted slightly counterclockwise (approximately 10-15 degrees), held upright in a vertical portrait orientation\",\n    \"condition\": \"Pristine, mint condition with crisp brushed metal grain and mirror-polished chamfers\"\n  },\n  \"watch_details\": {\n    \"case\": {\n      \"material\": \"Stainless steel\",\n      \"shape\": \"Iconic octagonal Royal Oak case with angular, integrated lugs\",\n      \"finish\": \"Vertical satin-brushed flat surfaces paired with mirror-polished beveled edges (chamfers) reflecting dark and bright highlights\",\n      \"crown\": \"Hexagonal stainless steel crown positioned at 3 o'clock, featuring brushed and polished facets\"\n    },\n    \"bezel\": {\n      \"shape\": \"Flat octagonal bezel\",\n      \"finish\": \"Fine vertical satin-brushed top surface with a sharp, mirror-polished sloped outer bevel\",\n      \"screws\": \"8 hexagonal slotted screws recessed symmetrically around the bezel, each slot precisely aligned tangentially to the circular dial opening\"\n    },\n    \"dial_and_movement\": {\n      \"style\": \"Fully openworked (skeletonized) mechanical movement with deep three-dimensional layering\",\n      \"bridges_and_plates\": \"Intricately hand-finished, rhodium-toned silver-grey openworked bridges with polished beveled edges, circular graining, and fine cutouts\",\n      \"gears_and_components\": \"Exposed brass and gold-toned gear trains visible beneath the silver bridges (most prominent around 7 to 8 o'clock and 10 to 11 o'clock), visible balance wheel/escapement details, and tiny metallic screws\",\n      \"jewels\": \"Multiple vibrant magenta-red ruby pivot jewels visible at key mechanical junctions (notably near 7:30, 10:30, and 1:30)\",\n      \"chapter_ring\": \"Dark anthracite-grey metallic outer minute track ring with crisp white minute hash marks\",\n      \"hour_markers\": \"Applied polished white gold baton hour markers with luminous inserts around the outer ring\",\n      \"typography\": {\n        \"top_arc\": \"'AUDEMARS PIGUET' printed in crisp, curved white serif capital letters at 12 o'clock on the dark chapter ring\",\n        \"bottom_arc\": \"'SWISS MADE' printed in tiny white capital letters flanking the 6 o'clock position\"\n      },\n      \"hands\": {\n        \"style\": \"Two-hand Royal Oak baton-style hour and minute hands in polished metal with central white luminescent strips\",\n        \"time_displayed\": \"Approximately 10:10 (hour hand pointing toward 10, minute hand pointing toward 2)\"\n      },\n      \"crystal\": \"Flat, anti-reflective sapphire crystal with ultra-clear visibility into the movement and minimal subtle glare\"\n    },\n    \"bracelet\": {\n      \"type\": \"Integrated stainless steel Royal Oak tapering link bracelet\",\n      \"finish\": \"Horizontal satin-brushed main links with mirror-polished bevels and mirror-polished intermediate connecting links (studs) that catch bright white highlights and dark contrasting reflections\"\n    }\n  },\n  \"hand_and_glove\": {\n    \"pose\": \"A left hand entering from the left side of the frame, holding the watch delicately between the index finger (positioned behind the upper bracelet links) and the thumb (curled underneath the lower-left case and bracelet), with the middle finger partially visible curled behind the watch case\",\n    \"glove\": {\n      \"type\": \"Fitted matte black microfiber/cotton watchmaker's handling glove\",\n      \"texture\": \"Fine visible fabric weave, natural creases and folds around the knuckles and palm, and subtle stitched seams running along the edges of the fingers\"\n    }\n  },\n  \"background\": {\n    \"surface\": \"Light, natural beige-tan wooden tabletop or surface with soft, subtle wood grain running diagonally from bottom-left to top-right\",\n    \"blur\": \"Heavily softened with creamy, shallow depth-of-field bokeh so the background remains unobtrusive and neutral\"\n  },\n  \"composition_and_framing\": {\n    \"aspect_ratio\": \"3:4 vertical portrait\",\n    \"framing\": \"Tight close-up product shot; the watch sits slightly right of center, filling roughly 60% of the vertical frame, balanced by the black-gloved hand on the left\",\n    \"angle\": \"Slightly angled top-down perspective, almost straight-on to the watch face\"\n  },\n  \"lighting_and_atmosphere\": {\n    \"lighting_type\": \"Soft, diffused natural daylight from the upper-left and front\",\n    \"reflections\": \"Clean, bright specular highlights across the brushed steel and polished bracelet studs; deep, high-contrast dark reflections in the polished bezel bevels\",\n    \"shadows\": \"Soft, natural micro-shadows within the layered openworked movement and beneath the watch against the gloved fingers\"\n  },\n  \"camera_and_photography_style\": {\n    \"style\": \"Authentic, unretouched luxury horology photography (watch collector / boutique showcase aesthetic)\",\n    \"lens\": \"Macro lens (equivalent to 85mm–100mm) at a wide aperture (f/2.8–f/4)\",\n    \"focus\": \"Tack-sharp focus on the skeletonized dial, hands, and octagonal bezel, with gentle optical falloff toward the far ends of the bracelet and complete blur on the background\",\n    \"color_palette\": \"Cool metallic silvers, charcoal greys, and matte black contrasted against warm neutral beige wood tones and subtle accents of gold gears and ruby red jewels\",\n    \"quality\": \"8k resolution, ultra-detailed micro-textures, natural filmic grain, no artificial HDR or CGI sheen\"\n  }\n}"
+        }
+      ],
+      "effects": [
+        "近距呈现拉丝精钢表壳、镂空齿轮摆轮与蓝宝石玻璃微弱反光，展现超高细节机械结构还原力。"
+      ],
+      "images": [
+        "https://pbs.twimg.com/media/HZCfp9yXkAAjDET.jpg"
+      ],
+      "aspectRatio": "3:4",
+      "author": "@maxxmalist",
+      "sourceUrl": "https://x.com/maxxmalist/status/2130378622100009461",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "历史事件 2×2 立体沙盘与第一视角报刊信息图",
+      "category": "education",
+      "categoryName": "教育相关",
+      "model": "gpt-image-2",
+      "tags": [
+        "GPT Image 2",
+        "信息图",
+        "场景合成"
+      ],
+      "prompts": [
+        {
+          "text": "2x2 grid, 16:9, do this for 4 famous historical events:\n\nRender_Target =\n  ( 3D_Diorama_Map_Of_[HISTORICAL_EVENT]_In_[CITY] * 1.2 )\n  + ( First-Person_Account_Infographic_UI_From_The_Perspective_Of_[ROLE] * 1.5 )\n  + ( Period-Accurate_Studio_Background_With_[ERA]_Artifacts * 1.0 )\n  + ( Newspaper_Headline_Generator_Widget_With_Your_Byline * 0.8 )\n  - ( Generic_Time_Machine_Gears_And_Clock_Dials / 3.0 )\n  - ( Anachronistic_Props_From_Wrong_Decade / 2.5 )\n  - ( Flat_Wikipedia_Timeline_Graphic / 2.0 )"
+        }
+      ],
+      "effects": [
+        "用加权公式语法声明四个历史瞬间：3D 城市微缩沙盘叠加亲历者视角 HUD 与当期报纸头条，避免年代错位道具。"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/freestylefly/awesome-gpt-image-2/main/data/images/case456.jpg"
+      ],
+      "aspectRatio": "16:9",
+      "author": "@Gdgtify",
+      "sourceUrl": "https://x.com/Gdgtify/status/2057277698607599692",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "七杯土耳其咖啡俯拍：计数与空间方位推理",
+      "category": "technical",
+      "categoryName": "技术相关",
+      "model": "nano-banana-3",
+      "tags": [
+        "Nano Banana 3",
+        "镜头视角",
+        "材质光影"
+      ],
+      "prompts": [
+        {
+          "text": "Üstten çekilmiş (flat lay) ahşap bir tepside tam 7 Türk kahvesi fincanı, tek sıra halinde dizili. Soldan 3. fincan ters kapatılmış, fal için bırakılmış. Soldan 5. fincanın tabağında 2 lokum var. En sağdaki fincanın kulpu sola bakıyor, diğerlerinin hepsi sağa. Tepside kaşık yok. 50mm lens, tam tepeden 90 derece. Yumuşak, gölgesiz softbox ışığı. Palet: ceviz kahvesi, kirli beyaz porselen, lokumda pudra pembesi."
+        }
+      ],
+      "effects": [
+        "通过精确约束七只瓷杯的并排数量、杯柄朝向与木托盘对称排布，检验模型的高精度计数与空间一致性。"
+      ],
+      "images": [
+        "https://pbs.twimg.com/media/HZB82-sXYAANxO1.jpg"
+      ],
+      "aspectRatio": "16:9",
+      "author": "@ozansihay",
+      "sourceUrl": "https://x.com/ozansihay/status/2130340076517261519",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    },
+    {
+      "curated": true,
+      "addedOn": "2027-01-02",
+      "title": "月面孤影宇航员单色丝网印 T 恤图形",
+      "category": "design",
+      "categoryName": "设计相关",
+      "model": "gpt-image-2",
+      "tags": [
+        "GPT Image 2",
+        "服装替换",
+        "海报排版"
+      ],
+      "prompts": [
+        {
+          "text": "A graphic illustration centered on a dark navy blue t-shirt, depicting an astronaut sitting on the surface of the moon, viewed from a side profile. The astronaut is wearing a detailed, bulky space suit and helmet, leaning back against a small lunar rock formation, and is holding a small steaming mug, suggesting they are enjoying a peaceful drink. Positioned directly in front of the astronaut in the background is a large, majestic view of the Earth, rendered in shades of white, light blue, and navy, featuring prominent swirling cloud formations. The entire artwork is monochromatic, utilizing a cool blue-and-white color palette that creates a serene, solitary, and contemplative atmosphere. The lunar ground is textured with craters and dust, providing a grounded contrast to the vast, dark sky and the bright, swirling planet above. The style is clean, artistic, and iconic, reminiscent of screen-printed apparel designs."
+        }
+      ],
+      "effects": [
+        "以深海蓝与冷白单色套印表现端杯望向地球的月球宇航员，线条概括利落，可直接作为潮牌印花方案。"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/freestylefly/awesome-gpt-image-2/main/data/images/case520.jpg"
+      ],
+      "aspectRatio": "3:4",
+      "author": "@lovimg_com",
+      "sourceUrl": "https://x.com/lovimg_com/status/2077035644254363972",
+      "source": "curated",
+      "extractor": "CuratedEditorial",
+      "confidence": 0.99
+    }
+  ]
+}

@@ -122,7 +122,7 @@ export function normalizeCaseItems(cases, sourceInfo = {}) {
 
     const titleFromPrompt = prompts[0]?.text ? `${prompts[0].text.substring(0, 50)}...` : '';
     const title = caseItem.title || titleFromPrompt || sourceInfo.title || '未命名案例';
-    const effects = Array.isArray(caseItem.effects) ? caseItem.effects : [];
+    const effects = sanitizeEffects(Array.isArray(caseItem.effects) ? caseItem.effects : []);
     const images = Array.isArray(caseItem.images) ? caseItem.images : [];
     const sourceUrl = caseItem.sourceUrl || caseItem.url || sourceInfo.url || sourceInfo.id || '';
     const category = caseItem.category || sourceInfo.category || sourceInfo.categories?.[0];
@@ -186,35 +186,56 @@ const EXCLUDE_PATTERNS = [
   /^[A-Z][a-z]+[A-Z]/  // 驼峰命名
 ];
 
-// 提取效果描述的模式 - 增强版
+// 提取效果描述的模式 - 严格边界版（防止跨 HTML/JSON 或词中截断产生乱码片段）
 const EFFECT_PATTERNS = [
-  // 中文效果描述
-  /效果[:\s]*([^。！？\n]+)/gi,
-  /结果[:\s]*([^。！？\n]+)/gi,
-  /生成[:\s]*([^。！？\n]+)/gi,
-  /转换[:\s]*([^。！？\n]+)/gi,
-  /制作[:\s]*([^。！？\n]+)/gi,
-  /变成[:\s]*([^。！？\n]+)/gi,
-  /变成[:\s]*([^。！？\n]+)/gi,
-  
-  // 英文效果描述
-  /result[:\s]*([^.!?\n]+)/gi,
-  /effect[:\s]*([^.!?\n]+)/gi,
-  /transform[:\s]*([^.!?\n]+)/gi,
-  /convert[:\s]*([^.!?\n]+)/gi,
-  /turn[:\s]*([^.!?\n]+)/gi,
-  /make[:\s]*([^.!?\n]+)/gi,
-  /create[:\s]*([^.!?\n]+)/gi,
-  /generate[:\s]*([^.!?\n]+)/gi,
-  
-  // 描述性文本模式
-  /(将[^。！？\n]{10,50})/gi,
-  /(把[^。！？\n]{10,50})/gi,
-  /(从[^。！？\n]{10,50})/gi,
-  /(into[^.!?\n]{10,50})/gi,
-  /(from[^.!?\n]{10,50})/gi,
-  /(to[^.!?\n]{10,50})/gi
+  // 中文显式效果描述
+  /效果\s*[：:]\s*([^。！？\n]{5,180})/gi,
+  /结果\s*[：:]\s*([^。！？\n]{5,180})/gi,
+  /适用场景\s*[：:]\s*([^。！？\n]{5,180})/gi,
+  /(?:将|把)[^。！？\n<>]{8,80}(?:转换|变成|生成|替换|合成)[^。！？\n<>]{2,60}/gi,
+
+  // 英文显式效果描述（必须有词边界和冒号，避免命中 Photorealistic/Automatic/Turnaround/Makeup 等词中子串）
+  /\b(?:result|effect|output|summary|description)\s*:\s*([^.!?\n<>]{8,180})/gi
 ];
+
+/**
+ * 清洗并过滤效果描述中的 HTML/JSON 碎片、Markdown 链接残留及历史词中截断乱码
+ * @param {Array} effects
+ * @returns {Array<string>}
+ */
+export function sanitizeEffects(effects) {
+  if (!Array.isArray(effects)) return [];
+  const cleaned = [];
+  const seen = new Set();
+
+  for (const raw of effects) {
+    if (typeof raw !== 'string') continue;
+    const s = raw.replace(/\s+/g, ' ').trim();
+    if (s.length < 4 || s.length > 260) continue;
+
+    // 过滤 HTML 标签、HTML 注释、转义 JSON、属性碎片与 URL/Markdown 链接残留
+    if (/<\/?[a-z][^>]*>|-->|<!--|\\u00[0-9a-f]{2}|\\",\\"|\bclass=|\bhref=|\bsrc=|\bwidth=|\bheight=|\btype=|aria-|data-[a-z]+=/i.test(s)) continue;
+    if (/\]\(https?:|https?:\/\/|&amp;|&quot;|&lt;|&gt;/i.test(s)) continue;
+    if (/^Author:\s*\[/i.test(s) || /\|\s*\*\*Author\*\*/i.test(s)) continue;
+
+    // 过滤前导残缺标点、星号标记或明显截断的半句碎片
+    if (/^[\)\]\}\"'\*,;:·•\-—（(|\\]/.test(s)) continue;
+    if (/^\*\*|\*\*$/.test(s)) continue;
+    if (s.includes('](') || s.includes('"]') || (/\]$/.test(s) && !s.includes('['))) continue;
+
+    // 过滤历史无词边界正则产生的半词截断（英文完整效果句应以大写字母、数字或中文开头）
+    if (/^[a-z]/.test(s)) continue;
+
+    const key = s.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      cleaned.push(s);
+    }
+    if (cleaned.length >= 3) break;
+  }
+
+  return cleaned;
+}
 
 // 提取图片URL的模式
 const IMAGE_PATTERNS = [
@@ -257,25 +278,32 @@ function extractPrompts(text) {
 
 function extractEffects(text) {
   const effects = [];
+  // 先剔除 script/style/HTML 标签再做文本匹配，避免 HTML 属性混入效果描述
+  const plainText = String(text || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ');
   
   // 使用模式匹配提取效果描述
   for (const pattern of EFFECT_PATTERNS) {
+    pattern.lastIndex = 0;
     let match;
-    while ((match = pattern.exec(text)) !== null) {
-      const effect = match[1].trim();
+    while ((match = pattern.exec(plainText)) !== null) {
+      const effect = (match[1] || match[0] || '').trim();
       if (effect.length > 5 && effect.length < 200) {
         effects.push(effect);
       }
     }
   }
   
+  const cleaned = sanitizeEffects(effects);
+  
   // 如果没有找到明确的效果描述，从标题和内容中推断
-  if (effects.length === 0) {
-    const inferredEffects = inferEffectsFromContent(text);
-    effects.push(...inferredEffects);
+  if (cleaned.length === 0) {
+    return sanitizeEffects(inferEffectsFromContent(plainText));
   }
   
-  return [...new Set(effects)];
+  return cleaned;
 }
 
 // 清理标题，移除无意义的前缀和图片信息
@@ -410,9 +438,6 @@ function resolveRepoImageUrl(src, repoInfo) {
   if (repoInfo && repoInfo.owner && repoInfo.repo) {
     return `https://raw.githubusercontent.com/${repoInfo.owner}/${repoInfo.repo}/${repoInfo.branch || 'main'}/${relPath}`;
   }
-  if (relPath.startsWith('images/')) {
-    return `https://raw.githubusercontent.com/PicoTrex/Awesome-Nano-Banana-images/main/${relPath}`;
-  }
   return '';
 }
 
@@ -445,12 +470,9 @@ function extractImages(text, title = '', description = '', repoInfo = null) {
   for (const pattern of beforePromptPatterns) {
     let match;
     while ((match = pattern.exec(text)) !== null) {
-      const imageUrl = match[1].trim();
-      if (imageUrl.startsWith('http')) {
+      const imageUrl = resolveRepoImageUrl(match[1], repoInfo);
+      if (imageUrl && !isNoiseImageUrl(imageUrl)) {
         images.push(imageUrl);
-      } else if (imageUrl.startsWith('images/')) {
-        const githubUrl = `https://raw.githubusercontent.com/PicoTrex/Awesome-Nano-Banana-images/main/${imageUrl}`;
-        images.push(githubUrl);
       }
     }
   }
@@ -469,12 +491,9 @@ function extractImages(text, title = '', description = '', repoInfo = null) {
   for (const pattern of afterPromptPatterns) {
     let match;
     while ((match = pattern.exec(text)) !== null) {
-      const imageUrl = match[1].trim();
-      if (imageUrl.startsWith('http')) {
+      const imageUrl = resolveRepoImageUrl(match[1], repoInfo);
+      if (imageUrl && !isNoiseImageUrl(imageUrl)) {
         images.push(imageUrl);
-      } else if (imageUrl.startsWith('images/')) {
-        const githubUrl = `https://raw.githubusercontent.com/PicoTrex/Awesome-Nano-Banana-images/main/${imageUrl}`;
-        images.push(githubUrl);
       }
     }
   }
@@ -492,12 +511,9 @@ function extractImages(text, title = '', description = '', repoInfo = null) {
   for (const pattern of effectImagePatterns) {
     let match;
     while ((match = pattern.exec(text)) !== null) {
-      const imageUrl = match[1].trim();
-      if (imageUrl.startsWith('http')) {
+      const imageUrl = resolveRepoImageUrl(match[1], repoInfo);
+      if (imageUrl && !isNoiseImageUrl(imageUrl)) {
         images.push(imageUrl);
-      } else if (imageUrl.startsWith('images/')) {
-        const githubUrl = `https://raw.githubusercontent.com/PicoTrex/Awesome-Nano-Banana-images/main/${imageUrl}`;
-        images.push(githubUrl);
       }
     }
   }

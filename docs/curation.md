@@ -31,6 +31,12 @@
 
 以上要求用于人工选稿和复查。自动采集提供候选，入库数量和热度都不能替代编辑判断。
 
+### 2027-01-02 图像案例页面打磨与多模型精选增补记录
+
+围绕 `cases.html` 开展多模型案例扩充、数据清洗与界面交互打磨。新增 32 件人工核验的高清多模型精选案例并持久化至 [curated-cases.json](../public/curated-cases.json)（随 `scripts/update.mjs` 自动更新常驻，防止定时采集覆盖），覆盖 4 类主力模型：OpenAI 官方发布的 6 件 **GPT Image 2.5** 案例、10 件高清 **Nano Banana 3** 案例（来自 `xianyu110/awesome-nano-banana-3-prompts` 原图与 `banana3.pro`）、10 件 **GPT Image 2** 案例（来自 `freestylefly/awesome-gpt-image-2` 与 `YouMind-OpenLab/awesome-gpt-image-2`）以及 6 件 **FLUX 3.1** 案例（来自 `vargHQ/awesome-flux-3-1-prompts`）。全部 32 张配图均在 Windows 桌面 Chrome 核验真实分辨率（768px–4096px，剔除缩略图、带第三方水印与重复项）并逐张目视复核图文对应关系，模型署名严格依据原发布方披露。
+
+同步修复历史提取器 `fetchers/case-extractor.mjs` 中两项数据根因：一是无词边界效果正则从 HTML/JSON 中错抓出 47,000 余条乱码片段导致 `public/cases.json` 膨胀至 4.62 MB，清洗后缩减至 2.12 MB 且全部 1,186 件案例 100% 带有效配图；二是移除非 PicoTrex 网页相对路径误拼 PicoTrex 仓库地址的回退逻辑。前端 `cases.html` / `cases.js` / `public/style.css` 补齐模型筛选、默认「编辑精选」排序、一键重置筛选、全卡片点击打开双栏工作台、暖色骨架屏加载过渡，并修复工作台弹窗 Markdown 原始链接标题暴露及 Prompt 顶部空行问题。
+
 ### 2027-01-02 互动 3D 与代码动画核验记录
 
 从作者仓库、发布页与 Astra Games 增补 11 件实时 3D 作品与 6 部代码渲染短片，涵盖 GPT-6.3 Astra、Claude Opus 5.6、Claude Sonnet 5.6、Claude 5.6 及跨模型接力作品。17 件均有对应可读源码，12 件附作者提示词、工程简报或会话记录，其中 12 件两者兼有。模型署名严格依据作者公开说明（《孔雀石复古打火机》作者仅披露 Claude 5.6，未细分档位，保持原标注）。3DGameExpert 为全部 17 件新作品撰写署名短评，与作者说明分开展示。
