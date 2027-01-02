@@ -439,6 +439,32 @@ assert(argTokens.length >= 1, 'Nano Banana 3 {argument ...} 变量必须解析�
 window.closeWorkbench();
 console.log('✅ Nano Banana 3 特性标签与模板变量校验通过');
 
+// 校验多模型筛选、精选默认排序、重置按钮与工作台 Markdown 标题/污染效果清理
+const modelSelectEl = document.getElementById('model');
+const sortSelectEl = document.getElementById('sort');
+const resetBtnEl = document.getElementById('reset-filters');
+assert(modelSelectEl, 'cases.html 必须包含 id="model" 模型筛选下拉框');
+assert(sortSelectEl && sortSelectEl.value === 'featured', '默认排序应为 featured（编辑精选）');
+assert(resetBtnEl, 'cases.html 必须包含 id="reset-filters" 重置筛选按钮');
+
+const mdTitleCase = {
+  title: '[85mm Photorealistic Macro Miniature City](https://example.com/macro-city)',
+  model: 'gpt-image-2.5',
+  category: 'scene',
+  categoryName: '场景合成',
+  author: 'OpenAI',
+  prompts: ['Macro photograph of a miniature city inside sunlit raindrop'],
+  effects: ['torealistic broken fragment', 'Author: [Someone](https://example.com)', '在单滴水珠内部呈现高细节微缩城市景观'],
+  images: ['https://example.com/macro.jpg'],
+  sourceUrl: 'https://openai.com/index/introducing-chatgpt-images-2-5/'
+};
+window.openWorkbench(mdTitleCase);
+assert.strictEqual(workbenchTitle.textContent, '85mm Photorealistic Macro Miniature City', 'Workbench 弹窗标题必须剥离原始 Markdown 链接语法');
+assert.strictEqual(document.getElementById('workbench-model').textContent, 'GPT Image 2.5', 'Workbench 弹窗必须展示模型徽标');
+assert.strictEqual(document.getElementById('workbench-effects-content').textContent, '在单滴水珠内部呈现高细节微缩城市景观', 'Workbench 效果区必须过滤残缺半词与链接碎片');
+window.closeWorkbench();
+console.log('✅ 多模型筛选控件、Markdown 标题解析与污染效果防线校验通过');
+
 // 真实数据回归：完整加载所有批次，同时覆盖旧版单个 prompt 字段兼容逻辑。
 const realCasesData = JSON.parse(fs.readFileSync(path.join(rootDir, 'public', 'cases.json'), 'utf-8'));
 const existingLegacyCase = realCasesData.cases.find(c => !c.prompts && typeof c.prompt === 'string');
@@ -475,7 +501,21 @@ assert.strictEqual(copiedClipboardText, window.cleanPrompt(legacyCase.prompt));
 document.getElementById('search').value = legacyCase.prompt.slice(0, 45);
 window.filterAndSort();
 assert(casesGrid.textContent.includes(legacyCase.title), '搜索应包含旧版 prompt 内容');
-console.log('✅ 真实案例加载、全部批次、旧版 Prompt 展示/复制/搜索回归通过');
+assert(!resetBtnEl.hidden, '激活筛选条件后应显示重置筛选按钮');
+
+// 校验模型筛选与一键重置
+window.resetFilters();
+assert(resetBtnEl.hidden, '重置筛选后应隐藏重置按钮');
+modelSelectEl.value = 'gpt-image-2.5';
+window.filterAndSort();
+const gpt25Count = Number(document.getElementById('stats').textContent.match(/\d+/)[0]);
+assert(gpt25Count >= 6, `模型筛选 GPT Image 2.5 应命中至少 6 件案例，实际 ${gpt25Count}`);
+modelSelectEl.value = 'flux-3.1';
+window.filterAndSort();
+const fluxCount = Number(document.getElementById('stats').textContent.match(/\d+/)[0]);
+assert(fluxCount >= 6, `模型筛选 FLUX 3.1 应命中至少 6 件案例，实际 ${fluxCount}`);
+window.resetFilters();
+console.log('✅ 真实案例加载、全部批次、旧版 Prompt 与多模型筛选/重置回归通过');
 
 // 请求失败时，错误信息不能与“加载更多”同时出现。
 batchSentinel.classList.remove('hidden');

@@ -3,32 +3,89 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
 
 const searchInput = $('#search');
+const modelSelect = $('#model');
 const categorySelect = $('#category');
 const pathSelect = $('#path');
 const sortSelect = $('#sort');
+const resetFiltersBtn = $('#reset-filters');
 const stats = $('#stats');
 const casesGrid = $('#cases-grid');
 
 let casesData = { cases: [] };
 
+const MODEL_META = {
+  'nano-banana-3':   { label: 'Nano Banana 3',   order: 1, cls: 'model-nb3' },
+  'gpt-image-2.5':   { label: 'GPT Image 2.5',   order: 2, cls: 'model-gpt25' },
+  'gpt-image-2':     { label: 'GPT Image 2',     order: 3, cls: 'model-gpt2' },
+  'flux-3.1':        { label: 'FLUX 3.1',        order: 4, cls: 'model-flux31' },
+  'nano-banana-pro': { label: 'Nano Banana Pro', order: 5, cls: 'model-nbpro' },
+  'nano-banana':     { label: 'Nano Banana',     order: 6, cls: 'model-nb' }
+};
+
+function detectCaseModel(caseItem) {
+  const rawModel = String(caseItem.model || '').trim().toLowerCase();
+  if (rawModel) {
+    if (MODEL_META[rawModel]) return rawModel;
+    if (/gpt[\s\-_]*image[\s\-_]*2\.5/i.test(rawModel)) return 'gpt-image-2.5';
+    if (/gpt[\s\-_]*image[\s\-_]*2\b/i.test(rawModel)) return 'gpt-image-2';
+    if (/flux[\s\-_]*3\.1/i.test(rawModel)) return 'flux-3.1';
+    if (/nano[\s\-_]*banana[\s\-_]*3|gempix\s*3/i.test(rawModel)) return 'nano-banana-3';
+    if (/nano[\s\-_]*banana[\s\-_]*pro|gemini-3-pro-image/i.test(rawModel)) return 'nano-banana-pro';
+  }
+  const tagsStr = Array.isArray(caseItem.tags) ? caseItem.tags.join(' ') : '';
+  const sig = `${tagsStr} ${caseItem.title || ''} ${caseItem.sourceUrl || ''}`;
+  if (/gpt[\s\-_]*image[\s\-_]*2\.5/i.test(tagsStr)) return 'gpt-image-2.5';
+  if (/gpt[\s\-_]*image[\s\-_]*2\b/i.test(tagsStr)) return 'gpt-image-2';
+  if (/flux[\s\-_]*3\.1/i.test(tagsStr)) return 'flux-3.1';
+  if (/nano[\s\-_]*banana[\s\-_]*3(?![dD]\b)|gempix\s*3|devs-guide-to-nano-banana-3|\bnb3-\d+/i.test(sig)) return 'nano-banana-3';
+  if (/nano[\s\-_]*banana[\s\-_]*pro/i.test(sig)) return 'nano-banana-pro';
+  return 'nano-banana';
+}
+
+function getModelLabel(modelKey) {
+  return (MODEL_META[modelKey] && MODEL_META[modelKey].label) || '';
+}
+
+function cleanEffectText(raw) {
+  if (typeof raw !== 'string') return '';
+  const s = raw.replace(/\s+/g, ' ').trim();
+  if (s.length < 4 || s.length > 260) return '';
+  if (/<\/?[a-z][^>]*>|-->|<!--|\\u00[0-9a-f]{2}|\\",\\"|\bclass=|\bhref=|\bsrc=|\bwidth=|\btype=|aria-|data-[a-z]+=/i.test(s)) return '';
+  if (/\]\(https?:|https?:\/\/|&amp;|&quot;|&lt;|&gt;/i.test(s)) return '';
+  if (/^Author:\s*\[/i.test(s) || /\|\s*\*\*Author\*\*/i.test(s)) return '';
+  if (/^[\)\]\}\"'\*,;:·•\-—（(|\\]/.test(s) || /^\*\*|\*\*$/.test(s)) return '';
+  if (/^[a-z]/.test(s)) return '';
+  return s;
+}
+
+function getCleanEffects(caseItem) {
+  if (!Array.isArray(caseItem.effects)) return [];
+  return caseItem.effects.map(cleanEffectText).filter(Boolean).slice(0, 3);
+}
+
 // 解析Markdown链接格式的标题
 function parseMarkdownTitle(title) {
+  const safe = String(title || '').trim();
   // 匹配 [标题](链接) 格式
   const markdownLinkRegex = /^\[([^\]]+)\]\(([^)]+)\)$/;
-  const match = title.match(markdownLinkRegex);
+  const match = safe.match(markdownLinkRegex);
   
   if (match) {
     return {
-      text: match[1], // 提取标题文本
-      url: match[2]   // 提取链接URL
+      text: match[1].trim(), // 提取标题文本
+      url: match[2].trim()   // 提取链接URL
     };
   }
   
   // 如果不是Markdown格式，返回原标题
   return {
-    text: title,
+    text: safe,
     url: null
   };
+}
+
+function getDisplayTitle(caseItem) {
+  return parseMarkdownTitle(caseItem?.title || '').text || '未命名案例';
 }
 
 // 从URL中提取作者名称
@@ -77,10 +134,12 @@ function getSimplifiedSourceText(url) {
       return segments[0] || 'GitHub';
     }
 
-    // Google 官方博客与开发者文档
+    // Google / OpenAI 官方博客与开发者文档
+    if (host === 'openai.com' || host.endsWith('.openai.com')) return 'OpenAI';
     if (host === 'cloud.google.com') return 'Google Cloud Blog';
     if (host === 'blog.google') return 'Google Blog';
     if (host === 'deepmind.google') return 'Google DeepMind';
+    if (host === 'varg.ai' || host.endsWith('.varg.ai')) return 'vargHQ';
 
     // 第三方垂直 Prompt 画廊站点
     if (host.includes('prompthero.com')) return 'PromptHero';
@@ -131,10 +190,12 @@ function extractUrlPath(url) {
       return segments[0] || host;
     }
 
-    // Google 官方博客与第三方垂直画廊统一归一化来源名
+    // Google / OpenAI 官方博客与第三方垂直画廊统一归一化来源名
+    if (host === 'openai.com' || host.endsWith('.openai.com')) return 'OpenAI';
     if (host === 'cloud.google.com') return 'Google Cloud Blog';
     if (host === 'blog.google') return 'Google Blog';
     if (host === 'deepmind.google') return 'Google DeepMind';
+    if (host === 'varg.ai' || host.endsWith('.varg.ai')) return 'vargHQ';
     if (host.includes('prompthero.com')) return 'PromptHero';
     if (host.includes('bananaprompts.org')) return 'BananaPrompts';
 
@@ -214,7 +275,13 @@ function detectAspectRatio(caseItem) {
   return '1:1';
 }
 
-function renderCase(caseItem) {
+function handleCardClick(event, idx) {
+  if (event && event.target && event.target.closest('a, button')) return;
+  if (typeof window !== 'undefined' && window.getSelection && window.getSelection().toString().trim()) return;
+  openWorkbench(idx);
+}
+
+function renderCase(caseItem, idx) {
   const promptsHtml = caseItem.prompts.map((prompt) => {
     // 处理prompt可能是字符串或对象的情况
     const rawText = typeof prompt === 'string' ? prompt : prompt.text || '';
@@ -229,7 +296,7 @@ function renderCase(caseItem) {
       <div class="prompt-container">
         <div class="prompt-text ${isLongPrompt ? 'prompt-truncated' : ''}" data-full="${escapeHtml(fullPrompt)}">${escapeHtml(displayPrompt)}</div>
         ${isLongPrompt ? `
-          <button class="expand-btn" onclick="togglePrompt(this)">
+          <button class="expand-btn" onclick="event.stopPropagation(); togglePrompt(this)">
             <span class="expand-text">展开完整prompt</span>
             <span class="collapse-text" style="display: none;">收起</span>
           </button>
@@ -243,6 +310,10 @@ function renderCase(caseItem) {
     ? (typeof caseItem.prompts[0] === 'string' ? caseItem.prompts[0] : caseItem.prompts[0].text || '')
     : '';
   const primaryPrompt = cleanPrompt(primaryPromptRaw);
+
+  // 解析标题，移除中括号并提取链接
+  const titleInfo = parseMarkdownTitle(caseItem.title);
+  const displayTitle = titleInfo.text;
 
   // 效果部分主要显示图片，文字描述作为补充
   const imagesHtml = (() => {
@@ -262,82 +333,84 @@ function renderCase(caseItem) {
       ? `<span class="img-count-badge">${caseItem.images.length} 张</span>` : '';
     const aspect = detectAspectRatio(caseItem);
     const aspectBadge = aspect ? `<span class="aspect-badge">${escapeHtml(aspect)}</span>` : '';
+    const curatedBadge = caseItem.curated ? `<span class="curated-badge">精选</span>` : '';
     return `
-      <div class="case-image-wrap" onclick="openWorkbench('${primary.replace(/'/g, "&apos;")}')">
-        <img src="${primary}" alt="${escapeHtml(caseItem.title || '效果图')}" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'">
+      <div class="case-image-wrap" onclick="event.stopPropagation(); openWorkbench(${typeof idx === 'number' ? idx : `'${primary.replace(/'/g, "&apos;")}'`})">
+        <img src="${escapeHtml(primary)}" alt="${escapeHtml(displayTitle || '效果图')}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('loaded'); this.parentElement && this.parentElement.classList.add('img-loaded');" onerror="this.parentElement.style.display='none'">
         ${aspectBadge}
+        ${curatedBadge}
         ${copyBtnHtml}
         ${countBadge}
       </div>
     `;
   })();
 
+  const cleanEffects = getCleanEffects(caseItem);
   const effectsHtml = (() => {
-    if (caseItem.effects.length === 0) return '';
-    if (caseItem.images.length > 0) {
-      const shortEffect = caseItem.effects[0].length > 60
-        ? caseItem.effects[0].substring(0, 60) + '…'
-        : caseItem.effects[0];
-      return `<div class="effect-text effect-summary">${shortEffect}</div>`;
+    if (cleanEffects.length === 0) return '';
+    if (caseItem.images && caseItem.images.length > 0) {
+      const shortEffect = cleanEffects[0].length > 68
+        ? cleanEffects[0].substring(0, 68) + '…'
+        : cleanEffects[0];
+      return `<div class="effect-text effect-summary">${escapeHtml(shortEffect)}</div>`;
     }
-    return caseItem.effects.map(effect =>
-      `<div class="effect-text">${effect}</div>`
+    return cleanEffects.map(effect =>
+      `<div class="effect-text">${escapeHtml(effect)}</div>`
     ).join('');
   })();
+
+  const modelKey = caseItem.detectedModel || detectCaseModel(caseItem);
+  const modelMeta = MODEL_META[modelKey];
+  const modelBadgeHtml = (modelMeta && modelKey !== 'nano-banana')
+    ? `<span class="case-model-badge ${modelMeta.cls}">${escapeHtml(modelMeta.label)}</span>`
+    : '';
   
-  // 解析标题，移除中括号并提取链接
-  const titleInfo = parseMarkdownTitle(caseItem.title);
-  const displayTitle = titleInfo.text;
-  
-  // 构建标题HTML，如果有链接则使用链接，否则使用原始sourceUrl
+  // 构建标题HTML，如果有外链则允许新窗口打开，否则文本直接随卡片点击进入工作台
   const titleHtml = titleInfo.url 
-    ? `<a href="${titleInfo.url}" target="_blank" rel="noopener noreferrer">${displayTitle}</a>`
-    : displayTitle;
+    ? `<a href="${escapeHtml(titleInfo.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">${escapeHtml(displayTitle)}</a>`
+    : escapeHtml(displayTitle);
   
-  // 如果标题中包含链接，在source-link中显示简化的作者信息
+  // 来源与作者信息
   let sourceLinkHtml = '';
   const simplifiedSourceText = getSimplifiedSourceText(caseItem.sourceUrl);
-  
-  if (titleInfo.url) {
-    const author = extractAuthorFromUrl(titleInfo.url);
-    if (author) {
-      sourceLinkHtml = `
-        <div class="source-link">
-          <a href="${titleInfo.url}" target="_blank" rel="noopener noreferrer">
-            @${author}
-          </a>
-          <span class="separator">•</span>
-          <a href="${caseItem.sourceUrl}" target="_blank" rel="noopener noreferrer" title="${caseItem.sourceUrl}">
-            ${simplifiedSourceText}
-          </a>
-        </div>
-      `;
-    } else {
-      sourceLinkHtml = `
-        <div class="source-link">
-          <a href="${caseItem.sourceUrl}" target="_blank" rel="noopener noreferrer" title="${caseItem.sourceUrl}">
-            ${simplifiedSourceText}
-          </a>
-        </div>
-      `;
-    }
-  } else {
+  const explicitAuthor = caseItem.author ? String(caseItem.author).trim() : '';
+  const urlAuthor = titleInfo.url ? extractAuthorFromUrl(titleInfo.url) : '';
+  const displayAuthor = explicitAuthor || (urlAuthor ? `@${urlAuthor}` : '');
+  const showAuthorSep = displayAuthor && displayAuthor.toLowerCase() !== simplifiedSourceText.toLowerCase();
+
+  if (showAuthorSep) {
+    const authorHref = titleInfo.url || caseItem.sourceUrl || '#';
     sourceLinkHtml = `
       <div class="source-link">
-        <a href="${caseItem.sourceUrl}" target="_blank" rel="noopener noreferrer" title="${caseItem.sourceUrl}">
-          ${simplifiedSourceText}
+        <a href="${escapeHtml(authorHref)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">
+          ${escapeHtml(displayAuthor)}
+        </a>
+        <span class="separator">•</span>
+        <a href="${escapeHtml(caseItem.sourceUrl || authorHref)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(caseItem.sourceUrl || '')}" onclick="event.stopPropagation();">
+          ${escapeHtml(simplifiedSourceText)}
+        </a>
+      </div>
+    `;
+  } else if (caseItem.sourceUrl) {
+    sourceLinkHtml = `
+      <div class="source-link">
+        <a href="${escapeHtml(caseItem.sourceUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(caseItem.sourceUrl)}" onclick="event.stopPropagation();">
+          ${escapeHtml(simplifiedSourceText)}
         </a>
       </div>
     `;
   }
   
   return `
-    <div class="case-card" data-steps="${totalSteps}">
+    <div class="case-card ${caseItem.curated ? 'is-curated' : ''}" data-steps="${totalSteps}" data-case-index="${typeof idx === 'number' ? idx : ''}" onclick="handleCardClick(event, ${typeof idx === 'number' ? idx : 'null'})">
       ${imagesHtml}
       <div class="case-body">
         <div class="case-header">
           <div class="case-title">${titleHtml}</div>
-          <div class="case-category">${caseItem.categoryName}</div>
+          <div class="case-badges">
+            ${modelBadgeHtml}
+            <div class="case-category">${escapeHtml(caseItem.categoryName || '其他')}</div>
+          </div>
         </div>
 
         ${promptsHtml ? `
@@ -347,7 +420,7 @@ function renderCase(caseItem) {
           </div>
         ` : ''}
 
-        ${(effectsHtml || (!imagesHtml && caseItem.effects.length > 0)) ? `
+        ${effectsHtml ? `
           <div class="effect-section">
             <div class="effect-label">效果</div>
             ${effectsHtml}
@@ -419,8 +492,10 @@ function renderNextBatch(batchSize = BATCH_SIZE) {
     return;
   }
 
+  const startIdx = renderedCount;
   const nextItems = activeCases.slice(renderedCount, renderedCount + batchSize);
-  nextItems.forEach(item => {
+  nextItems.forEach((item, offset) => {
+    const itemIdx = startIdx + offset;
     // 找出当前高度最短的列
     let shortestIdx = 0;
     for (let i = 1; i < currentColumnCount; i++) {
@@ -430,7 +505,7 @@ function renderNextBatch(batchSize = BATCH_SIZE) {
     }
 
     const wrapper = document.createElement('div');
-    wrapper.innerHTML = renderCase(item);
+    wrapper.innerHTML = renderCase(item, itemIdx);
     const card = wrapper.firstElementChild;
     if (card && columnElements[shortestIdx]) {
       columnElements[shortestIdx].appendChild(card);
@@ -518,6 +593,22 @@ const FEATURE_TAG_RULES = [
   {
     tag: 'Nano Banana 3',
     test: (text, item) => /nano[\s\-_]*banana[\s\-_]*3(?![dD]\b)|gempix\s*3|devs-guide-to-nano-banana-3|\bnb3-\d+/i.test(`${text} ${item.sourceUrl || ''} ${item.model || ''}`)
+  },
+  {
+    tag: 'GPT Image 2.5',
+    test: (_text, item) => /gpt[\s\-_]*image[\s\-_]*2\.5/i.test(`${item.model || ''} ${(item.tags || []).join(' ')}`)
+  },
+  {
+    tag: 'GPT Image 2',
+    test: (_text, item) => /gpt[\s\-_]*image[\s\-_]*2(?!\.5)\b/i.test(`${item.model || ''} ${(item.tags || []).join(' ')}`)
+  },
+  {
+    tag: 'FLUX 3.1',
+    test: (_text, item) => /flux[\s\-_]*3\.1/i.test(`${item.model || ''} ${(item.tags || []).join(' ')}`)
+  },
+  {
+    tag: '信息图',
+    test: (text) => /infographic|diagram|blueprint|cutaway|map|atlas|timeline|信息图|图谱|剖面|爆炸视图|时间轴|流程图/i.test(text)
   },
   {
     tag: '透明背景',
@@ -615,22 +706,67 @@ function deriveFeatureTags(caseItem) {
 let activeCategory = '';
 let activeFeatureTag = '';
 
+function getFeaturedRank(caseItem) {
+  if (caseItem.curated) return 0;
+  const url = String(caseItem.sourceUrl || '').toLowerCase();
+  if (url.includes('cloud.google.com') || url.includes('blog.google') || url.includes('openai.com') || url.includes('deepmind.google')) {
+    return 1;
+  }
+  const hasImg = Array.isArray(caseItem.images) && caseItem.images.length > 0;
+  const hasEffects = getCleanEffects(caseItem).length > 0;
+  if (hasImg && caseItem.detectedModel && caseItem.detectedModel !== 'nano-banana' && hasEffects) {
+    return 2;
+  }
+  if (hasImg && (caseItem.confidence || 0) >= 0.9) return 3;
+  return 4;
+}
+
+function updateResetButtonState() {
+  if (!resetFiltersBtn) return;
+  const hasFilter = Boolean(
+    (searchInput && searchInput.value.trim()) ||
+    activeCategory ||
+    activeFeatureTag ||
+    (modelSelect && modelSelect.value) ||
+    (pathSelect && pathSelect.value)
+  );
+  resetFiltersBtn.hidden = !hasFilter;
+}
+
+function resetFilters() {
+  if (searchInput) searchInput.value = '';
+  if (modelSelect) modelSelect.value = '';
+  if (categorySelect) categorySelect.value = '';
+  if (pathSelect) pathSelect.value = '';
+  activeCategory = '';
+  activeFeatureTag = '';
+  populateFilters();
+  filterAndSort();
+}
+
 function filterAndSort() {
-  const searchTerm = (searchInput.value || '').toLowerCase();
+  const searchTerm = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+  const selectedModel = modelSelect ? modelSelect.value : '';
   const selectedCategory = activeCategory || (categorySelect ? categorySelect.value : '');
   const selectedPath = pathSelect ? pathSelect.value : '';
-  const sortBy = sortSelect ? sortSelect.value : 'category';
+  const sortBy = sortSelect ? sortSelect.value : 'featured';
   
   let filteredCases = casesData.cases.slice();
   
-  // 搜索过滤 (支持标题、Prompt、效果与衍生标签)
+  // 搜索过滤 (支持标题、模型、作者、Prompt、效果与衍生标签)
   if (searchTerm) {
     filteredCases = filteredCases.filter(caseItem => {
       const promptsText = (caseItem.prompts || []).map(p => typeof p === 'string' ? p : p.text || '').join(' ');
       const tagsText = (caseItem.derivedTags || []).join(' ');
-      const searchText = `${caseItem.title} ${promptsText} ${caseItem.effects.join(' ')} ${tagsText}`.toLowerCase();
+      const modelLabel = getModelLabel(caseItem.detectedModel || detectCaseModel(caseItem));
+      const searchText = `${getDisplayTitle(caseItem)} ${caseItem.title || ''} ${modelLabel} ${caseItem.author || ''} ${promptsText} ${(caseItem.effects || []).join(' ')} ${tagsText}`.toLowerCase();
       return searchText.includes(searchTerm);
     });
+  }
+
+  // 模型过滤
+  if (selectedModel) {
+    filteredCases = filteredCases.filter(caseItem => (caseItem.detectedModel || detectCaseModel(caseItem)) === selectedModel);
   }
   
   // 一级分类过滤
@@ -651,14 +787,20 @@ function filterAndSort() {
   }
   
   // 排序
-  if (sortBy === 'title') {
-    filteredCases.sort((a, b) => a.title.localeCompare(b.title));
+  if (sortBy === 'featured') {
+    filteredCases.sort((a, b) => {
+      const rankDiff = getFeaturedRank(a) - getFeaturedRank(b);
+      if (rankDiff !== 0) return rankDiff;
+      return (a._initialIndex ?? 0) - (b._initialIndex ?? 0);
+    });
+  } else if (sortBy === 'title') {
+    filteredCases.sort((a, b) => getDisplayTitle(a).localeCompare(getDisplayTitle(b), 'zh-CN'));
   } else if (sortBy === 'category') {
     filteredCases.sort((a, b) => {
       if (a.category !== b.category) {
-        return a.category.localeCompare(b.category);
+        return String(a.category || '').localeCompare(String(b.category || ''));
       }
-      return a.title.localeCompare(b.title);
+      return getDisplayTitle(a).localeCompare(getDisplayTitle(b), 'zh-CN');
     });
   } else if (sortBy === 'path') {
     filteredCases.sort((a, b) => {
@@ -667,10 +809,11 @@ function filterAndSort() {
       if (pathA !== pathB) {
         return pathA.localeCompare(pathB);
       }
-      return a.title.localeCompare(b.title);
+      return getDisplayTitle(a).localeCompare(getDisplayTitle(b), 'zh-CN');
     });
   }
-  
+
+  updateResetButtonState();
   renderCases(filteredCases);
 }
 
@@ -744,6 +887,7 @@ function populateFilters() {
   const categoryNames = {};
   const pathCounts = {};
   const featureCounts = {};
+  const modelCounts = {};
 
   for (const c of casesData.cases) {
     if (c.category) {
@@ -754,6 +898,10 @@ function populateFilters() {
     if (p) {
       pathCounts[p] = (pathCounts[p] || 0) + 1;
     }
+    const m = c.detectedModel || detectCaseModel(c);
+    if (m) {
+      modelCounts[m] = (modelCounts[m] || 0) + 1;
+    }
     if (c.derivedTags && Array.isArray(c.derivedTags)) {
       for (const t of c.derivedTags) {
         featureCounts[t] = (featureCounts[t] || 0) + 1;
@@ -761,8 +909,26 @@ function populateFilters() {
     }
   }
 
+  // 填充模型下拉筛选（保留当前选中值）
+  if (modelSelect) {
+    const prevModel = modelSelect.value;
+    modelSelect.innerHTML = '<option value="">全部模型</option>';
+    Object.keys(modelCounts)
+      .sort((a, b) => ((MODEL_META[a]?.order ?? 99) - (MODEL_META[b]?.order ?? 99)))
+      .forEach(modelKey => {
+        const option = document.createElement('option');
+        option.value = modelKey;
+        option.textContent = `${getModelLabel(modelKey) || modelKey} (${modelCounts[modelKey]})`;
+        modelSelect.appendChild(option);
+      });
+    if (prevModel && modelCounts[prevModel]) {
+      modelSelect.value = prevModel;
+    }
+  }
+
   // 填充兼容用的隐藏分类与路径选项
   if (categorySelect) {
+    const prevCat = categorySelect.value;
     categorySelect.innerHTML = '<option value="">全部分类</option>';
     Object.keys(categoryCounts).forEach(category => {
       const option = document.createElement('option');
@@ -770,9 +936,11 @@ function populateFilters() {
       option.textContent = `${categoryNames[category]} (${categoryCounts[category]})`;
       categorySelect.appendChild(option);
     });
+    if (prevCat && categoryCounts[prevCat]) categorySelect.value = prevCat;
   }
 
   if (pathSelect) {
+    const prevPath = pathSelect.value;
     pathSelect.innerHTML = '<option value="">全部来源</option>';
     Object.keys(pathCounts).sort().forEach(path => {
       const option = document.createElement('option');
@@ -780,6 +948,7 @@ function populateFilters() {
       option.textContent = `${path} (${pathCounts[path]})`;
       pathSelect.appendChild(option);
     });
+    if (prevPath && pathCounts[prevPath]) pathSelect.value = prevPath;
   }
 
   renderTaxonomyBar(categoryCounts, categoryNames, featureCounts);
@@ -799,13 +968,15 @@ async function loadCases() {
     casesData = await response.json();
     console.log(`加载了 ${casesData.cases.length} 个案例`);
     
-    // P3 优化：加载时预先计算 urlPath 与 derivedTags，消除重复计算
-    casesData.cases.forEach(c => {
+    // P3 优化：加载时预先计算 urlPath、detectedModel 与 derivedTags，消除重复计算
+    casesData.cases.forEach((c, idx) => {
       // 兼容旧数据中的单个 prompt，供渲染、搜索和工作台统一使用。
       if (!Array.isArray(c.prompts)) {
         c.prompts = typeof c.prompt === 'string' ? [c.prompt] : [];
       }
+      c._initialIndex = idx;
       c.urlPath = extractUrlPath(c.sourceUrl);
+      c.detectedModel = detectCaseModel(c);
       c.derivedTags = deriveFeatureTags(c);
     });
     
@@ -824,10 +995,14 @@ async function loadCases() {
 
 // 事件监听：搜索输入使用 200ms 防抖，下拉菜单保持即时响应
 const debouncedCasesFilter = debounce(filterAndSort, 200);
-searchInput.addEventListener('input', debouncedCasesFilter);
-[categorySelect, pathSelect, sortSelect].forEach(element => {
+if (searchInput) searchInput.addEventListener('input', debouncedCasesFilter);
+[modelSelect, categorySelect, pathSelect, sortSelect].filter(Boolean).forEach(element => {
+  element.addEventListener('change', filterAndSort);
   element.addEventListener('input', filterAndSort);
 });
+if (resetFiltersBtn) {
+  resetFiltersBtn.addEventListener('click', resetFilters);
+}
 
 // 展开/收起prompt功能
 function togglePrompt(button) {
@@ -1000,6 +1175,8 @@ function openWorkbench(target) {
   const mainImg = document.getElementById('workbench-main-img');
   const thumbStrip = document.getElementById('workbench-thumb-strip');
   const titleEl = document.getElementById('workbench-title');
+  const modelEl = document.getElementById('workbench-model');
+  const authorEl = document.getElementById('workbench-author');
   const categoryEl = document.getElementById('workbench-category');
   const tagsEl = document.getElementById('workbench-tags');
   const chainTabs = document.getElementById('workbench-chain-tabs');
@@ -1013,9 +1190,31 @@ function openWorkbench(target) {
   const prevBtn = document.getElementById('workbench-prev-btn');
   const nextBtn = document.getElementById('workbench-next-btn');
 
-  // 1. 填充标题与分类元数据
-  if (titleEl) titleEl.textContent = caseItem.title || '案例详情';
+  // 1. 填充标题、模型、作者与分类元数据（修复原始 Markdown 链接标题直接暴露问题）
+  const titleInfo = parseMarkdownTitle(caseItem.title || '');
+  const displayTitle = titleInfo.text || '案例详情';
+  if (titleEl) titleEl.textContent = displayTitle;
+  if (modelEl) {
+    const modelKey = caseItem.detectedModel || detectCaseModel(caseItem);
+    const meta = MODEL_META[modelKey];
+    if (meta) {
+      modelEl.textContent = meta.label;
+      modelEl.className = `workbench-model-badge ${meta.cls}`;
+      modelEl.hidden = false;
+    } else {
+      modelEl.hidden = true;
+    }
+  }
   if (categoryEl) categoryEl.textContent = caseItem.categoryName || caseItem.category || '';
+  if (authorEl) {
+    const author = caseItem.author ? String(caseItem.author).trim() : (titleInfo.url ? extractAuthorFromUrl(titleInfo.url) : '');
+    if (author) {
+      authorEl.textContent = `作者 · ${author}`;
+      authorEl.hidden = false;
+    } else {
+      authorEl.hidden = true;
+    }
+  }
   
   // 标签
   if (tagsEl) {
@@ -1025,8 +1224,12 @@ function openWorkbench(target) {
 
   // 来源链接
   if (sourceLink) {
-    sourceLink.href = caseItem.sourceUrl || '#';
-    sourceLink.style.display = caseItem.sourceUrl ? 'inline-block' : 'none';
+    const bestSourceUrl = titleInfo.url || caseItem.sourceUrl || '';
+    sourceLink.href = bestSourceUrl || '#';
+    sourceLink.style.display = bestSourceUrl ? 'inline-block' : 'none';
+    if (bestSourceUrl) {
+      sourceLink.textContent = `查看原始来源（${getSimplifiedSourceText(bestSourceUrl)}） ↗`;
+    }
   }
 
   // 2. 填充主图与缩略图条
@@ -1034,7 +1237,7 @@ function openWorkbench(target) {
   if (mainImg) {
     if (images.length > 0) {
       mainImg.src = images[0];
-      mainImg.alt = caseItem.title || '效果图';
+      mainImg.alt = displayTitle;
       mainImg.style.display = 'block';
     } else {
       mainImg.src = '';
@@ -1049,6 +1252,7 @@ function openWorkbench(target) {
       images.forEach((url, i) => {
         const thumb = document.createElement('img');
         thumb.className = `workbench-thumb ${i === 0 ? 'active' : ''}`;
+        thumb.referrerPolicy = 'no-referrer';
         thumb.src = url;
         thumb.alt = `缩略图 ${i + 1}`;
         thumb.onclick = () => {
@@ -1093,14 +1297,15 @@ function openWorkbench(target) {
     promptContent.innerHTML = renderPromptWithVariables(firstPrompt);
   }
 
-  // 4. 填充效果说明
-  const effects = caseItem.effects || [];
+  // 4. 填充效果说明（防御性清洗，避免历史残片或空区块展示）
+  const effects = getCleanEffects(caseItem);
   if (effectsSection && effectsContent) {
     if (effects.length > 0) {
       effectsSection.style.display = 'flex';
       effectsContent.innerHTML = effects.map(e => `<div>${escapeHtml(e)}</div>`).join('');
     } else {
       effectsSection.style.display = 'none';
+      effectsContent.innerHTML = '';
     }
   }
 
@@ -1206,6 +1411,10 @@ function handleWorkbenchKeydown(e) {
 // 导出全局对象，方便浏览器与测试脚本访问
 if (typeof window !== 'undefined') {
   window.deriveFeatureTags = deriveFeatureTags;
+  window.cleanPrompt = cleanPrompt;
+  window.filterAndSort = filterAndSort;
+  window.resetFilters = resetFilters;
+  window.handleCardClick = handleCardClick;
   window.showToast = showToast;
   window.copyMainPrompt = copyMainPrompt;
   window.loadCases = loadCases;
