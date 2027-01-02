@@ -10,9 +10,9 @@ import { getAdaptor } from '../fetchers/adaptors/registry.mjs';
 import { GoogleBlogAdaptor } from '../fetchers/adaptors/google-blog.mjs';
 import { PromptHeroAdaptor } from '../fetchers/adaptors/prompthero.mjs';
 import { BananaPromptsAdaptor } from '../fetchers/adaptors/bananaprompts.mjs';
-import { extractCasesFromGitHubReadme } from '../fetchers/case-extractor.mjs';
+import { extractCasesFromGitHubReadme, sanitizeEffects } from '../fetchers/case-extractor.mjs';
 import { SmartDiscoveryExtractor } from '../fetchers/smart-discovery.mjs';
-import { deduplicateCases, isNoiseSourceUrl, mergePreservedCases } from './update.mjs';
+import { deduplicateCases, isNoiseSourceUrl, loadCuratedCases, mergePreservedCases } from './update.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -309,6 +309,22 @@ console.log('8️⃣ 验收真实 public/cases.json 多源多样性与 Nano Bana
   assert(nb3Count >= 80, `Nano Banana 3 案例数应 >= 80，实际 ${nb3Count}`);
   assert.strictEqual(noiseCount, 0, `不得残留噪声来源 URL，实际发现 ${noiseCount}`);
   assert.strictEqual(misattributedPicoTrex, 0, `非 PicoTrex 案例不得误引用 PicoTrex 相对图片路径，实际发现 ${misattributedPicoTrex}`);
+
+  // 校验 curated-cases.json 持久化与效果清洗防线
+  const curated = loadCuratedCases();
+  assert(curated.length >= 30, `curated-cases.json 应包含至少 30 件精选案例，实际 ${curated.length}`);
+  const curatedInCases = all.filter(c => c.curated);
+  assert.strictEqual(curatedInCases.length, curated.length, `public/cases.json 中精选案例数应与 curated-cases.json 一致 (${curated.length})`);
+  const sampleSanitized = sanitizeEffects([
+    'torealistic broken fragment',
+    'ton type="button"></div>',
+    'Author: [Bot](https://example.com)',
+    '精准锁定光照与透视一致性'
+  ]);
+  assert.deepStrictEqual(sampleSanitized, ['精准锁定光照与透视一致性'], 'sanitizeEffects 必须剔除 HTML/链接/半词截断碎片并保留有效效果描述');
+  const dirtyEffectsCount = all.reduce((sum, c) => sum + (c.effects || []).filter(e => /<\/?[a-z][^>]*>|-->|\]\(https?:|^[a-z]/.test(String(e))).length, 0);
+  assert.strictEqual(dirtyEffectsCount, 0, `public/cases.json 不得残留 HTML/半词污染效果描述，实际发现 ${dirtyEffectsCount}`);
+  console.log(`  ✨ 编辑精选常驻案例: ${curatedInCases.length} | 污染效果残留: ${dirtyEffectsCount}`);
   console.log('  ✅ 真实数据集多源多样性与 Nano Banana 3 覆盖率验收全部达标！');
 }
 
